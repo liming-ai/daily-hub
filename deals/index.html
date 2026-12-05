@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>购物折扣看板 · Daily Deals Tracker</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f7fb; --card: #ffffff; --border: #e5e9f2;
+      --foreground: #0f172a; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff; --link: #2563eb;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #0891b2; --chart-3: #059669; --chart-4: #ea580c; --chart-5: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b0f17; --card: #131926; --border: #232d3f;
+        --foreground: #e5e7eb; --muted-foreground: #94a3b8;
+        --primary: #3b82f6; --primary-foreground: #ffffff; --link: #60a5fa;
+        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+        --chart-1: #3b82f6; --chart-2: #06b6d4; --chart-3: #10b981; --chart-4: #f97316; --chart-5: #a78bfa;
+      }
+    }
+    body { margin: 0; padding: 0; }
+    .pill-btn, .cat-card, .deal-card { transition: all 0.15s ease; }
+    .deal-card:hover { border-color: var(--primary); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+            购物折扣看板
+          </h1>
+          <span id="dateLabelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            加载中...
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1.5">
+          数据源：美卡论坛 败家版 · 北美省钱快报 Amazon 每日好物 · 定时增量更新：每天 10:00 AM / 6:00 PM (America/New_York)
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <select id="dateSelect" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+        </select>
+        <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium">
+          导入 deals_data.json
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <span id="updatedBadge" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] font-mono">
+        </span>
+      </div>
+    </div>
+
+    <!-- Category Summary Cards -->
+    <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+
+    <!-- Controls Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <!-- Search -->
+        <div class="relative flex-1 max-w-md">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜索商品、品牌或关键词（如 AirPods, Costco, Owala, 黑五）..."
+            class="w-full px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1">
+            ✕
+          </button>
+        </div>
+
+        <!-- Filters & View Mode -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div id="sourceFilterGroup" class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
+            <button data-source="all" class="pill-btn px-2.5 py-1 rounded-md font-medium">全部来源</button>
+            <button data-source="北美省钱快报" class="pill-btn px-2.5 py-1 rounded-md font-medium">北美省钱快报</button>
+            <button data-source="美卡论坛" class="pill-btn px-2.5 py-1 rounded-md font-medium">美卡论坛</button>
+          </div>
+
+          <button id="favOnlyBtn" class="pill-btn px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-medium">
+            ☆ 仅看收藏 (<span id="favCount">0</span>)
+          </button>
+
+          <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
+            <button id="viewCardsBtn" class="pill-btn px-2.5 py-1 rounded-md font-medium">卡片</button>
+            <button id="viewListBtn" class="pill-btn px-2.5 py-1 rounded-md font-medium">列表</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Status Summary -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+        <span id="filterSummary">共 0 条折扣</span>
+        <span id="deadFilterNote"></span>
+      </div>
+    </div>
+
+    <!-- Deals Content Area -->
+    <div id="dealsContainer" class="space-y-6"></div>
+
+  </div>
+
+  <script>
+    const EMBEDDED_DATA = {"last_updated": "2026-12-05T10:05:09-05:00", "timezone": "America/New_York", "categories": ["电子数码 & 电脑配件", "家居日用 & 厨卫", "食品饮料 & 保健品", "美妆个护 & 服饰鞋包", "其他综合折扣"], "default_date": "2026-12-05", "by_date": {"2026-12-03": {"label": "2026-12-03（最新增量刷新）", "updated_at": "2026-12-03 21:03", "filtered_dead": 61, "items": [{"url": "https://www.dealmoon.com/cn/up-to-54-off-instant-pot-kitchen-appliances-sale/6299989.html?target_sites=us", "source": "北美省钱快报", "title": "Instant Pot 小家电大促", "category": "家居日用 & 厨卫", "highlight": "[热门] Rio 4夸脱 7合1 压力锅 $64 / 玫瑰粉空气炸锅史低 $49", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T21:03:07-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551211", "source": "美卡论坛", "title": "[12/5 10am Lowe’s] 免費馬克杯", "category": "家居日用 & 厨卫", "highlight": "12/5 上午 10 点 Lowe's 线下免费领马克杯活动", "time_info": "2026-12-03 17:36", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.uscardforum.com/t/topic/366783", "source": "美卡论坛", "title": "［活动常驻］tello月抛电话卡$3.75无限流量通话或者$3.5 5G流量, 可以通过refer实现3.5买10", "category": "其他综合折扣", "highlight": "Tello 月抛电话卡 $3.5–$3.75 起，可叠加 Refer 返 $10 及 C1 90% 返现", "time_info": "2026-12-03 12:10", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551181", "source": "美卡论坛", "title": "Target 12/5-12/6: 10% off Target Gift Cards for Target Circle Members", "category": "其他综合折扣", "highlight": "Target Circle 会员 12/5–12/6 购 Target 自家礼品卡享 9 折 (10% Off)", "time_info": "2026-12-03 12:05", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/25-kleenex-ultra-soft-facial-tissues-18-flat-boxes-180-tissues-per-box/6369040.html?target_sites=us", "source": "北美省钱快报", "title": "Kleenex 超柔面巾纸 180抽×18盒", "category": "家居日用 & 厨卫", "highlight": "[热门] $25.99 (原价 $39.99)", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/11-kleenex-lotion-facial-tissues-8-flat-boxes-180-tissues-per-box/6320751.html?target_sites=us", "source": "北美省钱快报", "title": "Kleenex 舒洁润肤面巾纸 8盒 1440张", "category": "家居日用 & 厨卫", "highlight": "$11.58 (原价 $20.49)", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/18-oxo-good-grips-spring-loaded-heavy-duty-poultry-shears/6250645.html?target_sites=us", "source": "北美省钱快报", "title": "OXO 禽肉专用重型厨房剪刀", "category": "家居日用 & 厨卫", "highlight": "史低价 $16.23 (原价 $28.60)", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/0-amazon-grocery-all-purpose-flour-2-lb/6369044.html?target_sites=us", "source": "北美省钱快报", "title": "Amazon Grocery 中筋面粉 2磅", "category": "食品饮料 & 保健品", "highlight": "$0.77 (原价 $1.32)", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/10-kleenex-ultra-soft-facial-tissues-3-ply-8-cube-boxes-80-tissues-each/6367951.html?target_sites=us", "source": "北美省钱快报", "title": "Kleenex 3层超柔面巾纸 8盒 80抽", "category": "家居日用 & 厨卫", "highlight": "$10.19 (原价 $16.99)", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/699-apple-ipad-air-11-inch-m2-chip-512gb-purple/6369279.html?target_sites=us", "source": "北美省钱快报", "title": "Apple iPad Air 11英寸 M2芯片 512GB", "category": "电子数码 & 电脑配件", "highlight": "$699.99 (原价 $899.00)", "time_info": "每日精选 (Amazon · 12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/20-off-starting-tomorrow-sephora-end-of-year-savings-event/6369472.html?target_sites=us", "source": "北美省钱快报", "title": "预告：Sephora 全场8折大促（不分账户等级，12/4开启）", "category": "美妆个护 & 服饰鞋包", "highlight": "全等级享 8 折，12/4 正式开启", "time_info": "每日精选 (12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-extra-30-off-macys-gift-guide/6369707.html?target_sites=us", "source": "北美省钱快报", "title": "Macy's 礼物精选 低至额外7折+美妆8.5折", "category": "其他综合折扣", "highlight": "额外 7 折 + 美妆 8.5 折，雅诗兰黛礼包 1.1 折 / 红酒杯 4 件套 $24 / 空气炸锅 $79", "time_info": "每日精选 (12-03)", "first_seen": "2026-12-03T18:05:06-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551150", "source": "美卡论坛", "title": "Amazon Echo 系列3折", "category": "电子数码 & 电脑配件", "highlight": "Amazon Echo 系列低至 3 折", "time_info": "2026-12-03 09:18", "first_seen": "2026-12-03T10:05:20-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551147", "source": "美卡论坛", "title": "Target 12/5 12/6自家gc 10% off", "category": "其他综合折扣", "highlight": "12/5–12/6 Target 自家礼品卡 9 折 (10% Off)", "time_info": "2026-12-03 09:11", "first_seen": "2026-12-03T10:05:20-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-50-off-adidas-eoy-sale/6366008.html?target_sites=us", "source": "北美省钱快报", "title": "adidas 年终促销 低至5折+额外8.5折", "category": "美妆个护 & 服饰鞋包", "highlight": "低至 5 折 + 额外 8.5 折，运动鞋 $25 / 卫衣 $23", "time_info": "每日精选 (12-03)", "first_seen": "2026-12-03T10:05:20-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-90-off-nordstrom-rack-sitewide-sale/4121234.html?target_sites=us", "source": "北美省钱快报", "title": "Nordstrom Rack 清仓低至1.4折", "category": "美妆个护 & 服饰鞋包", "highlight": "低至 1.4 折，Longchamp 零钱包 $47", "time_info": "每日精选 (12-03)", "first_seen": "2026-12-03T10:05:20-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551070", "source": "美卡论坛", "title": "Citi Offers: UberEats $10 off $20", "category": "食品饮料 & 保健品", "highlight": "Citi Offers 订 Uber Eats 满 $20 减 $10（12/24 前激活，12/31 前有效）", "time_info": "2026-12-03 00:00", "first_seen": "2026-12-03T00:05:22-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551066", "source": "美卡论坛", "title": "美区Eshop每天免费领一款游戏", "category": "电子数码 & 电脑配件", "highlight": "Nintendo 美区 eShop 12/07 起每日免费领取一款游戏", "time_info": "2026-12-02 23:40", "first_seen": "2026-12-03T00:05:22-05:00"}, {"url": "https://www.uscardforum.com/t/topic/526178", "source": "美卡论坛", "title": "Google Gemini 又发一年学生免费会员", "category": "电子数码 & 电脑配件", "highlight": "Google Gemini 学生认证免费领取一年会员（可续期/新申）", "time_info": "2026-12-02 22:29", "first_seen": "2026-12-03T00:05:22-05:00"}]}, "2026-12-04": {"label": "2026-12-04（最新增量刷新）", "updated_at": "2026-12-04 21:04", "filtered_dead": 53, "items": [{"url": "https://www.uscardforum.com/t/topic/551464", "source": "美卡论坛", "title": "Amazon apple watch 米兰尼斯表带 $59", "category": "电子数码 & 电脑配件", "highlight": "Amazon Apple Watch 米兰尼斯表带特价 $59", "time_info": "2026-12-04 19:28", "first_seen": "2026-12-04T21:04:15-05:00"}, {"url": "https://www.dealmoon.com/cn/499-nintendo-switch-2-mario-kart-world-bundle/6321571.html?target_sites=us", "source": "北美省钱快报", "title": "Nintendo Switch 2 马车世界套装 + 3个月会员", "category": "电子数码 & 电脑配件", "highlight": "[热门] $499.99 (原价 $549.99)", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T21:04:15-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551444", "source": "美卡论坛", "title": "bestbuy trade in airpods 2 for $20", "category": "电子数码 & 电脑配件", "highlight": "Best Buy 旧款 AirPods 2 可 Trade-in 最高 $20（可叠加换购 AirPods 5）", "time_info": "2026-12-04 17:42", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551346", "source": "美卡论坛", "title": "黑五背刺 AirPods 5折后99", "category": "电子数码 & 电脑配件", "highlight": "AirPods 5 现价 $99，叠加 Best Buy $30 礼卡及 Amex 满减 $25 约 $44", "time_info": "2026-12-04 10:31", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/14-exf-solar-christmas-lights-outdoor-4-pack-152ft-400led-string-lights-multicolor/6372248.html?target_sites=us", "source": "北美省钱快报", "title": "EXF 太阳能圣诞灯串 4件装 152英尺 400LED", "category": "家居日用 & 厨卫", "highlight": "$14.99 (原价 $39.99)", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/4-decorateyourhome-watercolor-floral-shower-curtain-waterproof-fabric-72x72-inch/6369444.html?target_sites=us", "source": "北美省钱快报", "title": "Litabel 水彩花卉浴帘 防水布料 72x72\"", "category": "家居日用 & 厨卫", "highlight": "$4.99 (原价 $9.99)", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-60-off-stanley-last-call/6372619.html?target_sites=us", "source": "北美省钱快报", "title": "比黑五低：Stanley官网狠降至3.2折", "category": "家居日用 & 厨卫", "highlight": "低至 3.2 折，40oz 巨无霸保温杯 $14.4", "time_info": "每日精选 (12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551353", "source": "美卡论坛", "title": "Whole Foods鸡肉折扣", "category": "食品饮料 & 保健品", "highlight": "Whole Foods App 鸡肉 BOGO 叠加 $50-$10 码 APP10 及地区码", "time_info": "2026-12-04 11:01", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551354", "source": "美卡论坛", "title": "湾区Instacart LaCroix气泡水 Bug价", "category": "食品饮料 & 保健品", "highlight": "湾区 Lucky 超市 Instacart 自提 LaCroix 气泡水 Bug 价 3 箱 $3.99（可叠 Chase Credit）", "time_info": "2026-12-04 11:01", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/58-samsonite-omni-pc-hardside-expandable-luggage-with-spinner-wheels-carry-on-20-inch/6371515.html?target_sites=us", "source": "北美省钱快报", "title": "Samsonite Omni PC 硬壳可扩展行李箱 20英寸", "category": "美妆个护 & 服饰鞋包", "highlight": "[热门] $58.50 (原价 $98.00)", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-50-off-amazon-kipling-sale/6281278.html?target_sites=us", "source": "北美省钱快报", "title": "Kipling 美包热卖 低至5折", "category": "美妆个护 & 服饰鞋包", "highlight": "低至 5 折，迷你斜挎包 $18 多色可选", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-40-off-ulta-big-holiday-beauty-sale/6361022.html?target_sites=us", "source": "北美省钱快报", "title": "ULTA Beauty 节日大促 6折起+额外8折", "category": "美妆个护 & 服饰鞋包", "highlight": "6 折起 + 限时额外 8 折，科颜氏套装折上折 $36", "time_info": "每日精选 (12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551449", "source": "美卡论坛", "title": "免费两张电影票。See Zero A.D. in theaters for FREE!", "category": "其他综合折扣", "highlight": "Atom Tickets 优惠码 ATOMZERO 免费领两张《Zero A.D.》电影票", "time_info": "2026-12-04 17:49", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.dealmoon.com/cn/new-arrivals-jellycat-plush-cute/6372655.html?target_sites=us", "source": "北美省钱快报", "title": "Jellycat 精选6.7折+免邮", "category": "其他综合折扣", "highlight": "精选 6.7 折 + 免邮，圣诞限定绒帽 $36 / 冬装巴塞罗熊 $56", "time_info": "每日精选 (12-04)", "first_seen": "2026-12-04T18:05:32-05:00"}, {"url": "https://www.uscardforum.com/t/topic/551336", "source": "美卡论坛", "title": "doordash 礼品卡8.5折", "category": "食品饮料 & 保健品", "highlight": "DoorDash 礼品卡 8.5 折（单笔上限约 $30）", "time_info": "2026-12-04 08:52", "first_seen": "2026-12-04T10:03:07-05:00"}, {"url": "https://www.uscardforum.com/t/topic/532206", "source": "美卡论坛", "title": "ebay 使用 paypal check out 10% cash back (Target?)-可叠加shopping portal (两个均已成功cash out)", "category": "其他综合折扣", "highlight": "eBay 用 PayPal 结账享 10% 返现，实测可叠加 C1S 等返现 Portal 并成功提现", "time_info": "2026-12-04 03:56", "first_seen": "2026-12-04T10:03:07-05:00"}, {"url": "https://www.dealmoon.com/cn/99-apple-airpods-5-active-noise-cancelling-wireless-earbuds/6371565.html?target_sites=us", "source": "北美省钱快报", "title": "Apple AirPods 5 主动降噪无线耳机", "category": "电子数码 & 电脑配件", "highlight": "史低价 $99.00 (原价 $129.00)", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T10:03:07-05:00"}, {"url": "https://www.dealmoon.com/cn/21-dior-5-couleurs-eyeshadow-palette-689/6371048.html?target_sites=us", "source": "北美省钱快报", "title": "Dior 5色眼影盘 #689", "category": "美妆个护 & 服饰鞋包", "highlight": "$21.60 (原价 $72.00)", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T10:03:07-05:00"}, {"url": "https://www.uscardforum.com/t/topic/306075", "source": "美卡论坛", "title": "$1 撸靓号+$1.15/月低成本保号", "category": "其他综合折扣", "highlight": "Twilio 约 $1.5 购靓号并转网至 $1.15/月低成本保号方案", "time_info": "2026-12-03 23:41", "first_seen": "2026-12-04T00:05:04-05:00"}, {"url": "https://www.dealmoon.com/cn/3-kleenex-ultra-soft-facial-tissues-4-cube-boxes-60-tissues-per-box/6370484.html?target_sites=us", "source": "北美省钱快报", "title": "Kleenex 超柔面巾纸 60抽 4盒", "category": "家居日用 & 厨卫", "highlight": "3件 $11.76，折合 $3.92/件", "time_info": "每日精选 (Amazon · 12-04)", "first_seen": "2026-12-04T00:05:04-05:00"}]}, "2026-12-05": {"label": "2026-12-05（最新增量刷新）", "updated_at": "2026-12-05 10:05", "filtered_dead": 10, "items": [{"url": "https://www.uscardforum.com/t/topic/551565", "source": "美卡论坛", "title": "Grok for Builders 入选免费送 Ultra（标价 $200/月），审核制", "category": "电子数码 & 电脑配件", "highlight": "开发者/开源维护者提交作品申请，入选免费送 Grok Ultra（标价 $200/月）", "time_info": "2026-12-05 08:04", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/10-off-target-gift-card-sale/6344546.html?target_sites=us", "source": "北美省钱快报", "title": "Target 多款礼卡 9折优惠（至高 $500 总额）", "category": "其他综合折扣", "highlight": "Target 礼卡 9 折优惠，至高可购 $500 总额", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/22-easyera-16-5-digital-wall-clock-low-glare-display-10-rgb-modes/6373792.html?target_sites=us", "source": "北美省钱快报", "title": "EASYERA 数字挂钟 16.5英寸", "category": "家居日用 & 厨卫", "highlight": "$22.19 (原价 $36.99)", "time_info": "每日精选 (Amazon · 12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/starting-at-499-fotile-range-hood-christmas-sale/6369055.html?target_sites=us", "source": "北美省钱快报", "title": "方太热卖油烟机/灶具/灶烤 圣诞节史低大促", "category": "家居日用 & 厨卫", "highlight": "$499 起，优惠高达 $700，门店满额送礼", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-50-off-lindt-chocolate-sale/6373088.html?target_sites=us", "source": "北美省钱快报", "title": "Lindt 官网多款精选巧克力闪促 低至5折", "category": "食品饮料 & 保健品", "highlight": "低至 5 折，100 颗巧克力礼盒 $40", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/extra-20-off-ugg-hunter-boots-sale/6373558.html?target_sites=us", "source": "北美省钱快报", "title": "UGG & Hunter 等保暖鞋靴 额外8折", "category": "美妆个护 & 服饰鞋包", "highlight": "额外 8 折，Ansley 羊毛一脚蹬 $64", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/50-off-free-people-sweaters-jeans-flash-sale/6373463.html?target_sites=us", "source": "北美省钱快报", "title": "Free People 毛衣牛仔裤闪促 一律5折", "category": "美妆个护 & 服饰鞋包", "highlight": "一律 5 折，针织开衫 $49", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/set-up-to-30-off-estee-lauder-up-to-344-gift/6364744.html?target_sites=us", "source": "北美省钱快报", "title": "Estee Lauder 精选套装低至7折 + 送正装好礼", "category": "美妆个护 & 服饰鞋包", "highlight": "低至 7 折，升级送正装智妍乳 + ANR 眼霜（至高 $344 礼包）", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/extra-30-off-sitewide-stuart-weitzman-outlet-sale/6276586.html", "source": "北美省钱快报", "title": "折扣升级：Stuart Weitzman Outlet 美鞋大促 额外6折", "category": "美妆个护 & 服饰鞋包", "highlight": "额外 6 折，Myla 高筒靴 $167", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T10:05:09-05:00"}, {"url": "https://www.dealmoon.com/cn/59-bose-soundlink-micro-portable-bluetooth-speaker-2nd-gen-12-hour-waterproof-dustproof/6373358.html?target_sites=us", "source": "北美省钱快报", "title": "Bose SoundLink Micro 2代 便携蓝牙音箱", "category": "电子数码 & 电脑配件", "highlight": "$59.00 (原价 $129.00)", "time_info": "每日精选 (Amazon · 12-05)", "first_seen": "2026-12-05T00:04:04-05:00"}, {"url": "https://www.dealmoon.com/cn/up-to-50-off-sephora-select-beauty-hot-sale/3558257.html?target_sites=us", "source": "北美省钱快报", "title": "Sephora 折扣区精选美妆热卖", "category": "美妆个护 & 服饰鞋包", "highlight": "欧舒丹12日日历 4.2折 / UD 定妆喷雾3件 $20", "time_info": "每日精选 (12-05)", "first_seen": "2026-12-05T00:04:04-05:00"}]}}};
+
+    const CAT_COLORS = [
+      'var(--chart-1)',
+      'var(--chart-2)',
+      'var(--chart-3)',
+      'var(--chart-4)',
+      'var(--chart-5)',
+    ];
+
+    function loadFavs() {
+      try {
+        return JSON.parse(localStorage.getItem('deals_dashboard_favs') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const state = {
+      data: EMBEDDED_DATA,
+      selectedDate: null,
+      selectedCategory: 'all',
+      selectedSource: 'all',
+      search: '',
+      favOnly: false,
+      viewMode: 'cards',
+      collapsedCats: new Set(),
+      favorites: new Set(loadFavs()),
+    };
+
+    function saveFavs() {
+      try {
+        localStorage.setItem('deals_dashboard_favs', JSON.stringify([...state.favorites]));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCatColor(cat) {
+      const idx = (state.data?.categories || []).indexOf(cat);
+      return CAT_COLORS[idx >= 0 ? idx % CAT_COLORS.length : 4];
+    }
+
+    function getRolling3Days(datesDesc) {
+      const top3 = datesDesc.slice(0, 3);
+      const seenUrls = new Set();
+      const items = [];
+      let filteredDead = 0;
+      let latestUpdated = '';
+      top3.forEach(d => {
+        const obj = state.data.by_date[d];
+        if (!obj) return;
+        if (!latestUpdated && obj.updated_at) latestUpdated = obj.updated_at;
+        filteredDead += (obj.filtered_dead || 0);
+        (obj.items || []).forEach(it => {
+          if (!seenUrls.has(it.url)) {
+            seenUrls.add(it.url);
+            items.push({ ...it, _date: d });
+          }
+        });
+      });
+      const rangeLabel = top3.length > 1
+        ? `近 3 天有效折扣（${top3[top3.length - 1]} ~ ${top3[0]}）`
+        : `近 3 天有效折扣（截至 ${top3[0] || ''}）`;
+      return {
+        label: rangeLabel,
+        updated_at: latestUpdated,
+        filtered_dead: filteredDead,
+        items,
+      };
+    }
+
+    function getCurrentDayObj() {
+      if (!state.data || !state.data.by_date) return { label: '', updated_at: '', filtered_dead: 0, items: [] };
+      const dates = Object.keys(state.data.by_date).sort().reverse();
+      if (!state.selectedDate) {
+        state.selectedDate = '__rolling_3d__';
+      }
+      if (state.selectedDate === '__rolling_3d__') {
+        return getRolling3Days(dates);
+      }
+      if (!state.data.by_date[state.selectedDate]) {
+        state.selectedDate = '__rolling_3d__';
+        return getRolling3Days(dates);
+      }
+      return state.data.by_date[state.selectedDate] || { label: '', updated_at: '', filtered_dead: 0, items: [] };
+    }
+
+    function getFilteredItems(ignoreCategory = false) {
+      const day = getCurrentDayObj();
+      const q = state.search.trim().toLowerCase();
+      return (day.items || []).filter(item => {
+        if (!ignoreCategory && state.selectedCategory !== 'all' && item.category !== state.selectedCategory) return false;
+        if (state.selectedSource !== 'all' && item.source !== state.selectedSource) return false;
+        if (state.favOnly && !state.favorites.has(item.url)) return false;
+        if (q) {
+          const hay = `${item.title} ${item.highlight || ''} ${item.source} ${item.category} ${item.time_info || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderHeader() {
+      const day = getCurrentDayObj();
+      const dates = Object.keys(state.data?.by_date || {}).sort().reverse();
+      const sel = document.getElementById('dateSelect');
+      const rollingOpt = `<option value="__rolling_3d__" ${state.selectedDate === '__rolling_3d__' ? 'selected' : ''}>近 3 天有效折扣（默认）</option>`;
+      sel.innerHTML = rollingOpt + dates.map(d => {
+        const lbl = state.data.by_date[d]?.label || d;
+        return `<option value="${escapeHtml(d)}" ${d === state.selectedDate ? 'selected' : ''}>仅看 ${escapeHtml(lbl)}</option>`;
+      }).join('');
+
+      document.getElementById('dateLabelBadge').textContent = day.label || '近 3 天有效折扣';
+      document.getElementById('updatedBadge').textContent = day.updated_at ? `更新: ${day.updated_at}` : '';
+      document.getElementById('deadFilterNote').textContent = day.filtered_dead
+        ? `已自动过滤 / 清理 ${day.filtered_dead} 条失效帖与非折扣讨论帖`
+        : '';
+    }
+
+    function renderKPIs() {
+      const baseItems = getFilteredItems(true);
+      const cats = state.data?.categories || [];
+      const counts = { all: baseItems.length };
+      cats.forEach(c => counts[c] = 0);
+      baseItems.forEach(it => {
+        if (counts[it.category] !== undefined) counts[it.category]++;
+      });
+
+      const cards = [
+        { key: 'all', name: '全部分类', count: counts.all, color: 'var(--primary)' },
+        ...cats.map((c, i) => ({ key: c, name: c, count: counts[c] || 0, color: CAT_COLORS[i % CAT_COLORS.length] }))
+      ];
+
+      const grid = document.getElementById('kpiGrid');
+      grid.innerHTML = cards.map(c => {
+        const active = state.selectedCategory === c.key;
+        return `
+          <button
+            data-cat="${escapeHtml(c.key)}"
+            class="cat-card text-left p-3 rounded-xl border ${active ? 'border-[var(--primary)] bg-[var(--card)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}"
+          >
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] truncate">${escapeHtml(c.name)}</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="text-2xl font-semibold tabular-nums text-[var(--foreground)]">${c.count}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">条</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.getAttribute('data-cat');
+          render();
+        });
+      });
+    }
+
+    function renderControls() {
+      document.querySelectorAll('#sourceFilterGroup button').forEach(btn => {
+        const active = btn.getAttribute('data-source') === state.selectedSource;
+        btn.className = `pill-btn px-2.5 py-1 rounded-md font-medium ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      const favBtn = document.getElementById('favOnlyBtn');
+      const dayItems = getCurrentDayObj().items || [];
+      const dayFavCount = dayItems.filter(it => state.favorites.has(it.url)).length;
+      favBtn.innerHTML = `${state.favOnly ? '★' : '☆'} 仅看收藏 (<span id="favCount">${dayFavCount}</span>)`;
+      favBtn.className = `pill-btn px-2.5 py-1.5 rounded-lg border font-medium ${state.favOnly ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'}`;
+
+      const cardsBtn = document.getElementById('viewCardsBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      cardsBtn.className = `pill-btn px-2.5 py-1 rounded-md font-medium ${state.viewMode === 'cards' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      listBtn.className = `pill-btn px-2.5 py-1 rounded-md font-medium ${state.viewMode === 'list' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+    }
+
+    function renderDealItem(item) {
+      const isFav = state.favorites.has(item.url);
+      const color = getCatColor(item.category);
+      const isDealmoon = item.source === '北美省钱快报';
+
+      if (state.viewMode === 'list') {
+        return `
+          <div class="deal-card flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="min-w-0 flex-1 flex items-center gap-2.5 flex-wrap">
+              <span class="px-2 py-0.5 rounded text-xs font-medium shrink-0 border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                ${escapeHtml(item.source)}
+              </span>
+              <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                 class="text-sm font-medium text-[var(--foreground)] hover:text-[var(--link)] hover:underline truncate max-w-2xl">
+                ${escapeHtml(item.title)}
+              </a>
+              ${item.highlight ? `<span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">${escapeHtml(item.highlight)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              ${item.time_info ? `<span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">${escapeHtml(item.time_info)}</span>` : ''}
+              <button data-fav-url="${escapeHtml(item.url)}" title="收藏" class="text-base leading-none px-1 ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="deal-card flex flex-col justify-between p-3.5 rounded-xl bg-[var(--card)] border border-[var(--border)] gap-2.5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  ${escapeHtml(item.source)}
+                </span>
+              </div>
+              <button data-fav-url="${escapeHtml(item.url)}" title="收藏" class="text-base leading-none px-1 ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+               class="block text-sm font-medium leading-snug text-[var(--foreground)] hover:text-[var(--link)] hover:underline">
+              ${escapeHtml(item.title)}
+            </a>
+            ${item.highlight ? `
+              <div class="inline-block px-2 py-0.5 rounded-md text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--primary)]">
+                ${escapeHtml(item.highlight)}
+              </div>
+            ` : ''}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <span class="truncate">${escapeHtml(item.time_info || (isDealmoon ? 'Amazon 精选' : '美卡论坛'))}</span>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[var(--link)] hover:underline font-medium">
+              查看详情 ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderDeals() {
+      const items = getFilteredItems(false);
+      const container = document.getElementById('dealsContainer');
+      const dmCount = items.filter(i => i.source === '北美省钱快报').length;
+      const usCount = items.filter(i => i.source === '美卡论坛').length;
+      document.getElementById('filterSummary').textContent =
+        `当前显示 ${items.length} 条折扣（北美省钱快报 ${dmCount} 条 · 美卡论坛 ${usCount} 条）`;
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-10 text-center space-y-2">
+            <p class="text-sm font-medium text-[var(--foreground)]">当前筛选条件下暂无折扣</p>
+            <p class="text-xs text-[var(--muted-foreground)]">试试清空搜索关键词或切换其他分类 / 日期</p>
+          </div>
+        `;
+        return;
+      }
+
+      const catsToShow = state.selectedCategory === 'all'
+        ? (state.data?.categories || []).filter(c => items.some(it => it.category === c))
+        : [state.selectedCategory];
+
+      const wrapperClass = state.viewMode === 'cards'
+        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3'
+        : 'space-y-2';
+
+      container.innerHTML = catsToShow.map(cat => {
+        const catItems = items.filter(it => it.category === cat);
+        const collapsed = state.collapsedCats.has(cat);
+        const color = getCatColor(cat);
+        return `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+              <button data-toggle-cat="${escapeHtml(cat)}" class="flex items-center gap-2 text-left group">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+                <h2 class="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)]">
+                  ${escapeHtml(cat)}
+                </h2>
+                <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                  ${catItems.length}
+                </span>
+              </button>
+              <button data-toggle-cat="${escapeHtml(cat)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+                ${collapsed ? '展开 ▾' : '收起 ▴'}
+              </button>
+            </div>
+            ${collapsed ? '' : `<div class="${wrapperClass}">${catItems.map(renderDealItem).join('')}</div>`}
+          </section>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-fav-url]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const u = btn.getAttribute('data-fav-url');
+          if (state.favorites.has(u)) state.favorites.delete(u);
+          else state.favorites.add(u);
+          saveFavs();
+          render();
+        });
+      });
+
+      container.querySelectorAll('button[data-toggle-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.getAttribute('data-toggle-cat');
+          if (state.collapsedCats.has(c)) state.collapsedCats.delete(c);
+          else state.collapsedCats.add(c);
+          renderDeals();
+        });
+      });
+    }
+
+    function render() {
+      renderHeader();
+      renderKPIs();
+      renderControls();
+      renderDeals();
+    }
+
+    // Event bindings
+    document.getElementById('dateSelect').addEventListener('change', (e) => {
+      state.selectedDate = e.target.value;
+      state.selectedCategory = 'all';
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      render();
+    });
+
+    document.querySelectorAll('#sourceFilterGroup button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedSource = btn.getAttribute('data-source');
+        render();
+      });
+    });
+
+    document.getElementById('favOnlyBtn').addEventListener('click', () => {
+      state.favOnly = !state.favOnly;
+      render();
+    });
+
+    document.getElementById('viewCardsBtn').addEventListener('click', () => {
+      state.viewMode = 'cards';
+      render();
+    });
+
+    document.getElementById('viewListBtn').addEventListener('click', () => {
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.by_date) {
+            state.data = parsed;
+            state.selectedDate = parsed.default_date || Object.keys(parsed.by_date).sort().reverse()[0];
+            state.selectedCategory = 'all';
+            render();
+          }
+        } catch (err) {
+          alert('JSON 格式无效：' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    // Try auto-loading ./deals_data.json if served via HTTP, otherwise use embedded data
+    (async function init() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const resp = await fetch('./deals_data.json?t=' + Date.now());
+          if (resp.ok) {
+            const live = await resp.json();
+            if (live && live.by_date) state.data = live;
+          }
+        } catch (e) {}
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
