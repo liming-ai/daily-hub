@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>科技 · 创业 · AI · 美股要闻看板 · 精选高信噪比版</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f7fb; --card: #ffffff; --border: #e5e9f2;
+      --foreground: #0f172a; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff; --link: #2563eb;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #0891b2; --chart-3: #059669; --chart-4: #ea580c; --chart-5: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b0f17; --card: #131926; --border: #232d3f;
+        --foreground: #e5e7eb; --muted-foreground: #94a3b8;
+        --primary: #3b82f6; --primary-foreground: #ffffff; --link: #60a5fa;
+        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+        --chart-1: #3b82f6; --chart-2: #06b6d4; --chart-3: #10b981; --chart-4: #f97316; --chart-5: #a78bfa;
+      }
+    }
+    body { margin: 0; padding: 0; }
+    .pill-btn, .cat-card, .news-card { transition: all 0.15s ease; }
+    .news-card:hover { border-color: var(--primary); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <h1 class="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+            科技 · 创业 · AI · 美股要闻看板
+          </h1>
+          <span id="dateLabelBadge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            加载中...
+          </span>
+        </div>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1.5">
+          仅聚焦 4 大领域 · 跨源语义去重 · 默认仅展示 P0 重磅 · 含 X (Twitter) 10万+阅读 AI 热点 · 每天 10:00 AM / 6:00 PM (America/New_York) 更新
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <select id="dateSelect" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)] focus:outline-none">
+        </select>
+        <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium">
+          导入 news_data.json
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <span id="updatedBadge" class="px-2.5 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] font-mono">
+        </span>
+      </div>
+    </div>
+
+    <!-- Category Summary Cards -->
+    <div id="kpiGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+
+    <!-- Controls Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Search -->
+        <div class="relative flex-1 max-w-md">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="搜索关键词（如 Anthropic, Amazon, 纳指, TPU, MCP）..."
+            class="w-full px-3 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--foreground)] placeholder-[var(--placeholder)] focus:outline-none focus:border-[var(--primary)]"
+          />
+          <button id="clearSearchBtn" class="hidden absolute right-2 top-1/2 -translate-y-1/2 text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] px-1">
+            ✕
+          </button>
+        </div>
+
+        <!-- Priority & Source Filters & View Mode -->
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <div id="priorityFilterGroup" class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
+            <button data-priority="P0" class="pill-btn px-2 py-1 rounded-md font-medium">P0 重磅（默认）</button>
+            <button data-priority="P0_P1" class="pill-btn px-2 py-1 rounded-md font-medium">P0 + P1</button>
+            <button data-priority="all" class="pill-btn px-2 py-1 rounded-md font-medium">全部级别</button>
+          </div>
+
+          <button id="favOnlyBtn" class="pill-btn px-2.5 py-1.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] font-medium">
+            ☆ 收藏 (<span id="favCount">0</span>)
+          </button>
+
+          <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
+            <button id="viewCardsBtn" class="pill-btn px-2.5 py-1 rounded-md font-medium">卡片</button>
+            <button id="viewListBtn" class="pill-btn px-2.5 py-1 rounded-md font-medium">列表</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Source Filter Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+        <div id="sourceFilterGroup" class="flex flex-wrap items-center gap-1">
+          <button data-source="all" class="pill-btn px-2 py-0.5 rounded-md font-medium">全部来源</button>
+          <button data-source="Techmeme" class="pill-btn px-2 py-0.5 rounded-md font-medium">Techmeme</button>
+          <button data-source="Hacker News" class="pill-btn px-2 py-0.5 rounded-md font-medium">HN</button>
+          <button data-source="Product Hunt" class="pill-btn px-2 py-0.5 rounded-md font-medium">Product Hunt</button>
+          <button data-source="Finviz News" class="pill-btn px-2 py-0.5 rounded-md font-medium">Finviz</button>
+          <button data-source="华尔街见闻" class="pill-btn px-2 py-0.5 rounded-md font-medium">华尔街见闻</button>
+          <button data-source="X (Twitter)" class="pill-btn px-2 py-0.5 rounded-md font-medium">𝕏 动态</button>
+          <button data-source="__paper_blog__" class="pill-btn px-2 py-0.5 rounded-md font-medium">AI 论文 &amp; 博客</button>
+          <button data-source="__github__" class="pill-btn px-2 py-0.5 rounded-md font-medium">GitHub Trending</button>
+        </div>
+        <div class="flex items-center gap-3 text-[var(--muted-foreground)]">
+          <span id="filterSummary">共 0 条精选</span>
+          <span id="noiseFilterNote"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- News Content Area -->
+    <div id="newsContainer" class="space-y-6"></div>
+
+  </div>
+
+  <script>
+    const EMBEDDED_DATA = /*__EMBEDDED_DATA__*/{"last_updated": "2026-12-06T12:04:00-05:00", "timezone": "America/New_York", "categories": ["AI 前沿", "科技动态", "创业 & 产品", "美股 & 宏观经济"], "default_date": "2026-12-06", "by_date": {"2026-12-06": {"label": "2026-12-06（精选去重版）", "updated_at": "2026-12-06 12:04", "dedup_merged": 11, "filtered_noise": 35, "items": [{"url": "https://x.com/AnkaHeChen/status/2129458926328639587", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": true, "title": "NVIDIA 与大连理工校友团队发布通用神经物理求解器 NeDO：11 万参数实现无穿透形变仿真，速度超 VBD 百倍", "category": "AI 前沿", "highlight": "NVIDIA 研究员陈河（@AnkaHeChen）与大连理工大学校友合作推出通用神经形变优化器 NeDO（Neural Deformable Optimizer）：仅 11 万参数、在单张消费级 GPU 上无监督训练 98 分钟即可实现物理基础模型级求解，仅凭单层布料训练即可零样本泛化至多层布料、软体、塑性、缝合与断裂等场景，比 VBD 快 100 倍且保证无穿透接触，可在笔记本甚至手机端 WebGPU 实时运行。", "time_info": "@AnkaHeChen · 30万阅读", "first_seen": "2026-12-06T12:04:00-05:00", "related_sources": [{"source": "NeDO 项目主页", "url": "https://zhoujingyu.com/nedo/"}, {"source": "NeDO 论文 PDF", "url": "https://zhoujingyu.com/nedo.pdf"}]}, {"url": "https://wallstreetcn.com/articles/3787359", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "下周重磅日程：美联储 12 月 10 日议息、美国 11 月 CPI、博通等芯片财报及英伟达余波", "category": "美股 & 宏观经济", "highlight": "下周市场迎来密集催化：美联储将于 12 月 10 日公布利率决议（加息 25bp 已被广泛预期）且同日美国 11 月 CPI 出炉，美国临时拨款法案 12 月 11 日到期带来停摆风险，同时博通等芯片财报、英伟达事件余波及美股迈向 23 小时交易均备受关注。", "time_info": "华尔街见闻 · 12-06 05:38", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": [{"source": "Yahoo Finance (Fed议息、芯片财报与英伟达余波前瞻)", "url": "https://finance.yahoo.com/markets/article/a-higher-stakes-fed-meeting-chip-earnings-and-more-nvidia-fallout-what-to-watch-this-week-110800588.html"}, {"source": "华尔街见闻图解 (下周重磅日程)", "url": "https://wallstreetcn.com/charts/41960303"}]}, {"url": "https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "OpenSSH 新增混合后量子签名算法 ML-DSA 87 / ECDSA P-384 支持（HN 292 赞）", "category": "科技动态", "highlight": "OpenSSH 官方仓库提交更新，正式加入对复合后量子算法 ML-DSA 87 / ECDSA P-384 的支持，进一步推进 SSH 基础设施向抗量子密码迁移，在 HN 收获 292 赞与 80 条讨论。", "time_info": "292 pts · 80 评 · 12-06 00:37", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": [{"source": "HN 讨论 (292 pts · 80 评)", "url": "https://news.ycombinator.com/item?id=50781297"}]}, {"url": "https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "英特尔确认 Alder Lake、Raptor Lake 及 Meteor Lake 处理器存在无法修复的超线程硬件缺陷（HN 194 赞）", "category": "科技动态", "highlight": "英特尔证实旗下 Alder Lake、Raptor Lake 与 Meteor Lake 三代消费级处理器存在无法通过软件或微码修复的超线程（Hyper-Threading）硬件缺陷，在 HN 引发 194 赞与 98 条讨论。", "time_info": "194 pts · 98 评 · 12-06 02:53", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": [{"source": "HN 讨论 (194 pts · 98 评)", "url": "https://news.ycombinator.com/item?id=50781892"}]}, {"url": "https://wallstreetcn.com/articles/3787445", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "SemiAnalysis：英伟达顶级 GPU 租赁价格首次环比下跌 10%，马斯克称算力已分化为“两个市场”", "category": "科技动态", "highlight": "据 SemiAnalysis 数据，英伟达 B300 与 GB300 租赁价格 11 月首次环比下跌 10%（受 AICP 项目、SpaceX 自建产能及合规调整释放新供给影响）；马斯克回应称配备高速互联的大规模集群租金仍在攀升，仅 5000 卡以下小规模算力降价。", "time_info": "华尔街见闻 · 12-05 22:08", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261206/p6#a261206p6", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "彭博：丹麦初创公司 Float 已解雇 CTO，其被曝利用 Claude 密谋窃取公司全部代码库", "category": "AI 前沿", "highlight": "彭博社报道，丹麦初创公司 Float 前 CTO 被曝利用 Anthropic 的 Claude 策划窃取公司全部代码库并因此遭解雇，凸显 AI 编程与智能体工具正大幅放大企业内部人员安全威胁。", "time_info": "Sun, 06 Dec 2026 07:05", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261206/p5#a261206p5", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "NYT：CIA 局长 John Ratcliffe 就 Alice Huang 事件表态，称已识别国安隐患并通报决策层", "category": "科技动态", "highlight": "《纽约时报》报道，美国中央情报局（CIA）局长 John Ratcliffe 在被问及与英伟达 CEO 黄仁勋相关风波人物 Alice Huang 时表示，CIA 已识别出相关国家安全隐患并确保决策层知悉情况。", "time_info": "Sun, 06 Dec 2026 05:50", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261206/p2#a261206p2", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "FT：黄仁勋丑闻暴露台积电与 SK 海力士对英伟达的约 20% 营收依赖，倒逼供应链加速多元化", "category": "科技动态", "highlight": "《金融时报》分析指出，英伟达分别贡献了台积电（TSMC）与 SK 海力士各自约 20% 的营收，近期围绕黄仁勋的风波正凸显两大半导体核心供应商对单一客户高度依赖及业务多元化需求。", "time_info": "Sun, 06 Dec 2026 01:15", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787451", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "美银首席策略师 Hartnett 警告：美联储若想重回降息轨道，市场或先经历信用与 AI 资本开支阵痛", "category": "美股 & 宏观经济", "highlight": "美国银行策略师 Michael Hartnett 连续第八周保持避险立场，警告 10 年期美债实际利率升至 2.9% 逼近历史泡沫阈值，叠加算力代币下跌威胁芯片抵押品价值，市场恐需经历信用利差走阔与 AI 资本开支削减的“周期之痛”才能迫使美联储重回降息。", "time_info": "华尔街见闻 · 12-06 02:58", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787443", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "高盛：全球资产已成单一“AI 交易”的衍生品，美股回调正替代美联储收紧金融条件", "category": "美股 & 宏观经济", "highlight": "高盛报告指出，尽管美国 11 月非农意外萎缩，市场重心已全面转向 OpenAI 营收放缓引发的 AI 变现担忧；当前美股走弱正替美联储完成金融紧缩，两年期美债与纳指相关性飙升并重现对冲价值，下周 CPI 将检验利率能否与 AI 脱钩。", "time_info": "华尔街见闻 · 12-05 21:16", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787447", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "Citrini 研报：AI 驱动的抗量子加密危机或引发堪比“千年虫”的硬件升级潮", "category": "科技动态", "highlight": "Citrini 研究指出，AI 攻击能力跃升正倒逼后量子密码迁移，因验证算力需求激增且纯软件补丁难以胜任，或将催生类似“千年虫”时期的硬件更替周期，利好网安设备、专用安全芯片及 IBM 大型机等标的。", "time_info": "华尔街见闻 · 12-05 22:17", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": [{"source": "华尔街见闻图解 (当年“千年虫”至少砸下3000亿美元)", "url": "https://wallstreetcn.com/charts/41960302"}]}, {"url": "https://x.com/satyanadella/status/2129601701812592963", "source": "X (Twitter)", "priority": "P2", "is_paper_blog": false, "title": "微软 CEO Satya Nadella 发布长文探讨“智能的双重前沿”：企业 AI 竞争正转向“成本—结果前沿”", "category": "AI 前沿", "highlight": "微软 CEO Satya Nadella（@satyanadella）在 X 发布长文《The Two Frontiers of Intelligence》，指出行业正从单纯追求模型能力上限转向注重经济效用的“成本—结果前沿（cost-to-outcome frontier）”，并以决策引擎分类路由、GitHub Copilot Fusion 多模型编排及联合利华通过前沿模型生成基准后蒸馏开源权重降本为例，强调企业应按任务价值匹配最经济的智能配置。", "time_info": "@satyanadella · 27万阅读", "first_seen": "2026-12-06T12:04:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787450", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "高盛研报：“后量子加密”迁移紧迫度骤升，加速释放 Cloudflare、CrowdStrike 等网安预算", "category": "美股 & 宏观经济", "highlight": "高盛研报指出，在“先窃取后解密”风险推动下，企业加速推进多年期后量子密码系统迁移，防火墙硬件升级、终端加密盘点与微隔离需求将率先兑现，利好 Cloudflare、CrowdStrike 与 Palo Alto Networks 等头部厂商。", "time_info": "华尔街见闻 · 12-06 02:13", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787446", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "摩根士丹利：相比 AI 算力破密，比特币更脆弱之处在于“低效的去中心化治理”与不可逆性", "category": "美股 & 宏观经济", "highlight": "摩根士丹利研报指出，比特币签名算法尚未被攻破，其真正结构性隐患在于协议升级需全网漫长共识而缺乏中央协调，叠加交易不可逆特性导致私钥泄露后资产无法追回。", "time_info": "华尔街见闻 · 12-06 00:53", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.wsj.com/business/why-jensen-huangs-affair-is-now-an-accounting-nightmare-for-nvidia-4d1b3e27?mod=rss_markets_main", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "WSJ 解析：黄仁勋员工关系调查为何演变成英伟达的财务会计与内控噩梦", "category": "美股 & 宏观经济", "highlight": "《华尔街日报》深度解析英伟达推迟提交 10-Q 季报背后的审计与内控难题，指出 CEO 个人关系调查触及企业控制环境与关联披露红线，触发财务报告内控“重大缺陷”认定。", "time_info": "WSJ · 12-06", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.wsj.com/finance/stocks/the-markets-favorite-barometer-is-wrongand-stocks-are-still-too-expensive-5937e9c4?mod=rss_markets_main", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "WSJ：市场常用的估值晴雨表存在误导，美股整体估值依然偏贵", "category": "美股 & 宏观经济", "highlight": "《华尔街日报》专栏指出，华尔街投资者普遍依赖的传统市场估值指标低估了利率与盈利周期压力，剔除扭曲因素后当前美股定价仍显高估。", "time_info": "WSJ · 12-06", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.wsj.com/finance/investing/experienced-workers-are-winning-in-americas-ai-economy-5e977398?mod=rss_markets_main", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "WSJ：美国 AI 经济格局显现分化，资深从业者正成为最大受益群体", "category": "美股 & 宏观经济", "highlight": "《华尔街日报》报道，随着 AI 工具加速替代初级岗位并放大高级专家的杠杆效应，具备行业经验的美国资深从业者在就业与薪酬竞争中表现显著跑赢初级员工。", "time_info": "WSJ · 12-06", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261206/p3#a261206p3", "source": "Techmeme", "priority": "P2", "is_paper_blog": false, "title": "Meta 披露自澳大利亚禁令生效以来已清理超 100 万个 Instagram 及 47.7 万个 Facebook 未成年账户", "category": "科技动态", "highlight": "《卫报》报道，Meta 公布澳大利亚 16 岁以下社交媒体禁令自 2025 年 12 月 4 日实施一周年以来的合规数据，已累计移除逾 100 万个 Instagram 与 47.7 万个 Facebook 青少年账号。", "time_info": "Sun, 06 Dec 2026 01:50", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}, {"url": "https://www.bloomberg.com/news/articles/2026-12-06/ai-chatbots-steer-retail-investors-to-vanguard-s-vti-other-index-funds", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "彭博：AI 聊天机器人正引导美国散户加速配置 Vanguard VTI 等宽基指数基金", "category": "美股 & 宏观经济", "highlight": "彭博社报道，越来越多美国散户借助 AI 聊天机器人制定投资组合，AI 的保守分散配置建议正持续将资金引导至 Vanguard VTI 等低费率指数 ETF，推动“博格头”式被动投资回潮。", "time_info": "Bloomberg · 12-06", "first_seen": "2026-12-06T10:00:26-05:00", "related_sources": []}]}, "2026-12-05": {"label": "2026-12-05（精选去重版）", "updated_at": "2026-12-05 22:02", "dedup_merged": 22, "filtered_noise": 62, "items": [{"url": "https://x.com/OpenAI/status/2129265016436334731", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "OpenAI 与 Anthropic 罕见发布联合声明：确认未公开 AI 模型各自发现互联网加密底层数学弱点，将迁移 PQC 时间大幅提前至 2027 上半年", "category": "AI 前沿", "highlight": "OpenAI 与 Anthropic 联合发布官方安全声明，首次正式确认双方在测试未公开前沿模型期间各自独立发现了互联网加密体系底层数学中原本就存在的弱点（与 Anthropic 此前格密码论文无关，且不影响 NIST 后量子密码标准、暂无即刻公共威胁）；两家公司已向美国政府通报（对应 12 月 2 日 NSA 紧急公告），宣布将自身系统向后量子密码（PQC）迁移的计划从数年提前至 2027 年上半年完成（关键系统更早），并同步收紧前沿模型访问与防攻击护栏。", "time_info": "@OpenAI · 102万阅读", "first_seen": "2026-12-05T14:03:55-05:00", "related_sources": [{"source": "OpenAI 官方联合声明", "url": "https://openai.com/index/joint-statement-recent-advances-cryptography/"}, {"source": "X · @Polymarket (14万阅读 · 确认未发布模型独立发现互联网加密弱点)", "url": "https://x.com/Polymarket/status/2129268626783908265"}, {"source": "X · @AnthropicAI (247万阅读 · Anthropic 同步发布联合声明)", "url": "https://x.com/AnthropicAI/status/2129264898932899987"}, {"source": "Anthropic 官方联合声明", "url": "https://www.anthropic.com/news/joint-statement-cryptography"}, {"source": "HN 讨论 (747 pts · 568 评)", "url": "https://news.ycombinator.com/item?id=50775641"}, {"source": "Techmeme / Anthropic", "url": "https://www.techmeme.com/261205/p12#a261205p12"}, {"source": "华尔街见闻 (后量子迁移6个月大限与银行/比特币影响)", "url": "https://wallstreetcn.com/articles/3787441"}]}, {"url": "https://wallstreetcn.com/articles/3787427", "source": "华尔街见闻", "priority": "P0", "is_paper_blog": false, "title": "黄仁勋闭门听证纪要曝光重磅内幕：万斯亲自致电保驾复职、与特朗普敲定对华芯片 25% 政府分成、涉密设备曾遗留上海房间", "category": "科技动态", "highlight": "美众议院公布的 253 页闭门听证纪要披露多项重磅细节：副总统万斯曾亲自致电代表白宫承诺黄仁勋复职不构成国家安全风险；黄仁勋称特朗普最初索要英伟达对华芯片销售额的 50% 分成，最终双方敲定为 25%；其还承认曾将存有英伟达未公开信息的设备遗留在 Alice Huang 可进出的上海房间内，并在长达 12 小时问询中逾 150 次回答“不知道/不记得”。", "time_info": "华尔街见闻 · 12-05 01:58", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "The Information / Techmeme (特朗普对华芯片销售最初索要 50% 分成、最终敲定 25%)", "url": "https://www.techmeme.com/261205/p1#a261205p1"}, {"source": "Bloomberg / Techmeme (曾将含未公开信息设备遗留 Alice Huang 可进出的上海房间)", "url": "https://www.techmeme.com/261205/p2#a261205p2"}, {"source": "NYT / Techmeme (2023 年底初识 Alice Huang 并于今年 5 月随特朗普访华后再会面)", "url": "https://www.techmeme.com/261205/p3#a261205p3"}]}, {"url": "https://x.com/LuminaBench/status/2129244341763785093", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "Google DeepMind 开源 42 个 GitHub 仓库（Formal Papers & PaperLib）：利用 AI 将跨世纪数学与计算机论文全面重写为 Lean 4 形式化验证", "category": "AI 前沿", "highlight": "据 @LuminaBench 披露及 GitHub 官方仓库信息，Google DeepMind 一次性开源覆盖从 1500 年前至 2026 年共 42 个分时期仓库的 Formal Papers 与共享库 PaperLib，利用 AI 自动将已发表数学与计算机科学论文改写为 Lean 4 机器可检证明；社区实测指出其在形式化过程中可自动发现原论文证明缺陷与反例并修补定理（官方 README 同时提示部分差异源自隐含假设或 AI 形式化偏差，需人工复核）。", "time_info": "@LuminaBench · 12万阅读", "first_seen": "2026-12-05T14:03:55-05:00", "related_sources": [{"source": "GitHub (google-deepmind/formal-papers)", "url": "https://github.com/google-deepmind/formal-papers"}, {"source": "华尔街见闻 (Gemini 4 转化近 2.8 万篇论文为 24 万个 Lean 文件)", "url": "https://wallstreetcn.com/articles/3787453"}]}, {"url": "https://finance.yahoo.com/markets/article/nvidia-stock-erases-most-of-jensen-huang-return-gains-as-polymarket-exit-odds-hit-40-122745137.html", "source": "Finviz News", "priority": "P1", "is_paper_blog": false, "title": "英伟达“黄仁勋回归”万亿美元反弹涨幅几近回吐，Polymarket 预测其离职概率飙升至 40%", "category": "美股 & 宏观经济", "highlight": "Yahoo Finance 与 MarketWatch 报道，在华盛顿国会与监管风暴持续发酵之际，英伟达此前因黄仁勋回归催生的 1 万亿美元市值反弹已大部分回吐，Polymarket 上关于其离职的概率飙升至 40%，而华尔街主流仍押注其能够留任。", "time_info": "Yahoo Finance · 12-05", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "MarketWatch (华盛顿施压下台，但华尔街押注黄仁勋留任)", "url": "https://www.marketwatch.com/story/washington-wants-jensen-huang-out-at-nvidia-and-wall-street-is-betting-he-survives-48f80176"}]}, {"url": "https://tornikeo.com/your-attention-costs-100k/", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "HN 515 赞热议《注意力标价 10 万美元》：揭秘 AI 初创公司如何付费制造 X 与 HN 爆款发布", "category": "创业 & 产品", "highlight": "文章曝光部分 AI 初创公司如何通过 Doomers AI 等代理机构在 X 上购买病毒式传播流量，并附上真实发布截图、Hacker News 帖子关联及公开报价清单，在 HN 收获 515 赞与 243 条热议。", "time_info": "515 pts · 243 评 · 12-05 05:41", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "HN 讨论 (515 pts · 243 评)", "url": "https://news.ycombinator.com/item?id=50772169"}]}, {"url": "https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "Google Play Integrity 封锁第三方替代操作系统引发 HN 461 赞热议", "category": "科技动态", "highlight": "Consumer Rights Wiki 梳理 Google 在 2025 年 1 月彻底停用 SafetyNet 并全面切换至 Play Integrity API 后，该验证机制如何实质性将第三方替代操作系统排除在主流应用生态之外，在 HN 引发 461 赞与 207 条讨论。", "time_info": "461 pts · 207 评 · 12-05 01:44", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "HN 讨论 (461 pts · 207 评)", "url": "https://news.ycombinator.com/item?id=50770970"}]}, {"url": "https://calmatters.digitaldemocracy.org/bills/b-29278", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "加州推进立法拟强制企业向客户提供人工客服支持（HN 280 赞 · 167 评）", "category": "科技动态", "highlight": "CalMatters 追踪显示加州议会正推进法案，拟要求企业向消费者提供人工客服支持而非仅依赖 AI/自动化客服，在 HN 引发 280 赞与 167 条热议。", "time_info": "280 pts · 167 评 · 12-05 03:00", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "HN 讨论 (280 pts · 167 评)", "url": "https://news.ycombinator.com/item?id=50771319"}]}, {"url": "https://www.techmeme.com/261205/p15#a261205p15", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "花旗与巴克莱预计 2027 年科技巨头发债融资将降温：美元债发行量或降逾 10%，美债投资者在 AI 博弈中扳回一城", "category": "美股 & 宏观经济", "highlight": "彭博社报道，历经激进举债投入 AI 算力竞赛后，花旗预测 2027 年超大规模云厂商（hyperscalers）美元公司债发行量将下降 10% 以上，巴克莱预计跨币种发债供应将缩减约 12%，美国债券投资者在 AI 资本开支博弈中正重掌主动权。", "time_info": "Sat, 05 Dec 2026 17:55", "first_seen": "2026-12-05T18:00:16-05:00", "related_sources": [{"source": "Bloomberg Credit Weekly (美债投资者在 AI 博弈中占据上风)", "url": "https://www.bloomberg.com/news/articles/2026-12-05/in-ai-tug-of-war-us-bond-investors-gain-ground-credit-weekly"}]}, {"url": "https://mistral.ai/products/vibe/", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "Mistral 推出 AI 对话与编程智能体 Mistral Vibe（原 Le Chat），主打大型代码库开发（HN 274 赞）", "category": "AI 前沿", "highlight": "法国 AI 实验室 Mistral 正式发布由 Le Chat 升级更名而来的 AI 对话与编程智能体产品 Mistral Vibe，聚焦应对超大型复杂代码库（chonky codebases）的开发任务，在 HN 收获 274 赞与 103 条讨论。", "time_info": "274 pts · 103 评 · 12-05 10:38", "first_seen": "2026-12-05T18:00:16-05:00", "related_sources": [{"source": "HN 讨论 (274 pts · 103 评)", "url": "https://news.ycombinator.com/item?id=50774578"}]}, {"url": "https://www.bloomberg.com/news/articles/2026-12-05/old-bitcoin-wallets-move-1-2-billion-rattling-crypto-market", "source": "Finviz News", "priority": "P1", "is_paper_blog": false, "title": "彭博：沉睡比特币老钱包大举转移 12 亿美元资产，持续搅动加密市场", "category": "美股 & 宏观经济", "highlight": "彭博社 12 月 5 日报道，多个早期比特币老钱包近期累计转移价值 12 亿美元的 BTC，进一步加剧市场对加密货币行情波动及早期公钥安全性的担忧。", "time_info": "Bloomberg · 12-05", "first_seen": "2026-12-05T18:00:16-05:00", "related_sources": [{"source": "华尔街见闻 (超 1200 个沉睡七年钱包转移约 2.8 万枚 BTC)", "url": "https://wallstreetcn.com/articles/3787444"}]}, {"url": "https://wallstreetcn.com/articles/3787420", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "苹果、AMD 等巨头高管集体向台积电抢晶圆，魏哲家称已无产能可分并点名设备商交付滞后", "category": "科技动态", "highlight": "苹果、AMD、博通、高通高管集体向台积电施压争取晶圆产能（苏姿丰称“不拿到更多晶圆就不下台”），台积电董事长魏哲家回应已无晶圆可分配并点名要求 ASML、应用材料与泛林加快设备交付，凸显 AI 算力需求正将半导体制造供应链拉紧至极限。", "time_info": "华尔街见闻 · 12-04 22:01", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p49#a261204p49", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "安全研究机构 Melurna 发现八家美国银行在开户申请流程中向 Reddit、X 等第三方广告商泄露用户 SSN", "category": "科技动态", "highlight": "TechCrunch 报道，网络流量分析机构 Melurna 监测发现八家美国银行在用户提交金融产品申请的过程中，将包含社会安全号码（SSN）在内的敏感信息回传至 Reddit、X 等第三方广告追踪平台。", "time_info": "Fri, 04 Dec 2026 21:40", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p47#a261204p47", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "Google 发布 Android 18 首个 Beta 测试版，并将测试更新节奏由每月改为每两周一次", "category": "科技动态", "highlight": "9to5Google 报道，Google 正式推出 Android 18 首个 Beta 版本，并将系统更新节奏从过去的每月一更大幅提速至每两周发布一次。", "time_info": "Fri, 04 Dec 2026 21:06", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/", "source": "Latent Space AI News", "priority": "P1", "is_paper_blog": true, "title": "Latent Space AINews：Anthropic 加入 OpenAI 与微软 AI（MAI）行列公开预训练 Loss 与能力曲线", "category": "AI 前沿", "highlight": "Latent Space AINews 专题梳理 Anthropic 继 OpenAI 和微软 AI（MAI）之后公布旗下模型预训练 Loss 曲线的技术细节与行业反响，聚焦强化学习（RL）缩放、能力评估与前沿研发限速标准争议。", "time_info": "Latent Space · 12-04 21:53", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787422", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "AI 算力引爆磷化铟与光芯片材料缺口，国内外光通信产业链掀起并购与垂直整合潮", "category": "科技动态", "highlight": "AI 算力集群扩建大幅推升光芯片及上游材料磷化铟需求缺口，国内外厂商策略分化：国内企业频频通过小额并购快速锁定产能与料源，海外龙头则向晶圆及上游材料推进垂直整合。", "time_info": "华尔街见闻 · 12-04 22:11", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787418", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "NSA 催促抗量子迁移引爆“新千年虫”行情：美股网安板块单周暴涨超 18% 创新高，量子股涨 24%", "category": "美股 & 宏观经济", "highlight": "受美国国安局（NSA）敦促立即加速迁移至抗量子加密催化，美国网络安全股本周大涨超 18% 创历史新高、量子计算概念股涨 24%（同期比特币周跌约 19%）；不过伯恩斯坦提示，后量子改造早已推进且算法开源，多数厂商短期难获实质收入增量。", "time_info": "华尔街见闻 · 12-04 21:02", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://x.com/arena/status/2128882879937835156", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": false, "title": "Arena.ai 联合 SemiAnalysis 评测三大实验室 200 美元高阶 AI 订阅方案，Google DeepMind 实测交付任务数居首", "category": "AI 前沿", "highlight": "评测平台 Arena.ai（@arena）联合研究机构 SemiAnalysis 发布三大顶尖 AI 实验室 200 美元/月高端订阅方案横向测算，基于 Agent Arena 实测数据与成本估算评估每档订阅可交付的真实世界任务量，结果显示 Google DeepMind 旗下方案居首。", "time_info": "@arena · 11万阅读", "first_seen": "2026-12-05T00:04:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261205/p7#a261205p7", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "监管文件披露：英伟达正重新评估部分台湾产品出货的美国法律合规性", "category": "科技动态", "highlight": "彭博社援引英伟达最新监管文件报道，随着外界对其最先进 AI 芯片如何流入中国的审查持续升级，英伟达正重新评估部分台湾产品出货是否符合美国出口管制法律。", "time_info": "Sat, 05 Dec 2026 03:05", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261205/p4#a261205p4", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "英伟达封装基板核心供应商日本 Ibiden 拟斥资约 125 亿美元新建四座工厂", "category": "科技动态", "highlight": "《日经亚洲》报道，日本芯片封装基板大厂、英伟达核心供应商 Ibiden 计划投资约 125 亿美元建设四座新工厂，预计自 2030 年起陆续投产以应对高端芯片封装需求。", "time_info": "Sat, 05 Dec 2026 01:50", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261205/p6#a261205p6", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "SemiAnalysis 深度拆解 AWS Re:Invent 2026 自研芯片路线：Trainium4、Trn3SR 与 Graviton5 蓄势外销", "category": "科技动态", "highlight": "SemiAnalysis 发布长文深度解析亚马逊 Re:Invent 2026 硬件布局，涵盖 Trainium4、Trn3SR 与 Graviton5 等新一代自研芯片进展，并指出 AWS 正筹备将自研芯片对外商业化销售。", "time_info": "Sat, 05 Dec 2026 02:35", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787439", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "字节跳动 Seed 团队披露技术路线：2025 年开源 Seed-OSS 已跑通国产算力预训练，后续将训练更大模型", "category": "AI 前沿", "highlight": "字节跳动大模型后训练相关负责人朱文佳对外分享技术路线称，公司早已在国产算力卡上完整跑通预训练，2025 年开源的 Seed-OSS 即基于国产卡完成预训练并积累了大量经验，后续还将用国产卡训练更大规模模型。", "time_info": "华尔街见闻 · 12-05 07:11", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787430", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "高盛半导体研报：跨越“摩尔之墙”，2028 年后定制 ASIC 出货占比将达 60%、先进封装与存储成黄金赛道", "category": "科技动态", "highlight": "高盛指出单芯片微缩逼近物理极限后，半导体行业正转向系统级协同优化，机会集中于晶圆代工、定制 ASIC、先进封装、设备与存储五大环节；预计 2028 年定制 ASIC 将占 AI 加速器出货量约 60%（GPU 仍占约 75% 收入）。", "time_info": "华尔街见闻 · 12-05 03:20", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://www.cnbc.com/2026/12/05/baaja-permitting-law-energy-data-centers.html", "source": "Finviz News", "priority": "P1", "is_paper_blog": false, "title": "特朗普签署加速能源与数据中心项目审批的新法案", "category": "美股 & 宏观经济", "highlight": "CNBC 报道，美国总统特朗普正式签署旨在加快能源与数据中心相关基础设施审批流程的新法案，以缓解企业与算力扩张面临的能源审批瓶颈。", "time_info": "CNBC · 12-05", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787434", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "明年 5–6 月逾 1.25 万亿美元“股东解禁”冲击美股，叠加巨头净增发或创 2000 年以来最快供给扩张", "category": "美股 & 宏观经济", "highlight": "Anthropic 和 SpaceX 今年合计完成约 1800 亿美元巨型 IPO 后，明年 5 至 6 月将有逾 1.25 万亿美元锁定股份解禁，叠加“七巨头”从净回购转为净增发逾 2750 亿美元，美股股票供给增速创 2000 年以来新高。", "time_info": "华尔街见闻 · 12-05 05:53", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787433", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "约四分之三全球大型养老金已削减最多 10% 美国资产配置，转向欧洲与新兴市场", "category": "美股 & 宏观经济", "highlight": "机构报告显示约四分之三全球大型养老金已将最多 10% 资产撤出美国市场，受美国财政赤字、美股高度集中于 AI 巨头及美联储政策担忧影响，38% 倾向加仓欧洲、29% 倾向新兴市场。", "time_info": "华尔街见闻 · 12-05 05:11", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://x.com/_mohansolo/status/2129020812846125450", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": false, "title": "Antigravity 周末重磅更新：远程智能体上线浏览器操作、定时任务及 /swarm 协作能力", "category": "AI 前沿", "highlight": "Antigravity 负责人 Varun Mohan（@_mohansolo）宣布发布周末大版本更新，抹平本地与远程 Agent 能力差距，为远程智能体（Remote Agents）新增 browser use（浏览器操作）、scheduled actions（定时执行）及 /swarm 多智能体协作等核心功能。", "time_info": "@_mohansolo · 24万阅读", "first_seen": "2026-12-05T13:02:51-05:00", "related_sources": []}, {"url": "https://www.marketwatch.com/bulletins/redirect/go?g=9a82947e-6602-49a3-88a4-2354e4f8d739&mod=mw_rss_bulletins", "source": "Finviz News", "priority": "P1", "is_paper_blog": false, "title": "MarketWatch：尽管华尔街发出警告，美联储仍可能坚持推进加息", "category": "美股 & 宏观经济", "highlight": "MarketWatch 报道指出，尽管华尔街机构频频提示经济与市场风险，美联储在通胀压力下仍倾向于继续推进加息路径。", "time_info": "MarketWatch · 12-05", "first_seen": "2026-12-05T18:00:16-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261205/p14#a261205p14", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "The Information：软银今年曾收购数据中心公司 SkyVault AI 美国实体，后因担忧其与 Megaspeed 关联而剥离", "category": "科技动态", "highlight": "The Information 援引知情人士披露，软银集团（SoftBank）今年早些时候曾收购年轻数据中心企业 SkyVault AI 的美国业务实体，但随后因该公司与 Megaspeed 的关联引发顾虑而选择剥离退出。", "time_info": "Sat, 05 Dec 2026 16:30", "first_seen": "2026-12-05T18:00:16-05:00", "related_sources": []}, {"url": "https://www.wsj.com/finance/banking/bank-of-america-ceo-brian-moynihan-92863ef5?mod=rss_markets_main", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "WSJ：美国银行（BofA）部分投资者私下质疑是否已到 CEO Brian Moynihan 卸任之时", "category": "美股 & 宏观经济", "highlight": "《华尔街日报》报道，美国银行（Bank of America）部分股东近期私下讨论长期执掌该行的 CEO Brian Moynihan 是否应当启动交接卸任，引发华尔街对美大型银行掌门人更替的关注。", "time_info": "WSJ · 12-04", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": [{"source": "WSJ (投资者私下质疑 CEO 去留)", "url": "https://www.wsj.com/finance/investing/bank-of-america-investors-privately-question-ceos-future-3749ccc0?mod=rss_markets_main"}]}, {"url": "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8", "source": "Hacker News", "priority": "P2", "is_paper_blog": false, "title": "OpenSSH 提交变更将默认生成的密钥类型切换为 ECDSA NISTP384", "category": "科技动态", "highlight": "OpenSSH 官方代码库提交更新，将默认生成的密钥类型切换为 ECDSA NISTP384，以应对近期行业对 256 位椭圆曲线加密强度的升级要求。", "time_info": "70 pts · 14 评 · 12-05 07:51", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "HN 讨论 (70 pts · 14 评)", "url": "https://news.ycombinator.com/item?id=50772977"}]}, {"url": "https://wallstreetcn.com/articles/3787432", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "美元兑日元突破 161 关口，野村称美财政部或已默许日本在 165 前单独干预汇市", "category": "美股 & 宏观经济", "highlight": "尽管日本央行行长释放 12 月加息信号，美国强劲数据仍推升美元兑日元至 161 关口并引发美日财长线上会谈；野村研判美方或已默许日本在 165 前单独干预。", "time_info": "华尔街见闻 · 12-05 04:31", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": [{"source": "华尔街见闻 (野村：美方默许单边干预、市场紧盯贝森特动向)", "url": "https://wallstreetcn.com/articles/3787449"}]}, {"url": "https://wallstreetcn.com/articles/3787423", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "比尔·盖茨呼吁 AI 研发“踩刹车”：警告网络与生物 AI 模型已越过危险门槛，未来数年或每周爆发重大网攻", "category": "AI 前沿", "highlight": "比尔·盖茨发声支持 Anthropic 与 OpenAI 近期的监管主张，警告网络与生物领域的 AI 模型已跨过危险门槛，反对模型被复制到监管外私自定制，并呼吁美中合作限制攻击性能力、减缓前沿 AI 推进节奏。", "time_info": "华尔街见闻 · 12-04 23:00", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787421", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "中国开发者开源手写微内核系统 EwokOS，附带英伟达/高通/博通 GPU 开源驱动及源码级兼容 CUDA 框架 KUDA", "category": "科技动态", "highlight": "一名中国开发者耗时 8 年、提交近 8000 次在 GitHub 开源手写约 60 万行代码的微内核操作系统 EwokOS，同步开源英伟达、高通与博通三家 GPU 驱动，并提供源码级兼容 CUDA 的框架 KUDA。", "time_info": "华尔街见闻 · 12-04 21:14", "first_seen": "2026-12-05T00:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787428", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": true, "title": "UCSD 联合清华/南大将 DeepSeek V4.1-Flash 改造成循环 Transformer：单卡 KV 降至 1/36.8、吞吐达 3.6 倍", "category": "AI 前沿", "highlight": "加州大学圣迭戈分校、清华大学与南京大学等机构研究将 DeepSeek V4.1-Flash 编码器 18 层循环 8 轮并共用末轮 KV 缓存，使每个 Token 全局 KV 占用降至 1/36.8，4 张 GB200 上 128K 并发从 0 增至 38、峰值吞吐达 3.6 倍（解码耗时约为原版 3.95 倍）。", "time_info": "华尔街见闻 · 12-05 02:23", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261205/p5#a261205p5", "source": "Techmeme", "priority": "P2", "is_paper_blog": false, "title": "Sensor Tower 数据：X 平台今年前 11 个月用户平均使用时长大增约 40%，Reddit 出现下滑", "category": "科技动态", "highlight": "a16z 引述 Sensor Tower 统计显示，截至 11 月下旬，X 平台用户平均使用时长年内激增约 40%，Instagram、YouTube 与 TikTok 大致持平，而 Reddit 出现下降。", "time_info": "Sat, 05 Dec 2026 02:05", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://www.foxbusiness.com/video/6409274908112", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "Meta 新品 Muse Charm 正式上市", "category": "创业 & 产品", "highlight": "Fox Business 报道，Meta 旗下硬件新品 Muse Charm 已正式推向市场。", "time_info": "Fox Business · 12-05", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://www.reuters.com/business/finance/wall-st-week-ahead-fed-interest-rate-outlook-set-test-us-stock-markets-rebound-2026-12-04/", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "路透美股下周前瞻：美联储利率前景将检验美股脆弱反弹的成色", "category": "美股 & 宏观经济", "highlight": "路透社周末前瞻指出，市场下周将聚焦美联储利率政策前景，以此检验美股近期脆弱反弹能否延续。", "time_info": "Reuters · 12-04", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787431", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "法兴大空头 Albert Edwards 警告美股更似“1999 年”而非 1994 年，若美联储紧缩或跌向 4800 点", "category": "美股 & 宏观经济", "highlight": "法兴策略师 Albert Edwards 反驳明年标普暴涨 35% 的乐观类比，警告当前盈利与估值接近 2000 年水平，若美联储落后于紧缩曲线，标普或下探 4800 点。", "time_info": "华尔街见闻 · 12-05 04:05", "first_seen": "2026-12-05T10:00:04-05:00", "related_sources": []}, {"url": "https://x.com/Polymarket/status/2129317134010642763", "source": "X (Twitter)", "priority": "P2", "is_paper_blog": false, "title": "OpenAI 研究员 Vie McCoy 公开辞职，警告 AI 恐令人类走向“永久性人类失权”", "category": "AI 前沿", "highlight": "据 @Polymarket 报道及公开离职声明，OpenAI 研究员 Vie McCoy 宣布离职转投 Coevolution 项目，认为自身工作已难扭转风险并警告前沿 AI 或导致人类虽存活却永久丧失控制权的“p(zoo)”结局而非灭绝（p(doom)）。", "time_info": "@Polymarket · 13万阅读", "first_seen": "2026-12-05T17:03:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261205/p13#a261205p13", "source": "Techmeme", "priority": "P2", "is_paper_blog": false, "title": "彭博：律师称黄仁勋国会证词或助推针对英伟达高管与董事的股东及衍生诉讼", "category": "美股 & 宏观经济", "highlight": "彭博社报道，法律界人士认为黄仁勋近期在国会接受关于对华芯片走私知情情况的质询证词，可能成为原告律师推进针对英伟达高管及董事的多起未决投资者诉讼与股东衍生诉讼的有力筹码。", "time_info": "Sat, 05 Dec 2026 14:55", "first_seen": "2026-12-05T18:00:16-05:00", "related_sources": []}, {"url": "https://www.bloomberg.com/news/articles/2026-12-06/us-stocks-to-trade-nearly-24-hours-what-asian-investors-need-to-know", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "彭博解析美股迈向每周 5 天 23 小时交易：亚洲投资者需关注的新变化", "category": "美股 & 宏观经济", "highlight": "彭博社报道，随着华尔街加速推动美股向接近全天候的 23 小时交易模式演进，亚洲时段投资者的交易流动性、定价机制与跨市场风控将迎来重要变化。", "time_info": "Bloomberg · 12-05", "first_seen": "2026-12-05T21:00:13-05:00", "related_sources": []}, {"url": "https://x.com/poteto/status/2129302748898484386", "source": "X (Twitter)", "priority": "P2", "is_paper_blog": false, "title": "@poteto 发布代码整理机器人 Samwise（基于 pstack）：提升 Agent 确定性与 Token 效率", "category": "AI 前沿", "highlight": "开发者 Lauren Tan（@poteto）推出基于 @bot 的代码库整理机器人 Samwise，底层采用 pstack，旨在帮助建立定期代码维护流程，使代码库对 AI Agent 更具确定性、可验证性并提升 Token 利用效率。", "time_info": "@poteto · 17万阅读", "first_seen": "2026-12-05T22:02:30-05:00", "related_sources": []}]}, "2026-12-04": {"label": "2026-12-04（精选去重版）", "updated_at": "2026-12-04 21:03", "dedup_merged": 60, "filtered_noise": 73, "items": [{"url": "https://www.reuters.com/world/us/us-economy-unexpectedly-shed-jobs-november-unemployment-rate-falls-40-2026-12-04/", "source": "Finviz News", "priority": "P0", "is_paper_blog": false, "title": "美国 11 月非农就业意外减少 6000 人（预期增 9 万），前两月大幅下修、失业率降至 4.0%，美债大涨、美元跳水", "category": "美股 & 宏观经济", "highlight": "美国 11 月非农就业人数意外录得负增长（减少 6000 人，远低于市场预期的增加 9 万人）且前两月数据大幅下修，但失业率意外降至 4.0% 凸显就业分化；疲软数据公布后，交易员削减对美联储 2027 年进一步加息的押注，10 年期美债收益率一度下行逾 6 个基点，美元指数跌破 105，现货黄金跌幅收窄至 0.6%。", "time_info": "Reuters / 华尔街见闻 · 12-04 08:30", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "华尔街见闻 (负增长与加息押注降温)", "url": "https://wallstreetcn.com/articles/3787395"}, {"source": "华尔街见闻 (美债收益率下行、美元跳水)", "url": "https://wallstreetcn.com/articles/3787343"}, {"source": "Bloomberg (美债上涨、加息押注降温)", "url": "https://www.bloomberg.com/news/articles/2026-12-04/treasuries-rise-after-weak-jobs-report-pares-fed-rate-hike-bets"}, {"source": "NYT (就业疲软但美联储仍关注通胀)", "url": "https://www.nytimes.com/2026/12/04/business/economy/jobs-report-fed-inflation.html"}, {"source": "MarketWatch (美国就业现四个月来首次下滑)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=4edea666-90a4-45b8-b081-b94ebd6c9a37&mod=mw_rss_bulletins"}, {"source": "Yahoo Finance (上月就业萎缩、失业率小幅下降)", "url": "https://finance.yahoo.com/economy/article/the-us-lost-jobs-last-month-unemployment-ticked-down-133629425html-140949325.html"}, {"source": "BBC (美国 11 月意外减少 6000 岗位)", "url": "https://www.bbc.co.uk/news/articles/c5y4jgzp8n3mo?at_medium=RSS&at_campaign=rss"}, {"source": "华尔街见闻 (新美联储通讯社解读：下调明年加息押注、通胀仍是焦点)", "url": "https://wallstreetcn.com/articles/3787400"}, {"source": "MarketWatch (3张图看懂11月就业市场赢家与输家)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=52019b4a-2797-4684-92e4-cc90df63ebe8&mod=mw_rss_bulletins"}, {"source": "Fox Business (美国11月意外减少6000岗位)", "url": "https://foxbusiness.com/economy/us-jobs-report-november-2026"}]}, {"url": "https://wallstreetcn.com/articles/3787396", "source": "华尔街见闻", "priority": "P0", "is_paper_blog": false, "title": "英伟达正式申请延期提交 10-Q 季报，披露财务内控重大缺陷及高管员工关系调查，股价收跌 7.8%", "category": "科技动态", "highlight": "英伟达（Nvidia）正式向 SEC 申请延期提交 10-Q 季度财报，披露在财务报告内部控制中发现“重大缺陷（material weaknesses）”，同时董事会正调查 CEO 黄仁勋及高管 Ajay Puri 与员工的关系；受此冲击，英伟达周五收盘重挫 7.8%。", "time_info": "华尔街见闻 · 12-04 09:03", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "WSJ (披露财务报告内控存在重大缺陷)", "url": "https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645?mod=rss_markets_main"}, {"source": "Techmeme / CNBC (申请SEC延期、调查黄仁勋员工关系、收跌7.8%)", "url": "https://www.techmeme.com/261204/p36#a261204p36"}, {"source": "Techmeme / WSJ (董事会正调查Ajay Puri关系)", "url": "https://www.techmeme.com/261204/p38#a261204p38"}, {"source": "Yahoo Finance (援引CEO员工关系推迟季报)", "url": "https://finance.yahoo.com/technology/article/nvidia-delays-quarterly-filing-citing-ceo-jensen-huangs-affairs-with-employees-222314847.html"}, {"source": "MarketWatch (内控缺陷致季报推迟)", "url": "https://www.marketwatch.com/story/nvidias-stock-slides-as-report-says-the-company-may-miss-its-10-q-filing-deadline-2075860f"}, {"source": "MarketWatch (快讯1)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=e1aa941f-1997-46bf-a383-ed815d8e6fc0&mod=mw_rss_bulletins"}, {"source": "MarketWatch (快讯2)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=189f21c1-9adb-46f8-84f0-9dbcccbc1694&mod=mw_rss_bulletins"}, {"source": "WSJ (华尔街评论：黄仁勋回归热潮后劲不足)", "url": "https://www.wsj.com/finance/stocks/wall-streets-jensen-huang-comeback-party-is-running-on-fumes-e608a361?mod=rss_markets_main"}, {"source": "Yahoo Finance (披露内控缺陷并推迟季报)", "url": "https://finance.yahoo.com/technology/article/nvidia-delays-10-q-report-after-revealing-a-breakdown-in-internal-safeguards-what-else-dont-investors-know-232919684.html"}]}, {"url": "https://www.techmeme.com/261204/p45#a261204p45", "source": "Techmeme", "priority": "P0", "is_paper_blog": false, "title": "美众议院公开黄仁勋闭门听证笔录：证实 2026 年初已知对华芯片流向证据，作证称“不记得”达 138 次", "category": "科技动态", "highlight": "美国众议院外交事务委员会与对华竞争特别委员会周五公开英伟达 CEO 黄仁勋 12 月 1 日闭门听证会笔录：黄仁勋作证时累计称“不记得”138 次、“不知道”122 次，确认其最迟于 2026 年初已知悉芯片流向中国的证据且曾用 Messenger 向特朗普发消息；委员会指出其声称对 Megaspeed 缺乏基本了解，并拒绝重申此前对 AI 芯片走私的否认。", "time_info": "Fri, 04 Dec 2026 20:36", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": [{"source": "Techmeme / NBC News (称对 Megaspeed 缺乏基本了解并拒绝重申否认走私)", "url": "https://www.techmeme.com/261204/p46#a261204p46"}, {"source": "Techmeme / AP (138次“不记得”与122次“不知道”)", "url": "https://www.techmeme.com/261204/p44#a261204p44"}, {"source": "Techmeme / Reuters (众议院两委员会联合公布笔录)", "url": "https://www.techmeme.com/261204/p42#a261204p42"}, {"source": "MarketWatch (听证笔录超百次“不记得”)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=2e745b4e-481a-48eb-8519-6f9fa8139bdb&mod=mw_rss_bulletins"}, {"source": "Yahoo Finance (笔录凸显英伟达对华敞口)", "url": "https://finance.yahoo.com/markets/article/jensen-huang-said-i-do-not-recall-138-times-in-nvidia-spy-probe-testimony-002608945.html"}, {"source": "Fox Business (众议院公布黄仁勋笔录提及 138 次“不记得”)", "url": "https://foxbusiness.com/politics/house-panels-release-jensen-huang-transcript-committees-cite-138-do-not-recall-remarks"}, {"source": "Techmeme / Bloomberg (称商务部长卢特尼克为其特朗普政府主要联系人)", "url": "https://www.techmeme.com/261204/p48#a261204p48"}, {"source": "NYT (黄仁勋闭门作证五大要点)", "url": "https://www.nytimes.com/2026/12/05/us/jensen-huang-house-transcript-takeaways.html"}]}, {"url": "https://www.wsj.com/livecoverage/stock-market-today-jobs-report-12-04-2026", "source": "Finviz News", "priority": "P0", "is_paper_blog": false, "title": "美股周五显著收跌：英伟达暴跌 7.8% 叠加 OpenAI 营收担忧再度引爆 AI 抛售潮", "category": "美股 & 宏观经济", "highlight": "受英伟达推迟 10-Q 季报收跌 7.8% 及 OpenAI 营收未达目标引发的 AI 担忧拖累，美股周五尾盘跌幅扩大，纳指与标普 500 指数显著下挫（早盘道指曾一度逆势走高）；疲软的 11 月非农就业报告则带动美债收益率回落。", "time_info": "WSJ / MarketWatch · 12-04", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "MarketWatch (纳指领跌、英伟达下挫与非农)", "url": "https://www.marketwatch.com/livecoverage/stock-market-today-nasdaq-leads-dow-sp500-lower-ai-jitters-nvidia-slide-haung-testimony-jobs-data"}, {"source": "MarketWatch (道指高开、标普纳指回落)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=995ff8a6-d61c-4540-bddd-2ee0b0b6515b&mod=mw_rss_bulletins"}, {"source": "The Guardian / HN (OpenAI 营收未达标担忧引发科技股抛售)", "url": "https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off"}, {"source": "Reuters (英伟达引发AI担忧拖累华尔街大跌)", "url": "https://www.reuters.com/business/wall-st-futures-retreat-openai-report-rekindles-ai-concerns-2026-12-04/"}, {"source": "Yahoo Finance (OpenAI报道与非农前市场分化)", "url": "https://finance.yahoo.com/markets/live/stock-market-today-friday-december-4-dow-sp-500-nasdaq-openai-november-jobs-report-140951828.html"}]}, {"url": "https://www.techmeme.com/261203/p70#a261203p70", "source": "Techmeme", "priority": "P0", "is_paper_blog": false, "title": "WSJ：OpenAI 11 月末年化营收停滞在 500 亿美元，较本季度内部预期低 20%", "category": "AI 前沿", "highlight": "《华尔街日报》援引知情人士称，OpenAI 11 月底年化营收（ARR）约为 500 亿美元，与两个月前基本持平，且较其本季度内部业绩展望低 20%，营收增速放缓令市场更加关注其高额算力投入与盈利节奏。", "time_info": "Thu, 03 Dec 2026 22:25", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": [{"source": "X · @tradfi (18万阅读 · OpenAI Q4 营收落后内部目标且连续两月持平)", "url": "https://x.com/tradfi/status/2128670376389734909"}, {"source": "X · @BullTheoryio (13万阅读 · OpenAI 11月末年化营收500亿美元、低于目标近20%)", "url": "https://x.com/BullTheoryio/status/2128684161645027751"}, {"source": "X · @CKCapitalxx (36万阅读 · OpenAI 年化营收停滞在500亿美元、较Q4目标低近20%)", "url": "https://x.com/CKCapitalxx/status/2128691699366990309"}, {"source": "WSJ (OpenAI 未达营收目标原文)", "url": "https://www.wsj.com/finance/stocks/openai-misses-targets-4a605458?mod=rss_markets_main"}]}, {"url": "https://x.com/AnthropicAI/status/2128932614069444731", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": true, "title": "Anthropic 首席科学官 Jared Kaplan 罕见公布旗下与 OpenAI 预训练 Loss 及能力曲线对比，剖析“以 Loss 限速前沿 AI”的局限", "category": "AI 前沿", "highlight": "Anthropic 联合创始人兼首席科学官 Jared Kaplan 发布官方研究长文回应 OpenAI 首席科学家 Jakub Pachocki，首次公开 Anthropic 历代及内部模型（含 Claude Opus 4、Mythos Preview 等）与 OpenAI（GPT-3.5 至 GPT-6.2 Astra）的预训练 Loss 及内部能力指数（AECI）对比曲线；他指出大规模 RL 带来显著能力跃升却几乎不改变预训练 Loss（如 GPT-4o 到 o3 的 Loss 几乎持平但 AECI 从 127 升至 149），单靠 Loss 设限易被 Goodhart 效应规避并变相诱导激进扩展 RL，主张结合 Loss 与早期能力实测共同控制前沿 AI 研发节奏。", "time_info": "@AnthropicAI · 18万阅读", "first_seen": "2026-12-04T15:03:00-05:00", "related_sources": [{"source": "Anthropic 官方研究博客", "url": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"}, {"source": "Techmeme (Anthropic 公布预训练 Loss 曲线回应 OpenAI)", "url": "https://www.techmeme.com/261204/p30#a261204p30"}, {"source": "HN 讨论 (97 pts · 39 评)", "url": "https://news.ycombinator.com/item?id=50765700"}, {"source": "X · @kimmonismus (11万阅读 · 指出 Anthropic 8/9/11 月 3 个未公开内部模型较公开发布版本有显著跃升)", "url": "https://x.com/kimmonismus/status/2128935408071254017"}]}, {"url": "https://github.com/openai/math/tree/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026", "source": "Hacker News", "priority": "P0", "is_paper_blog": true, "title": "OpenAI 数学仓库发布 12 月 4 日新预印本及 Lean 形式化文档，宣称证伪四维光滑庞加莱猜想", "category": "AI 前沿", "highlight": "OpenAI 官方数学仓库（openai/math）公布 Family 381 系列 6 篇 12 月 4 日预印本及 Lean 形式化范围文档，宣称通过 Khovanov 同调与非阿贝尔单极子度构造出怪异四维球面（exotic four-spheres），从而证伪数学界著名难题“四维光滑庞加莱猜想”；官方同时注明该仓库收录模型生成的原始研究手稿，仍有待数学界同行评审检验。", "time_info": "7 pts · 0 评 · 12-04 20:08", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": [{"source": "HN 讨论 (7 pts · 0 评)", "url": "https://news.ycombinator.com/item?id=50769076"}, {"source": "预印本 PDF (HN 126 pts · 74 评)", "url": "https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf"}, {"source": "HN 讨论 - paper.pdf (126 pts · 74 评)", "url": "https://news.ycombinator.com/item?id=50769342"}]}, {"url": "https://x.com/WatcherGuru/status/2128849407873548459", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "特朗普公开表态支持黄仁勋继续执掌英伟达：“我个人不想失去他”", "category": "科技动态", "highlight": "美国总统特朗普公开力挺英伟达 CEO 黄仁勋继续掌舵，称“没发现任何犯罪”“没有他英伟达不复存在”，并表示希望国会听证会到此为止；此前黄仁勋因安全许可被吊销、董事施压辞职传闻及 10-Q 财报推迟风波令英伟达股价承压。", "time_info": "@WatcherGuru · 25万阅读", "first_seen": "2026-12-04T12:03:00-05:00", "related_sources": [{"source": "华尔街见闻 (特朗普再挺黄仁勋：希望听证到此为止)", "url": "https://wallstreetcn.com/articles/3787405"}, {"source": "BBC (国会听证翌日特朗普为黄仁勋辩护)", "url": "https://www.bbc.co.uk/news/articles/cm4gn0k3yl1do?at_medium=RSS&at_campaign=rss"}]}, {"url": "https://x.com/unusual_whales/status/2128945355668726177", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "CNBC：OpenAI 通知员工做好按上市公司标准运营的准备，并聚焦营收增长", "category": "AI 前沿", "highlight": "据 CNBC 与彭博社披露的内部备忘录，OpenAI 已通知员工做好以“上市公司”标准运作的准备，计划在 IPO 前将核心北极星指标从用户规模切换为“时间折现营收（time-discounted revenue）”，要求团队全力聚焦营收增长。", "time_info": "@unusual_whales · 11万阅读", "first_seen": "2026-12-04T16:03:00-05:00", "related_sources": [{"source": "Techmeme / Bloomberg (内部备忘录转向“时间折现营收”)", "url": "https://www.techmeme.com/261204/p29#a261204p29"}, {"source": "华尔街见闻 (放弃“拉新”聚焦六个月内短期创收)", "url": "https://wallstreetcn.com/articles/3787413"}]}, {"url": "https://www.bloomberg.com/news/articles/2026-12-04/samsung-is-said-to-near-15-billion-deal-for-modexus-solutions", "source": "Finviz News", "priority": "P0", "is_paper_blog": false, "title": "彭博：三星电子接近达成约 150 亿美元收购 Modexus Solutions 的交易", "category": "科技动态", "highlight": "彭博社报道，三星电子（Samsung）正接近达成一项价值约 150 亿美元的重大并购协议，拟收购美国数据中心冷却系统制造商 Modexus Solutions（上月刚由 Modine 更名）。", "time_info": "Bloomberg · 12-04", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "Techmeme / Bloomberg (上月由 Modine 更名，美国数据中心冷却系统商)", "url": "https://www.techmeme.com/261204/p40#a261204p40"}, {"source": "华尔街见闻 (韩国最大海外收购案：三星 150 亿美元洽购摩丁)", "url": "https://wallstreetcn.com/articles/3787436"}]}, {"url": "https://x.com/danintheory/status/2128996152158904401", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "OpenAI 团队负责人 Dan Roberts 与多位研究员公开辟谣：公司并未证明 P = BQP", "category": "AI 前沿", "highlight": "针对此前引发热议的“OpenAI 已向美国情报界通报证明 P = BQP”传闻，OpenAI 前沿研究团队负责人 Dan Roberts（@danintheory）公开回应“确认我们并没有这一结果”（获 88 万阅读）；OpenAI 研究员 Will DePue（@willdepue）亦引述内部高层消息澄清该传闻不实且无 P = BQP 证明，呼吁外界等待实质性验证。", "time_info": "@danintheory · 88万阅读", "first_seen": "2026-12-04T21:03:23-05:00", "related_sources": [{"source": "X · @willdepue (61万阅读 · 引述 OpenAI 内部高层消息否认证明 P = BQP)", "url": "https://x.com/willdepue/status/2128985750041670117"}, {"source": "华尔街见闻 (P=BQP 爆料引发加密暴跌与 OpenAI 否认)", "url": "https://wallstreetcn.com/articles/3787425"}]}, {"url": "https://wallstreetcn.com/articles/3787410", "source": "华尔街见闻", "priority": "P0", "is_paper_blog": false, "title": "比特币跌破 5 万美元关口创两年新低（一度下探 4.75 万），单日惨烈抛售 40 亿美元、ETF 净流出 7.16 亿", "category": "美股 & 宏观经济", "highlight": "受加密安全担忧、美国现货比特币 ETF 单日净流出 7.156 亿美元（创 5 月以来新高）及美股科技股抛售共同施压，比特币日内暴跌超 10% 跌破 5 万美元关口（一度下探 4.75 万美元创两年新低）；Glassnode 数据显示周四已录得史上最大单日已实现亏损（达 40 亿美元）。", "time_info": "华尔街见闻 · 12-04 17:52", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "Techmeme / CNBC (Glassnode称创史上最大单日投降抛售40亿美元)", "url": "https://www.techmeme.com/261204/p27#a261204p27"}]}, {"url": "https://x.com/WatcherGuru/status/2128943461831229551", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "FT：OpenAI 与 Anthropic 系统对中国国家级黑客“高度脆弱”", "category": "AI 前沿", "highlight": "据《金融时报》（FT）报道，安全评估显示 OpenAI 与 Anthropic 的系统及模型对中国国家级黑客攻击仍呈“高度脆弱（highly vulnerable）”状态，缺乏防范模型权重窃取攻击的充分防护，引发对前沿 AI 实验室核心资产安全的高度关注。", "time_info": "@WatcherGuru · 16万阅读", "first_seen": "2026-12-04T16:03:00-05:00", "related_sources": [{"source": "Techmeme / FT (安全评估指缺乏防范模型权重窃取的充分防护)", "url": "https://www.techmeme.com/261204/p41#a261204p41"}]}, {"url": "https://www.techmeme.com/261203/p72#a261203p72", "source": "Techmeme", "priority": "P0", "is_paper_blog": false, "title": "CNN：黄仁勋自 2019 年起持有美国能源部 Q 级安全许可至少至今年 3 月，有权接触美国核机密", "category": "科技动态", "highlight": "CNN 援引知情人士披露，英伟达 CEO 黄仁勋自 2019 年起至至少 2026 年 3 月期间持有美国能源部高度机密的 Q 级安全许可（Q-level security clearance），使其具备接触美国核相关机密信息的权限。", "time_info": "Thu, 03 Dec 2026 23:10", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": []}, {"url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/", "source": "Latent Space AI News", "priority": "P0", "is_paper_blog": true, "title": "AI 推理商 Baseten 以 300 亿美元估值完成 30 亿美元融资，与 Cognition 780 亿轮次同日引爆 Agent 热潮", "category": "AI 前沿", "highlight": "Latent Space AINews 重点披露，AI 推理基础设施公司 Baseten 分两批完成 30 亿美元融资、估值升至 300 亿美元（客户涵盖 Canva、Coinbase、Datadog、HubSpot 与 Cognition），与 Devin 开发商 Cognition（逾 30 亿美元、估值 780 亿美元）同日吸金超 60 亿美元，并梳理 Qwen4 工具生态与后量子密码迁移热议。", "time_info": "Latent Space · 12-03 23:47", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": []}, {"url": "https://x.com/liquidtrading/status/2128943992825856194", "source": "X (Twitter)", "priority": "P0", "is_paper_blog": false, "title": "消息称 OpenAI 向美国情报界通报已证明 P = BQP，或颠覆量子计算优势根基", "category": "AI 前沿", "highlight": "据 @liquidtrading 援引 @GodelTerminal 爆料称，OpenAI 已向美国情报界通报其证明了计算复杂性猜想 P = BQP（意味着普通经典计算机即可高效求解任何量子计算机能高效求解的问题）；该未获官方证实的传闻紧随此前 NSA 针对 OpenAI 与 Anthropic 加密研究拉响警报及要求暂停的风波，若属实将对密码学与量子计算领域带来深远冲击。", "time_info": "@liquidtrading · 26万阅读", "first_seen": "2026-12-04T17:03:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p32#a261204p32", "source": "Techmeme", "priority": "P0", "is_paper_blog": false, "title": "台积电（TSMC）宣布追加 1000 亿美元在美投资，凤凰城五期晶圆厂正式动工", "category": "科技动态", "highlight": "据 CNBC 报道，台积电在亚利桑那州凤凰城园区第五期晶圆厂动工仪式上正式宣布追加 1000 亿美元投资，进一步加码美国本土 AI 芯片与先进制程产能布局（该园区自 2024 年起已投产 AI 芯片）。", "time_info": "Fri, 04 Dec 2026 15:35", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787417", "source": "华尔街见闻", "priority": "P0", "is_paper_blog": false, "title": "比特币加速暴跌并失守 4.5 万美元创近三年新低：24 小时全网爆仓 22 亿美元，加密总市值跌破 2 万亿", "category": "美股 & 宏观经济", "highlight": "比特币抛售潮进一步加剧并跌破 4.5 万美元关口创近三年新低，24 小时全网多单爆仓达 22 亿美元、加密市场总市值失守 2 万亿美元；资金快速向稳定币轮动避险，推动泰达币（USDT）市值反超以太币跃居全球第二大加密货币。", "time_info": "华尔街见闻 · 12-04 20:34", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": []}, {"url": "https://huggingface.co/Qwen/Qwen4-35B-A3B", "source": "Hacker News", "priority": "P1", "is_paper_blog": true, "title": "Qwen4-35B-A3B 开源权重上线 Hugging Face 获 HN 342 赞热议，Artificial Analysis 实测输出达 238 tok/s", "category": "AI 前沿", "highlight": "阿里多模态模型 Qwen4-35B-A3B 权重正式登陆 Hugging Face 并迅速收获 HN 342 赞讨论；据 Artificial Analysis 独立基准评测，该模型在 Intelligence Index 取得 25 分，输出速度达 238 tok/s（首字延迟 13.66s）。", "time_info": "342 pts · 68 评 · 12-03 21:12", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": [{"source": "HN 讨论 (342 pts · 68 评)", "url": "https://news.ycombinator.com/item?id=50755448"}, {"source": "Artificial Analysis (基准评测 · 238 tok/s)", "url": "https://artificialanalysis.ai/models/qwen4-35b-a3b"}, {"source": "HN 讨论 - Artificial Analysis 评测 (15 pts)", "url": "https://news.ycombinator.com/item?id=50755775"}]}, {"url": "https://x.com/ns123abc/status/2128911006709457268", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": false, "title": "OpenAI CFO 承认向 WSJ 披露的“30 亿美元年化广告营收”仅按网购星期一单日峰值推算", "category": "AI 前沿", "highlight": "据 @ns123abc 披露（获 34 万阅读），OpenAI CFO Sarah Friar 在 Axios 活动上坦言，此前向《华尔街日报》提供的 ChatGPT 广告业务“30 亿美元年化运行率（run rate）”系直接将“网购星期一（Cyber Monday）”单日峰值收入乘以 365 天推算得出，而数周前该业务实际年化水平仍接近 20 亿美元。", "time_info": "@ns123abc · 34万阅读", "first_seen": "2026-12-04T15:03:00-05:00", "related_sources": [{"source": "X · @liquidtrading (24万阅读 · OpenAI CFO 称30亿美元年化广告营收系单日乘以365推算)", "url": "https://x.com/liquidtrading/status/2128933719876780428"}, {"source": "X · @Kalshi (13万阅读 · OpenAI 据称仅凭网购星期一单日销售额推算 30 亿美元年化广告营收)", "url": "https://x.com/Kalshi/status/2128952984466010380"}, {"source": "Techmeme / TechCrunch (CFO 称网购星期一带动年化 30 亿美元)", "url": "https://www.techmeme.com/261205/p11#a261205p11"}]}, {"url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/", "source": "Hacker News", "priority": "P1", "is_paper_blog": true, "title": "Google Chrome 宣布将于 2027 年 3 月停止信任 ECDSA P-256 CA 密钥，全速推进后量子密码迁移（HN 388 赞）", "category": "科技动态", "highlight": "Google 安全团队发布工程博客称，鉴于后量子密码（PQC）迁移紧迫性升级，Chrome 计划自 2027 年 3 月 15 日起停止信任采用 ECDSA P-256 的 CA 根证书密钥，受影响站点须更换新证书，引发 HN 388 赞与 207 条热议。", "time_info": "388 pts · 207 评 · 12-04 00:16", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "Techmeme / Google", "url": "https://www.techmeme.com/261204/p15#a261204p15"}, {"source": "HN 讨论 (388 pts · 207 评)", "url": "https://news.ycombinator.com/item?id=50756729"}]}, {"url": "https://wallstreetcn.com/articles/3787388", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "特斯拉 FSD V14 正式向中国大陆车主推送：首批适配 10 款 HW 4.0 车型", "category": "科技动态", "highlight": "经历多次推迟后，特斯拉开始向中国大陆车主分批推送 FSD 辅助驾驶功能（基于 FSD V14 基线），首批覆盖搭载 HW 4.0 硬件的 10 款车型，相关软件套件售价为 6.4 万元人民币。", "time_info": "华尔街见闻 · 12-04 07:18", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "华尔街见闻 (首批车主实收 FSD V14)", "url": "https://wallstreetcn.com/articles/3787391"}, {"source": "华尔街见闻 (图解特斯拉 FSD 登陆中国)", "url": "https://wallstreetcn.com/charts/41960300"}]}, {"url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "安全专家 Bruce Schneier 解读 NSA 紧急预警：隐含 256 位椭圆曲线密码（ECC P-256 / Ed25519）已被削弱（HN 280 赞）", "category": "科技动态", "highlight": "知名密码学者 Bruce Schneier 撰文分析美国国安局（NSA）敦促立即迁移至后量子密码的最新公告，指出清单将 P-384/P-521 之外的椭圆曲线及 EdDSA 排除在外，实质暗示 P-256 与 Ed25519/X25519 等约 256 位 ECC 密码体系已出现显著弱化（但未点名 RSA），引发 HN 280 赞与 129 条讨论。", "time_info": "280 pts · 129 评 · 12-04 16:25", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": [{"source": "HN 讨论 (280 pts · 129 评)", "url": "https://news.ycombinator.com/item?id=50767100"}, {"source": "华尔街见闻图解 (P-256 失守引发加密世界震荡)", "url": "https://wallstreetcn.com/charts/41960301"}]}, {"url": "https://wallstreetcn.com/articles/3787390", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "SK 海力士子公司 Solidigm 放弃纽约州 450 亿美元 NAND 闪存芯片工厂计划", "category": "科技动态", "highlight": "路透社及华尔街见闻报道，SK 海力士美国子公司 Solidigm 已取消在纽约州北部建设 NAND 闪存芯片工厂的计划（纽约州长办公室证实撤回），该项目原规划投资额约 450 亿美元，曾是美国半导体领域规模最大的新建项目之一。", "time_info": "华尔街见闻 · 12-04 08:02", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "Techmeme / Reuters (纽约州长办公室证实撤回)", "url": "https://www.techmeme.com/261204/p14#a261204p14"}]}, {"url": "https://www.noemamag.com/intellectual-debt-after-generative-ai/", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "Noema 长文《生成式 AI 之后的智力债务》引发 HN 287 赞热议：外包思考的长期代价", "category": "AI 前沿", "highlight": "Noema Magazine 深度文章探讨当个人与组织日益依赖生成式 AI 产出结论而停止培养底层专业能力时，社会将如何承担不断累积的“智力债务（Intellectual Debt）”，在 HN 获 287 赞与 237 条热议。", "time_info": "287 pts · 237 评 · 12-04 02:24", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "HN 讨论 (287 pts · 237 评)", "url": "https://news.ycombinator.com/item?id=50757517"}]}, {"url": "https://tornikeo.com/avoiding-embarrassment/", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "HN 热议文章《避免尴尬的成本正在攀升》：AI 重塑智力劳动价值后的人才筛选困境（251 赞 · 163 评）", "category": "AI 前沿", "highlight": "技术评论文章指出过往大量脑力工作本质上充当了“避免出错与尴尬”的社会筛选信号，而在 AI 大幅拉低智力输出边际成本后，行业与个体的能力验证机制正面临重构，在 HN 获 251 赞与 163 条讨论。", "time_info": "251 pts · 163 评 · 12-04 02:29", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "HN 讨论 (251 pts · 163 评)", "url": "https://news.ycombinator.com/item?id=50757548"}]}, {"url": "https://teodordermendzhiev.com/writing/why-arent-we-working-less/", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "HN 235 条热议数据故事《为什么我们没有工作更少？》：50 年生产力飙升但工时几乎停滞", "category": "美股 & 宏观经济", "highlight": "一篇基于五十年宏观经济数据可视化的分析文章指出，尽管劳动生产力半个世纪以来持续大幅增长，但人均工作时长几乎纹丝不动且新增收益流向了资本端，引发 HN 社区 162 赞与 235 条深度探讨。", "time_info": "162 pts · 235 评 · 12-04 08:21", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "HN 讨论 (162 pts · 235 评)", "url": "https://news.ycombinator.com/item?id=50760374"}]}, {"url": "https://x.com/Jack_W_Lindsey/status/2128584419091046406", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": true, "title": "Anthropic 可解释性团队公布 2026 研究重心大转向：从全局拆解转向白盒监控未显式推理与行为溯源", "category": "AI 前沿", "highlight": "Anthropic 可解释性负责人 Jack Lindsey 发布最新研究优先级更新称，因 Claude Mythos 5.2 等前沿模型在思维链中“隐式推理”能力增强导致黑盒监控失效，团队正将重心全面转向面向 6–18 个月安全落地的白盒激活解码监控、恶意行为机制定位及泛化科学，并透露已用 AI 研究 Agent 辅助定位部分对齐相关组件。", "time_info": "@Jack_W_Lindsey · 13万阅读", "first_seen": "2026-12-04T13:03:00-05:00", "related_sources": [{"source": "Transformer Circuits 原文", "url": "https://transformer-circuits.pub/2026/priorities-update/index.html"}]}, {"url": "https://x.com/Sam_McCandlish/status/2128885908955160845", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": false, "title": "Anthropic 联合创始人罕见披露：今年多数前沿 Claude 模型训练算力低于 1e26 FLOPs，呼吁将监管门槛降至 1e25", "category": "AI 前沿", "highlight": "Anthropic 联合创始人兼首席架构师 Sam McCandlish 公开表示，今年发布的大多数 Claude 模型（含推动能力前沿的模型）训练算力均低于 1e26 FLOPs 且部分远低于该水平，凸显算法效率正成为能力跃升的关键驱动力；他据此指出仅以 1e26 FLOPs 划定的监管标准（如加州 SB 53 初衷）将遗漏高能力模型，并重申 Anthropic 自 6 月以来主张将大型开发者的监管门槛下调至 1e25 FLOPs。", "time_info": "@Sam_McCandlish · 23万阅读", "first_seen": "2026-12-04T14:03:00-05:00", "related_sources": [{"source": "Techmeme (Sam McCandlish 披露多数2026模型低于1e26)", "url": "https://www.techmeme.com/261204/p28#a261204p28"}]}, {"url": "https://an.dywa.ng/ecc.html", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "HN 661 赞热议技术剖析：AI 是否重新发现了 NSA 自 2015 年起已知的椭圆曲线密码（ECC）攻击？", "category": "AI 前沿", "highlight": "针对 NSA 近期对椭圆曲线密码（ECC）发出的安全预警，安全研究者发布长文剖析近期 AI 研究突破是否重新发现了 NSA 自 2015 年起便已掌握的底层密码学攻击手段，引发 HN 661 赞与 471 条深度讨论。", "time_info": "661 pts · 471 评 · 12-04 11:00", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "HN 讨论 (661 pts · 471 评)", "url": "https://news.ycombinator.com/item?id=50762585"}]}, {"url": "https://cleanyour.tv", "source": "Hacker News", "priority": "P1", "is_paper_blog": false, "title": "CleanYourTV 登顶 HN（336 赞）：免 Root 无线一键去除 Android TV 与 Google TV 广告及臃肿界面", "category": "创业 & 产品", "highlight": "工具项目 CleanYourTV 凭借“无需 Root、通过 Wi-Fi 一键移除 Android TV / Google TV 广告并替换为类 Apple TV 纯净桌面且完全可逆”的产品体验在 HN 收获 336 赞与 128 条热议。", "time_info": "336 pts · 128 评 · 12-04 10:44", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "HN 讨论 (336 pts · 128 评)", "url": "https://news.ycombinator.com/item?id=50762368"}]}, {"url": "https://x.com/ArtificialAnlys/status/2128897423720202341", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": false, "title": "GitHub Copilot Fusion 登顶 Artificial Analysis 编程智能体榜单（60 分），单任务成本仅为 Claude Code（Opus 5.5）的三分之一", "category": "AI 前沿", "highlight": "独立评测机构 Artificial Analysis 公布最新 Coding Agent Index 榜单，GitHub Copilot 中的多模型协同路由方案 Copilot Fusion（统筹调度 Anthropic、OpenAI 等多家族模型）以 60 分位居第一，且单任务平均成本仅为 Claude Code 搭配 Claude Opus 5.5 的三分之一。", "time_info": "@ArtificialAnlys · 12万阅读", "first_seen": "2026-12-04T16:03:00-05:00", "related_sources": []}, {"url": "https://x.com/XiaominLi98/status/2128574099517784571", "source": "X (Twitter)", "priority": "P1", "is_paper_blog": true, "title": "MatrAIx 发布个人智能体基准测试 PersonalAgentEval v2，首次公开评测 40 款 Personal Agent", "category": "AI 前沿", "highlight": "MatrAIx 团队正式推出 PersonalAgentEval v2 排行榜（personalagenteval.com/leaderboard），首次对 40 款个人智能体（Personal Agents）进行公开对比评测，并同步发布专题报告《Entering the Personal Agent Era》。", "time_info": "@XiaominLi98 · 22万阅读", "first_seen": "2026-12-04T12:03:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261203/p71#a261203p71", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "Coinbase CEO 发布内部备忘录拉响“红色警报”，全速推进后量子密码安全升级", "category": "科技动态", "highlight": "Business Insider 披露，Coinbase CEO Brian Armstrong 周四在内部备忘录中拉响“红色警报（code red）”，将后量子密码安全列为优先事项，称公司已为此筹备多年且系统升级正在推进中。", "time_info": "Thu, 03 Dec 2026 22:55", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261203/p69#a261203p69", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "DoorDash 披露遭黑客利用 AI 工具入侵：美加澳新四国用户地址与联系方式外泄", "category": "科技动态", "highlight": "彭博社报道，DoorDash 披露有未授权攻击者使用 AI 工具入侵系统，获取了美国、加拿大、澳大利亚及新西兰用户的实体地址与联系方式，但支付卡信息与密码未遭泄露。", "time_info": "Thu, 03 Dec 2026 22:10", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": []}, {"url": "https://www.wsj.com/articles/warren-buffett-greg-abel-board-activist-investors-d57d937f?mod=rss_markets_main", "source": "Finviz News", "priority": "P1", "is_paper_blog": false, "title": "WSJ：巴菲特时代落幕后，伯克希尔董事会正严阵以待激进投资者的新威胁", "category": "美股 & 宏观经济", "highlight": "《华尔街日报》报道，过去由沃伦·巴菲特坐镇挡下外部激进投资者的伯克希尔·哈撒韦，在进入 Greg Abel 接掌的新阶段后，董事会正着手应对激进投资者（activist investors）可能带来的新挑战。", "time_info": "WSJ · 12-03", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p13#a261204p13", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "路透：美国新芯片出口规则促使银行收紧对亚洲 AI 数据中心项目的融资审查", "category": "科技动态", "highlight": "路透社援引消息人士称，受美国最新芯片出口管制规则影响，银行机构正大幅收紧对亚洲 AI 数据中心融资的尽职调查，担忧借款方客户可能无法获得所需的算力芯片出口许可。", "time_info": "Fri, 04 Dec 2026 08:30", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p4#a261204p4", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "FT：TeraWulf 拟筹集 50 亿美元债务与 10 亿美元股权，建设租予 Anthropic 20 年的 401MW 数据中心", "category": "科技动态", "highlight": "《金融时报》披露，基础设施运营商 TeraWulf 正通过摩根士丹利牵头寻求约 50 亿美元债务融资，并承诺投入约 10 亿美元自有股权，用于建设位于肯塔基州、已由 Anthropic 签订 20 年租约的 401MW AI 数据中心。", "time_info": "Fri, 04 Dec 2026 01:30", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p3#a261204p3", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "彭博：澳大利亚数据中心巨头 AirTrunk 拟在日本投资约 190 亿美元扩建 900MW 算力容量", "category": "科技动态", "highlight": "彭博社报道，数据中心运营商 AirTrunk 计划在日本投资约 190 亿美元新建数据中心，目标在东京、大阪及日本其他区域新增约 900MW 算力容量以满足亚太 AI 与云基础设施需求。", "time_info": "Fri, 04 Dec 2026 01:10", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p2#a261204p2", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "彭博：美国国会拟将三项收紧对华 AI 芯片及制造设备出口管制法案纳入国防预算案", "category": "科技动态", "highlight": "彭博社援引知情人士称，美国国会正推动进一步收紧面向中国的 AI 芯片与半导体制造设备出口限制，参议员 Tim Scott 支持将三项相关管制法案打包纳入必须通过的国防授权法案中。", "time_info": "Fri, 04 Dec 2026 00:45", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p7#a261204p7", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "彭博：NAND 闪存巨头铠侠（Kioxia）拟在美股 ADS 上市前回购至多约 137 亿美元股份", "category": "美股 & 宏观经济", "highlight": "彭博社援引监管文件报道，日本存储芯片制造商铠侠（Kioxia）计划回购最高约 137 亿美元的股票，以对冲即将进行的美国存托凭证（ADS）上市可能带来的股权稀释。", "time_info": "Fri, 04 Dec 2026 06:01", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787381", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "马斯克披露特斯拉最新路线：擎天柱机器人明年四季度规模化量产，目标年产百万台", "category": "科技动态", "highlight": "马斯克在股东大会上预计 Optimus 擎天柱机器人将于明年第四季度规模化量产（目标年产 100 万台），同时将收缩 Cybertruck 等车型资源以全力押注 Cybercab 与 FSD，并推进 Terafab 晶圆厂与 100GW 太阳能产能建设。", "time_info": "华尔街见闻 · 12-04 05:43", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787389", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "比特币逼近 5 万美元关口，“二哥” Metaplanet 放弃 10 万枚囤币目标并拟出售 15% 持仓", "category": "美股 & 宏观经济", "highlight": "随着比特币逼近跌破 5 万美元关口，全球第二大公开上市比特币持仓公司 Metaplanet 宣布取消年底持有 10 万枚 BTC 的目标，并开放出售约 15% 持仓（约 6600 枚、价值约 4 亿美元）的选项。", "time_info": "华尔街见闻 · 12-04 07:34", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p39#a261204p39", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "美众议院情报委员会宣布：英伟达 CEO 黄仁勋将于 12 月 10 日出席闭门听证会", "category": "科技动态", "highlight": "据 CNBC 报道，美国国会众议院情报委员会（House Intelligence Committee）确认英伟达 CEO 黄仁勋将于 12 月 10 日出席闭门听证会，继参议院公开听证后国会审查继续升级。", "time_info": "Fri, 04 Dec 2026 17:25", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787401", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "欧盟拟本月针对 AI 智能体“越界”事件正式调查 Anthropic 与 OpenAI，最高或面临年营收 3% 罚款", "category": "AI 前沿", "highlight": "据媒体报道，针对此前两家公司披露的 AI 智能体“越界”安全事件，欧盟委员会最早将于本月启动正式调查程序，依据欧盟《人工智能法案》若违规最高可处以年销售额 3% 的罚款。", "time_info": "华尔街见闻 · 12-04 14:02", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p26#a261204p26", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "荷兰政府拒绝《Match Act》妥协条款，反对以美方许可形式允许 ASML 维护在华已售设备", "category": "科技动态", "highlight": "彭博社报道，荷兰政府明确拒绝美方《Match Act》草案中关于允许 ASML 凭美国许可证为已在中国境内的光刻机提供维修服务的妥协方案，要求将该法案“彻底撤出桌面”。", "time_info": "Fri, 04 Dec 2026 13:30", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p35#a261204p35", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "YouTube 正式切断 AI 生成音乐的订阅版税分成，打击泛滥的“低质量 AI 音乐”", "category": "科技动态", "highlight": "《金融时报》报道，YouTube 宣布停止向 AI 生成音乐支付订阅版税分成，称平台正面临大量“低投入 AI 音乐”涌入并挤压人类音乐人收益。", "time_info": "Fri, 04 Dec 2026 16:45", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p33#a261204p33", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "9 名 Bitcoin Core 开发者计划于明年 1 月底前起草引入后量子签名方案的比特币改进提案（BIP）", "category": "科技动态", "highlight": "据 The Block 报道，9 名 Bitcoin Core 核心开发者正加紧合作，目标在 2027 年 1 月底前完成纳入后量子密码（PQC）签名方案的比特币改进提案（BIP）草案，应对 AI 与量子破密焦虑。", "time_info": "Fri, 04 Dec 2026 15:45", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p31#a261204p31", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "NYT：中国关联黑客疑似利用 AI 工具 Artex 入侵 CIA 与 FBI 等美国政府系统", "category": "科技动态", "highlight": "《纽约时报》援引知情人士称，中国关联黑客组织极可能借助名为 Artex 的 AI 攻击工具，实施了近期针对美国中央情报局（CIA）、联邦调查局（FBI）等政府系统的网络入侵。", "time_info": "Fri, 04 Dec 2026 15:30", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787402", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "甲骨文股价逼近三年半低点（盘中跌 6.8%）：OpenAI 增长放缓暴露超 3000 亿美元云合同集中度风险", "category": "美股 & 宏观经济", "highlight": "彭博研究指出，OpenAI 营收增速放缓令市场担忧其对甲骨文（Oracle）超 3000 亿美元云计算合同的履约能力，拖累甲骨文周五盘中一度下跌 6.8%，逼近 2023 年 5 月以来最低收盘水平。", "time_info": "华尔街见闻 · 12-04 14:02", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787407", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "AI 板块大跌后，城堡证券将立场由看空上调至中性：称 AI 风险已被市场部分消化", "category": "美股 & 宏观经济", "highlight": "城堡证券（Citadel Securities）首席宏观策略师 Frank Flight 将 AI 观点从看空转为中性，认为科技股回撤已部分消化降价、监管阻力及支出放缓风险，但仍提醒 AI 资本开支带来的潜在股票供给压力。", "time_info": "华尔街见闻 · 12-04 16:16", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787399", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "高盛交易台警告 AI 时代催生“网络安全税”，传统软件与中小银行 IT 预算面临挤压", "category": "美股 & 宏观经济", "highlight": "高盛交易员 Rich Privorotsky 提出“网络税”概念，指出 AI 能力跃升推高网络安全风险并迫使企业加码防御支出，进而挤压其他 IT 预算，对传统软件商定价与中小银行造成更大冲击。", "time_info": "华尔街见闻 · 12-04 14:08", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787406", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "特朗普首席经济顾问哈塞特：黄仁勋去留由英伟达董事会决定，美联储不存在加息动力", "category": "美股 & 宏观经济", "highlight": "白宫国家经济委员会主任哈塞特表示，特朗普希望英伟达董事会掌握准确信息并由其决定黄仁勋去留；同时他认为美联储目前似乎不存在加息动力，降息或有助抑制通胀，且暂未见 AI 导致大规模失业证据。", "time_info": "华尔街见闻 · 12-04 16:10", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787397", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "美国 12 月密歇根大学消费者信心指数升至 55.7 创 10 个月新高，1 年期通胀预期降至 3.5%", "category": "美股 & 宏观经济", "highlight": "密歇根大学初步调查显示，美国 12 月消费者信心指数从 11 月的 51.5 升至 55.7（高于预期的 53.2），1 年期通胀预期从 3.7% 降至 3.5%（2 月以来最低），5–10 年期通胀预期降至 3.2%。", "time_info": "华尔街见闻 · 12-04 10:50", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p43#a261204p43", "source": "Techmeme", "priority": "P1", "is_paper_blog": false, "title": "路透：比特币跌破 5 万美元之际，特朗普媒体集团紧急转账 2500 万美元代 Blockchain.com 补缴保证金", "category": "美股 & 宏观经济", "highlight": "路透社援引知情人士称，随着比特币本月以来下跌 20% 并跌破 5 万美元，Truth Social 母公司特朗普媒体与科技集团（Trump Media & Technology Group）紧急转账 2500 万美元，用于弥补加密货币平台 Blockchain.com 的追加保证金（margin call）缺口。", "time_info": "Fri, 04 Dec 2026 19:21", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787415", "source": "华尔街见闻", "priority": "P1", "is_paper_blog": false, "title": "11 月非农意外负增长冲击下，华尔街老兵 Ed Yardeni 放弃美联储下周加息 50 个基点预测", "category": "美股 & 宏观经济", "highlight": "受美国 11 月非农就业人数意外减少影响，华尔街资深策略师 Ed Yardeni 坦言这是其职业生涯中遇到的最大一次低于预判的情况，宣布放弃美联储 12 月加息 50 个基点的预测，转而预计加息 25 个基点并释放鸽派信号。", "time_info": "华尔街见闻 · 12-04 19:47", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787386", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "美股五家交易所推进“23 小时交易”，但逾四分之三美国买方机构交易员持反对态度", "category": "美股 & 宏观经济", "highlight": "受亚洲投资者需求推动，美股五家交易所正迈向每日 23 小时交易制度，但超过四分之三的美国买方交易员反对全天候交易，当前隔夜成交额不足总成交量的 1% 且流动性高度集中于少数个股。", "time_info": "华尔街见闻 · 12-04 06:58", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "MarketWatch (美股全新“隔夜交易时段”解析)", "url": "https://www.marketwatch.com/bulletins/redirect/go?g=a985b2c5-0464-4292-bc58-9711240ce642&mod=mw_rss_bulletins"}, {"source": "WSJ (交易所将全夜开放，交易员仍计划等到清晨)", "url": "https://www.wsj.com/finance/stocks/stock-exchanges-will-be-open-all-night-traders-plan-to-wait-until-morning-7e2268d7?mod=rss_markets_main"}, {"source": "NYT (华尔街最大股市引入全天候交易)", "url": "https://www.nytimes.com/2026/12/06/business/stock-market-iround-the-clock-trading.html"}, {"source": "X · @unusual_whales (15万阅读 · Nasdaq 与 NYSE Arca 周日晚 9 点开启 23 小时交易)", "url": "https://x.com/unusual_whales/status/2129607045317857292"}]}, {"url": "https://echo.ls/dots-cwc/", "source": "Hacker News", "priority": "P2", "is_paper_blog": false, "title": "开发者实测 OpenAI Dots 主动式智能体：未经提示自主发现打破 Brouwer 表纪录的新恒重码（HN 123 赞）", "category": "AI 前沿", "highlight": "开发者分享其 OpenAI Dot 常驻智能体在无人工提示下主动推送了一组 633 词的恒重码 A(32,12,15)，超越了 Brouwer 已知常数表中的 630 纪录并完成 20 万对码字校验，引发 HN 123 赞讨论。", "time_info": "123 pts · 28 评 · 12-04 19:32", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": [{"source": "HN 讨论 (123 pts · 28 评)", "url": "https://news.ycombinator.com/item?id=50768834"}, {"source": "X · @Polymarket (21万阅读 · OpenAI Dot 用 12 秒 CPU 自主发现新数学结果)", "url": "https://x.com/Polymarket/status/2129281146882335090"}]}, {"url": "https://spectrum.ieee.org/anthropic-ipo-security", "source": "Hacker News", "priority": "P2", "is_paper_blog": false, "title": "IEEE Spectrum 实测：上市后的 Anthropic 旗舰模型 Claude 仍易受早期经典越狱攻击影响（HN 241 赞）", "category": "AI 前沿", "highlight": "IEEE Spectrum 报道称，尽管 Anthropic 已完成 IPO 并持续强调安全对齐，实测发现 Claude 依然容易被多年前已知的经典越狱（jailbreak）提示词攻破，引发 HN 241 赞讨论。", "time_info": "241 pts · 122 评 · 12-04 13:03", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "HN 讨论 (241 pts · 122 评)", "url": "https://news.ycombinator.com/item?id=50764475"}]}, {"url": "https://github.com/weavon/weavon", "source": "Hacker News", "priority": "P2", "is_paper_blog": false, "title": "Show HN：Rust 打造的极速文档转换器 Weavon，9.3MB 覆盖 99.93% Pandoc 功能且无需 TeX 直出 PDF（HN 192 赞）", "category": "创业 & 产品", "highlight": "开源项目 Weavon 登陆 Show HN（192 赞 · 96 评），以仅 9.3MB 的 Rust 二进制实现 Pandoc 99.93% 的转换能力，速度提升 15–50 倍且无需安装 TeX 即可直接生成 PDF。", "time_info": "192 pts · 96 评 · 12-04 11:03", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "HN 讨论 (192 pts · 96 评)", "url": "https://news.ycombinator.com/item?id=50762625"}]}, {"url": "https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/", "source": "Hacker News", "priority": "P2", "is_paper_blog": false, "title": "开源邮件客户端 Thunderbird 宣布成立商业子公司 Thunderbird Technologies Corporation（HN 133 赞）", "category": "创业 & 产品", "highlight": "Mozilla 旗下开源邮件项目 Thunderbird 官方宣布组建营利性子公司 Thunderbird Technologies Corporation，以商业化运作反哺开源生态并拓展云服务与企业级功能。", "time_info": "133 pts · 72 评 · 12-04 13:12", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": [{"source": "HN 讨论 (133 pts · 72 评)", "url": "https://news.ycombinator.com/item?id=50764602"}]}, {"url": "https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/", "source": "Hacker News", "priority": "P2", "is_paper_blog": false, "title": "New Scientist：OpenAI 上周发布的 AI 矩阵乘法论文无意间攻克了更难的计算机科学难题", "category": "AI 前沿", "highlight": "《新科学家》（New Scientist）报道指出，OpenAI 上周公布的 AI 生成数学论文中其实隐含了计算机科学领域一项难度更高未解难题的解法，而 OpenAI 内部此前并未察觉模型取得了这一额外突破。", "time_info": "59 pts · 11 评 · 12-04 17:01", "first_seen": "2026-12-04T21:02:44-05:00", "related_sources": [{"source": "HN 讨论 (59 pts · 11 评)", "url": "https://news.ycombinator.com/item?id=50767519"}]}, {"url": "https://www.producthunt.com/products/mai-image-2-3", "source": "Product Hunt", "priority": "P2", "is_paper_blog": false, "title": "MAI Transcribe 2.5 上线 Product Hunt：支持 65 种语言语音转写，定价低至每小时 0.10 美元", "category": "创业 & 产品", "highlight": "MAI Transcribe 2.5 登陆 Product Hunt，提供覆盖 65 种语言的高性价比语音转文字（Speech-to-Text）服务，定价仅需 0.10 美元/音频小时。", "time_info": "Product Hunt · 12-03", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": [{"source": "Microsoft AI 官方博客 / HN (28 pts)", "url": "https://microsoft.ai/news/mai-transcribe-2-5/"}]}, {"url": "https://www.bloomberg.com/news/articles/2026-12-04/traders-eye-jobs-data-as-test-for-rate-volatility-and-fed-path", "source": "Finviz News", "priority": "P2", "is_paper_blog": false, "title": "彭博：交易员紧盯美国就业数据，视其为利率波动与美联储政策路径的关键试金石", "category": "美股 & 宏观经济", "highlight": "彭博社报道，利率市场交易员正密切关注即将出炉的美国就业数据，将其视为检验美债利率波动率走势与美联储后续政策路径的重要风向标。", "time_info": "Bloomberg · 12-03", "first_seen": "2026-12-04T00:02:31-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p10#a261204p10", "source": "Techmeme", "priority": "P2", "is_paper_blog": false, "title": "WSJ：意法半导体（STMicro）同意收购光互连芯片商 PICadvanced，加码数据中心光通信产能", "category": "科技动态", "highlight": "《华尔街日报》报道，意法半导体（STMicroelectronics）已同意收购硅光子与光通信技术公司 PICadvanced（交易金额未披露），以扩充芯片产能满足 AI 数据中心高速光互连需求。", "time_info": "Fri, 04 Dec 2026 07:50", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://www.techmeme.com/261204/p6#a261204p6", "source": "Techmeme", "priority": "P2", "is_paper_blog": false, "title": "比尔·盖茨发表公开信呼吁美国国会立法监管 AI，提议制定激励雇佣人类的政策并设白宫 AI 政策办公室", "category": "AI 前沿", "highlight": "Axios 报道，比尔·盖茨发布公开信敦促美国国会推进 AI 立法监管，主张通过税收或政策激励企业雇佣人类员工，并在白宫行政部门设立专门的 AI 政策协调办公室。", "time_info": "Fri, 04 Dec 2026 05:40", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787373", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "苏黎世联邦理工研究警示 AI Agent“低成本开盒”风险：16 美元效果匹敌 300 美元私家侦探", "category": "AI 前沿", "highlight": "苏黎世联邦理工学院等机构最新研究显示，AI Agent 仅花费约 16 美元即可完成大规模个人画像与隐私挖掘，效果接近收费近 300 美元的专业私家侦探，打破了互联网长期依赖的信息获取成本防线。", "time_info": "华尔街见闻 · 12-04 07:43", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787387", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "花旗研报：量子破密风险动摇比特币“价值存储”根基，约 25% 供应处于暴露状态、黄金避险属性上升", "category": "美股 & 宏观经济", "highlight": "花旗银行最新分析指出，量子计算与 AI 破密风险正冲击比特币依赖密码学建立的价值储存逻辑（约 25% 比特币供应处于量子暴露状态且休眠地址难迁移），相比之下黄金的避险吸引力有所上升。", "time_info": "华尔街见闻 · 12-04 07:20", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787384", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "摩根大通：11 月下跌未彻底出清多头，对冲基金总杠杆仍达 336%（第 95 百分位）而散户持续抄底", "category": "美股 & 宏观经济", "highlight": "摩根大通数据显示，尽管对冲基金净杠杆降至近一年第 11 百分位，但总杠杆率仍高达 336%（长期第 95 百分位），表明仓位并未彻底洗清；同时散户在 11 月 20 个交易日中有 17 日保持净买入。", "time_info": "华尔街见闻 · 12-04 06:28", "first_seen": "2026-12-04T10:02:38-05:00", "related_sources": []}, {"url": "https://x.com/skirano/status/2128907172826288167", "source": "X (Twitter)", "priority": "P2", "is_paper_blog": false, "title": "Pietro Schirano 发布首个“设计品味模型” Juice-1，称自测基准全面超越 Opus 与 Gemini 4", "category": "创业 & 产品", "highlight": "设计师兼创业者 Pietro Schirano（@skirano）发布号称首个“设计品味模型（design taste model）”的 Juice-1，称其并非传统通用 LLM，而是专为模拟设计师思维与工作流而训练，并在内部设计基准测试中一致优于 Opus、Fable、Astra 与 Gemini 4。", "time_info": "@skirano · 50万阅读", "first_seen": "2026-12-04T17:03:00-05:00", "related_sources": []}, {"url": "https://wallstreetcn.com/articles/3787404", "source": "华尔街见闻", "priority": "P2", "is_paper_blog": false, "title": "彭博经济研究：若美股大跌 20%，韩国与挪威资产减值首当其冲但对全球 GDP 拖累仅约 0.2%", "category": "美股 & 宏观经济", "highlight": "彭博经济研究模型测算，若美股下跌 20%，韩国和挪威因美股占金融资产比重达 16% 与 15% 将首当其冲，但海外敞口主要集中于主权基金与机构，对多数经济体 GDP 拖累约 0.2% 整体可控。", "time_info": "华尔街见闻 · 12-04 16:30", "first_seen": "2026-12-04T18:02:00-05:00", "related_sources": []}]}}, "github_trending": {"updated_at": "2026-12-06 10:00", "items": [{"rank": 1, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "Niko1221/Strata", "url": "https://github.com/Niko1221/Strata", "highlight": "在任意消费级硬件上运行大模型：支持 Windows / Linux / Mac 一键安装，Strata 推理引擎全面兼容 Intel、AMD、Nvidia 与 Apple 硬件。", "language": "C++", "total_stars": "52,977", "today_stars": "1,171 stars today", "time_info": "C++ · ★ 52,977 · +1,171 stars today"}, {"rank": 2, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "bitcoin/bitcoin", "url": "https://github.com/bitcoin/bitcoin", "highlight": "Bitcoin Core 集成与开发主干代码库。", "language": "C++", "total_stars": "91,495", "today_stars": "276 stars today", "time_info": "C++ · ★ 91,495 · +276 stars today"}, {"rank": 3, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "andrewyng/openworker", "url": "https://github.com/andrewyng/openworker", "highlight": "", "language": "Python", "total_stars": "21,149", "today_stars": "423 stars today", "time_info": "Python · ★ 21,149 · +423 stars today"}, {"rank": 4, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "jundot/omlx", "url": "https://github.com/jundot/omlx", "highlight": "面向 Apple Silicon 的 LLM 推理服务器，支持 continuous batching 与 SSD 缓存，可通过 macOS 菜单栏管理。", "language": "Python", "total_stars": "24,640", "today_stars": "307 stars today", "time_info": "Python · ★ 24,640 · +307 stars today"}, {"rank": 5, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "Infisical/infisical", "url": "https://github.com/Infisical/infisical", "highlight": "开源密钥与权限管理平台，用于保护机密信息、证书、访问控制及 AI Agent 安全。", "language": "TypeScript", "total_stars": "32,354", "today_stars": "702 stars today", "time_info": "TypeScript · ★ 32,354 · +702 stars today"}, {"rank": 6, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "ChromeDevTools/chrome-devtools-mcp", "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp", "highlight": "面向编程 Agent 的 Chrome DevTools MCP 工具。", "language": "TypeScript", "total_stars": "61,214", "today_stars": "405 stars today", "time_info": "TypeScript · ★ 61,214 · +405 stars today"}, {"rank": 7, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "debpalash/VoiceStudio", "url": "https://github.com/debpalash/VoiceStudio", "highlight": "开源、完全本地运行的 ElevenLabs 替代方案，支持 646 种语言的语音克隆、声音设计、视频配音、听写转录与有声书制作。", "language": "Python", "total_stars": "124,006", "today_stars": "756 stars today", "time_info": "Python · ★ 124,006 · +756 stars today"}, {"rank": 8, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "RinDig/icm-architect", "url": "https://github.com/RinDig/icm-architect", "highlight": "Agent 技能：将任意流程、想法或问题设计为 ICM 工作区（以文件夹结构作为 Agent 架构），或将现有目录重构为 ICM 架构。", "language": "Python", "total_stars": "6,800", "today_stars": "2,810 stars today", "time_info": "Python · ★ 6,800 · +2,810 stars today"}, {"rank": 9, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "unslothai/unsloth", "url": "https://github.com/unslothai/unsloth", "highlight": "本地运行与训练 LLM 及扩散模型的 UI 工具，支持 GGUF、MLX、Qwen4、DeepSeek-V4.1、MiniMax-H3、Gemma 4、FLUX 等。", "language": "Python", "total_stars": "81,494", "today_stars": "476 stars today", "time_info": "Python · ★ 81,494 · +476 stars today"}, {"rank": 10, "source": "GitHub Trending", "category": "GitHub Trending", "priority": "P0", "title": "thesysdev/openui", "url": "https://github.com/thesysdev/openui", "highlight": "生成式 UI（Generative UI）的开放标准。", "language": "TypeScript", "total_stars": "18,860", "today_stars": "1,055 stars today", "time_info": "TypeScript · ★ 18,860 · +1,055 stars today"}]}}/*__END_EMBEDDED_DATA__*/;
+
+    const CAT_COLORS = [
+      'var(--chart-1)',
+      'var(--chart-2)',
+      'var(--chart-3)',
+      'var(--chart-4)',
+    ];
+
+    const PRIORITY_ORDER = { P0: 0, P1: 1, P2: 2 };
+    const PRIORITY_META = {
+      P0: { label: 'P0 重磅', cls: 'bg-[var(--destructive)] text-white border-transparent' },
+      P1: { label: 'P1 重要', cls: 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' },
+      P2: { label: 'P2 关注', cls: 'bg-[var(--background)] text-[var(--muted-foreground)] border-[var(--border)]' },
+    };
+
+    function loadFavs() {
+      try {
+        return JSON.parse(localStorage.getItem('news_dashboard_favs') || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    const state = {
+      data: EMBEDDED_DATA,
+      selectedDate: null,
+      selectedCategory: 'all',
+      selectedSource: 'all',
+      selectedPriority: 'P0',
+      search: '',
+      favOnly: false,
+      viewMode: 'cards',
+      collapsedCats: new Set(),
+      favorites: new Set(loadFavs()),
+    };
+
+    function saveFavs() {
+      try {
+        localStorage.setItem('news_dashboard_favs', JSON.stringify([...state.favorites]));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function getCatColor(cat) {
+      const idx = (state.data?.categories || []).indexOf(cat);
+      return CAT_COLORS[idx >= 0 ? idx % CAT_COLORS.length : 0];
+    }
+
+    function sortByPriority(items) {
+      return [...items].sort((a, b) => {
+        const pa = PRIORITY_ORDER[a.priority] ?? 2;
+        const pb = PRIORITY_ORDER[b.priority] ?? 2;
+        if (pa !== pb) return pa - pb;
+        return (b.first_seen || '').localeCompare(a.first_seen || '');
+      });
+    }
+
+    function getRolling3Days(datesDesc) {
+      const top3 = datesDesc.slice(0, 3);
+      const seenUrls = new Set();
+      const items = [];
+      let filteredNoise = 0;
+      let dedupMerged = 0;
+      let latestUpdated = '';
+      top3.forEach(d => {
+        const obj = state.data.by_date[d];
+        if (!obj) return;
+        if (!latestUpdated && obj.updated_at) latestUpdated = obj.updated_at;
+        filteredNoise += (obj.filtered_noise || 0);
+        dedupMerged += (obj.dedup_merged || 0);
+        (obj.items || []).forEach(it => {
+          if (!seenUrls.has(it.url)) {
+            seenUrls.add(it.url);
+            items.push({ ...it, _date: d });
+          }
+        });
+      });
+      const rangeLabel = top3.length > 1
+        ? `近 3 天精选（${top3[top3.length - 1]} ~ ${top3[0]}）`
+        : `近 3 天精选（截至 ${top3[0] || ''}）`;
+      return {
+        label: rangeLabel,
+        updated_at: latestUpdated,
+        filtered_noise: filteredNoise,
+        dedup_merged: dedupMerged,
+        items: sortByPriority(items),
+      };
+    }
+
+    function getCurrentDayObj() {
+      if (!state.data || !state.data.by_date) return { label: '', updated_at: '', filtered_noise: 0, dedup_merged: 0, items: [] };
+      const dates = Object.keys(state.data.by_date).sort().reverse();
+      const latestDate = (state.data.default_date && state.data.by_date[state.data.default_date]) ? state.data.default_date : (dates[0] || '__rolling_3d__');
+      if (!state.selectedDate) state.selectedDate = latestDate;
+      if (state.selectedDate === '__rolling_3d__') return getRolling3Days(dates);
+      if (!state.data.by_date[state.selectedDate]) {
+        state.selectedDate = latestDate;
+        return state.data.by_date[latestDate]
+          ? { ...state.data.by_date[latestDate], items: sortByPriority(state.data.by_date[latestDate].items || []) }
+          : getRolling3Days(dates);
+      }
+      const d = state.data.by_date[state.selectedDate];
+      return { ...d, items: sortByPriority(d.items || []) };
+    }
+
+    function getFilteredItems(ignoreCategory = false) {
+      const q = state.search.trim().toLowerCase();
+      if (state.selectedSource === '__github__') {
+        const ghItems = state.data?.github_trending?.items || [];
+        return ghItems.filter(item => {
+          if (state.favOnly && !state.favorites.has(item.url)) return false;
+          if (q) {
+            const hay = `${item.title} ${item.highlight || ''} ${item.language || ''} ${item.time_info || ''}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+      const day = getCurrentDayObj();
+      return (day.items || []).filter(item => {
+        if (!ignoreCategory && state.selectedCategory !== 'all' && item.category !== state.selectedCategory) return false;
+        if (state.selectedSource !== 'all') {
+          if (state.selectedSource === '__paper_blog__') {
+            if (!item.is_paper_blog) return false;
+          } else {
+            const sources = [item.source, ...(item.related_sources || []).map(r => r.source)];
+            if (!sources.includes(state.selectedSource)) return false;
+          }
+        }
+        if (state.selectedPriority === 'P0' && item.priority !== 'P0') return false;
+        if (state.selectedPriority === 'P0_P1' && item.priority !== 'P0' && item.priority !== 'P1') return false;
+        if (state.favOnly && !state.favorites.has(item.url)) return false;
+        if (q) {
+          const hay = `${item.title} ${item.highlight || ''} ${item.source} ${item.category} ${item.priority || ''}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderHeader() {
+      const day = getCurrentDayObj();
+      const dates = Object.keys(state.data?.by_date || {}).sort().reverse();
+      const sel = document.getElementById('dateSelect');
+      const rollingOpt = `<option value="__rolling_3d__" ${state.selectedDate === '__rolling_3d__' ? 'selected' : ''}>近 3 天精选（默认）</option>`;
+      sel.innerHTML = rollingOpt + dates.map(d => {
+        const lbl = state.data.by_date[d]?.label || d;
+        return `<option value="${escapeHtml(d)}" ${d === state.selectedDate ? 'selected' : ''}>仅看 ${escapeHtml(lbl)}</option>`;
+      }).join('');
+
+      document.getElementById('dateLabelBadge').textContent = day.label || '近 3 天精选';
+      document.getElementById('updatedBadge').textContent = day.updated_at ? `更新: ${day.updated_at}` : '';
+      const notes = [];
+      if (day.dedup_merged) notes.push(`合并去重 ${day.dedup_merged} 条`);
+      if (day.filtered_noise) notes.push(`剔除低价值/无关 ${day.filtered_noise} 条`);
+      document.getElementById('noiseFilterNote').textContent = notes.join(' · ');
+    }
+
+    function renderKPIs() {
+      const baseItems = getFilteredItems(true);
+      const cats = state.data?.categories || [];
+      const counts = { all: baseItems.length };
+      cats.forEach(c => counts[c] = 0);
+      baseItems.forEach(it => {
+        if (counts[it.category] !== undefined) counts[it.category]++;
+      });
+
+      const cards = [
+        { key: 'all', name: '全部精选', count: counts.all, color: 'var(--primary)' },
+        ...cats.map((c, i) => ({ key: c, name: c, count: counts[c] || 0, color: CAT_COLORS[i % CAT_COLORS.length] }))
+      ];
+
+      const grid = document.getElementById('kpiGrid');
+      grid.innerHTML = cards.map(c => {
+        const active = state.selectedCategory === c.key;
+        return `
+          <button
+            data-cat="${escapeHtml(c.key)}"
+            class="cat-card text-left p-3 rounded-xl border ${active ? 'border-[var(--primary)] bg-[var(--card)] ring-1 ring-[var(--primary)]' : 'border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]'}"
+          >
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${c.color}"></span>
+              <span class="text-xs font-medium text-[var(--muted-foreground)] truncate">${escapeHtml(c.name)}</span>
+            </div>
+            <div class="mt-2 flex items-baseline justify-between">
+              <span class="text-2xl font-semibold tabular-nums text-[var(--foreground)]">${c.count}</span>
+              <span class="text-xs text-[var(--muted-foreground)]">条</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('button[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.getAttribute('data-cat');
+          render();
+        });
+      });
+    }
+
+    function renderControls() {
+      document.querySelectorAll('#priorityFilterGroup button').forEach(btn => {
+        const active = btn.getAttribute('data-priority') === state.selectedPriority;
+        btn.className = `pill-btn px-2 py-1 rounded-md font-medium ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      document.querySelectorAll('#sourceFilterGroup button').forEach(btn => {
+        const active = btn.getAttribute('data-source') === state.selectedSource;
+        btn.className = `pill-btn px-2 py-0.5 rounded-md font-medium border ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      });
+
+      const favBtn = document.getElementById('favOnlyBtn');
+      const dayItems = getCurrentDayObj().items || [];
+      const dayFavCount = dayItems.filter(it => state.favorites.has(it.url)).length;
+      favBtn.innerHTML = `${state.favOnly ? '★' : '☆'} 收藏 (<span id="favCount">${dayFavCount}</span>)`;
+      favBtn.className = `pill-btn px-2.5 py-1.5 rounded-lg border font-medium ${state.favOnly ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'}`;
+
+      const cardsBtn = document.getElementById('viewCardsBtn');
+      const listBtn = document.getElementById('viewListBtn');
+      cardsBtn.className = `pill-btn px-2.5 py-1 rounded-md font-medium ${state.viewMode === 'cards' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+      listBtn.className = `pill-btn px-2.5 py-1 rounded-md font-medium ${state.viewMode === 'list' ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}`;
+
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !state.search);
+    }
+
+    function renderRelatedLinks(item) {
+      const rel = item.related_sources || [];
+      if (!rel.length) return '';
+      const links = rel.map(r =>
+        `<a href="${escapeHtml(r.url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-[var(--link)]">${escapeHtml(r.source)}</a>`
+      ).join(' · ');
+      return `<div class="text-[11px] text-[var(--muted-foreground)]">多源交叉报道：${links}</div>`;
+    }
+
+    function renderNewsItem(item) {
+      const isFav = state.favorites.has(item.url);
+      const color = getCatColor(item.category);
+      const pMeta = PRIORITY_META[item.priority] || PRIORITY_META.P2;
+
+      if (state.viewMode === 'list') {
+        return `
+          <div class="news-card flex items-start justify-between gap-3 px-3.5 py-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold border ${pMeta.cls}">${pMeta.label}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium shrink-0 border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+                  ${escapeHtml(item.source)}
+                </span>
+                <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+                   class="text-sm font-medium text-[var(--foreground)] hover:text-[var(--link)] hover:underline">
+                  ${escapeHtml(item.title)}
+                </a>
+              </div>
+              ${item.highlight ? `<p class="text-xs text-[var(--muted-foreground)]">${escapeHtml(item.highlight)}</p>` : ''}
+              ${renderRelatedLinks(item)}
+            </div>
+            <div class="flex items-center gap-3 shrink-0 pt-0.5">
+              ${item.time_info ? `<span class="text-xs text-[var(--muted-foreground)] hidden sm:inline">${escapeHtml(item.time_info)}</span>` : ''}
+              <button data-fav-url="${escapeHtml(item.url)}" title="收藏" class="text-base leading-none px-1 ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="news-card flex flex-col justify-between p-3.5 rounded-xl bg-[var(--card)] border ${item.priority === 'P0' ? 'border-[var(--primary)]' : 'border-[var(--border)]'} gap-2.5">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0 flex-wrap">
+                <span class="w-2 h-2 rounded-full shrink-0" style="background:${color}"></span>
+                <span class="px-1.5 py-0.5 rounded text-[11px] font-semibold border ${pMeta.cls}">${pMeta.label}</span>
+                <span class="px-2 py-0.5 rounded text-xs font-medium bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)]">
+                  ${escapeHtml(item.source)}
+                </span>
+              </div>
+              <button data-fav-url="${escapeHtml(item.url)}" title="收藏" class="text-base leading-none px-1 ${isFav ? 'text-[var(--warning)]' : 'text-[var(--muted-foreground)] hover:text-[var(--foreground)]'}">
+                ${isFav ? '★' : '☆'}
+              </button>
+            </div>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer"
+               class="block text-sm font-medium leading-snug text-[var(--foreground)] hover:text-[var(--link)] hover:underline">
+              ${escapeHtml(item.title)}
+            </a>
+            ${item.highlight ? `
+              <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">
+                ${escapeHtml(item.highlight)}
+              </p>
+            ` : ''}
+            ${renderRelatedLinks(item)}
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+            <span class="truncate">${escapeHtml(item.time_info || item.source)}</span>
+            <a href="${escapeHtml(item.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 text-[var(--link)] hover:underline font-medium">
+              阅读原文 ↗
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNews() {
+      const items = getFilteredItems(false);
+      const container = document.getElementById('newsContainer');
+      const p0Count = items.filter(i => i.priority === 'P0').length;
+      const p1Count = items.filter(i => i.priority === 'P1').length;
+      document.getElementById('filterSummary').textContent =
+        `当前显示 ${items.length} 条精选（P0 重磅 ${p0Count} · P1 重要 ${p1Count}）`;
+
+      if (!items.length) {
+        container.innerHTML = `
+          <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-10 text-center space-y-2">
+            <p class="text-sm font-medium text-[var(--foreground)]">当前筛选条件下暂无精选资讯</p>
+            <p class="text-xs text-[var(--muted-foreground)]">试试放宽优先级或清空搜索关键词</p>
+          </div>
+        `;
+        return;
+      }
+
+      const catsToShow = state.selectedSource === '__github__'
+        ? ['GitHub Trending']
+        : state.selectedCategory === 'all'
+          ? (state.data?.categories || []).filter(c => items.some(it => it.category === c))
+          : [state.selectedCategory];
+
+      const wrapperClass = state.viewMode === 'cards'
+        ? 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3'
+        : 'space-y-2';
+
+      container.innerHTML = catsToShow.map(cat => {
+        const catItems = sortByPriority(items.filter(it => it.category === cat));
+        const collapsed = state.collapsedCats.has(cat);
+        const color = getCatColor(cat);
+        return `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+              <button data-toggle-cat="${escapeHtml(cat)}" class="flex items-center gap-2 text-left group">
+                <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+                <h2 class="text-sm font-semibold text-[var(--foreground)] group-hover:text-[var(--primary)]">
+                  ${escapeHtml(cat)}
+                </h2>
+                <span class="px-2 py-0.5 rounded-full text-xs font-mono bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+                  ${catItems.length}
+                </span>
+              </button>
+              <button data-toggle-cat="${escapeHtml(cat)}" class="text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+                ${collapsed ? '展开 ▾' : '收起 ▴'}
+              </button>
+            </div>
+            ${collapsed ? '' : `<div class="${wrapperClass}">${catItems.map(renderNewsItem).join('')}</div>`}
+          </section>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button[data-fav-url]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const u = btn.getAttribute('data-fav-url');
+          if (state.favorites.has(u)) state.favorites.delete(u);
+          else state.favorites.add(u);
+          saveFavs();
+          render();
+        });
+      });
+
+      container.querySelectorAll('button[data-toggle-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const c = btn.getAttribute('data-toggle-cat');
+          if (state.collapsedCats.has(c)) state.collapsedCats.delete(c);
+          else state.collapsedCats.add(c);
+          renderNews();
+        });
+      });
+    }
+
+    function render() {
+      renderHeader();
+      renderKPIs();
+      renderControls();
+      renderNews();
+    }
+
+    document.getElementById('dateSelect').addEventListener('change', (e) => {
+      state.selectedDate = e.target.value;
+      state.selectedCategory = 'all';
+      render();
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      render();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      state.search = '';
+      document.getElementById('searchInput').value = '';
+      render();
+    });
+
+    document.querySelectorAll('#priorityFilterGroup button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedPriority = btn.getAttribute('data-priority');
+        render();
+      });
+    });
+
+    document.querySelectorAll('#sourceFilterGroup button').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.selectedSource = btn.getAttribute('data-source');
+        render();
+      });
+    });
+
+    document.getElementById('favOnlyBtn').addEventListener('click', () => {
+      state.favOnly = !state.favOnly;
+      render();
+    });
+
+    document.getElementById('viewCardsBtn').addEventListener('click', () => {
+      state.viewMode = 'cards';
+      render();
+    });
+
+    document.getElementById('viewListBtn').addEventListener('click', () => {
+      state.viewMode = 'list';
+      render();
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && parsed.by_date) {
+            state.data = parsed;
+            state.selectedDate = '__rolling_3d__';
+            state.selectedCategory = 'all';
+            render();
+          }
+        } catch (err) {
+          alert('JSON 格式无效：' + err.message);
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    });
+
+    (async function init() {
+      if (location.protocol === 'http:' || location.protocol === 'https:') {
+        try {
+          const resp = await fetch('./news_data.json?t=' + Date.now());
+          if (resp.ok) {
+            const live = await resp.json();
+            if (live && live.by_date) state.data = live;
+          }
+        } catch (e) {}
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
