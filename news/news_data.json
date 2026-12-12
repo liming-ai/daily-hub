@@ -1,0 +1,2282 @@
+{
+  "last_updated": "2026-12-12T00:02:30-10:00",
+  "timezone": "Pacific/Honolulu",
+  "categories": [
+    "AI 前沿",
+    "科技动态",
+    "创业 & 产品",
+    "美股 & 宏观经济"
+  ],
+  "default_date": "2026-12-12",
+  "by_date": {
+    "2026-12-12": {
+      "label": "2026-12-12（精选去重版）",
+      "updated_at": "2026-12-12 00:02",
+      "dedup_merged": 4,
+      "filtered_noise": 10,
+      "items": [
+        {
+          "url": "https://www.techmeme.com/261212/p10#a261212p10",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "得州电网运营商披露：429 个申请并网的数据中心项目中 286 个尚无客户，18 个合计 11GW 项目遭推迟",
+          "category": "科技动态",
+          "highlight": "彭博社报道，得克萨斯州电网运营商表示，申请接入电网的 429 个数据中心项目中多达 286 个（约三分之二）尚未确定实际客户，目前已推迟 18 个合计 11GW 用电需求项目的并网审批。",
+          "time_info": "Sat, 12 Dec 2026 02:50",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787953",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "摩根大通：DRAM 与 NAND 价格或于 2027 年上半年见顶，LTA 与 HBM 助力存储厂商盈利穿越周期",
+          "category": "科技动态",
+          "highlight": "摩根大通研报预计 DRAM 与 NAND 价格将在 2027 年上半年见顶、2028 年趋于平衡或轻度过剩；但由于长期协议（LTA）已锁定逾 50% DRAM 与逾 40% NAND 出货量，叠加 HBM 与服务器需求拉动高毛利产能，存储厂商利润率有望在价格回调时保持韧性。",
+          "time_info": "华尔街见闻 · 12-11 21:43",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787951",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "阿波罗首席经济学家警告 2027 年双重考验：美债长端利率恐居高不下，企业 AI 支出增速骤降至 0.2%",
+          "category": "美股 & 宏观经济",
+          "highlight": "阿波罗首席经济学家 Torsten Slok 警告，财政赤字扩大、国债供需失衡及能源库存消耗或令美国长端利率维持高位；同时云厂商自由现金流预计将在 2026–2027 年转负，企业 AI 支出增速从 7 月的 42% 骤降至 9 月的 0.2%，若终端需求未能跟上，AI 投资热潮或面临调整。",
+          "time_info": "华尔街见闻 · 12-11 20:46",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p9#a261212p9",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Zeta Global 完成 5.25 亿美元收购企业客户数据平台 Tealium，另附最高约 2 亿美元业绩对赌",
+          "category": "创业 & 产品",
+          "highlight": "HPCwire 报道，营销技术公司 Zeta Global 已正式完成对企业客户数据平台（CDP）Tealium 的 5.25 亿美元收购交易，并设有与 Tealium 2027–2029 年财务表现挂钩的约 2 亿美元额外对赌条款。",
+          "time_info": "Sat, 12 Dec 2026 02:40",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p8#a261212p8",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Chainalysis 拟以约 1 亿美元股票收购 a16z 支持的 AI Agent 支付初创公司 Gen Labs",
+          "category": "创业 & 产品",
+          "highlight": "CTech 援引知情人士报道，区块链分析公司 Chainalysis 收购以色列初创公司 Gen Labs，交易对价据称约为 1 亿美元股票；Gen Labs 此前曾获 a16z 等机构 3,400 万美元投资，专注 AI Agent 支付区块链基础设施。",
+          "time_info": "Sat, 12 Dec 2026 02:15",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p7#a261212p7",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "台湾监管机构批准高通约 7,800 万美元收购可穿戴眼动追踪技术商见臻科技（Ganzin）",
+          "category": "科技动态",
+          "highlight": "Taiwan News 报道，台湾监管部门正式批准高通（Qualcomm）以约 7,800 万美元全资收购位于新北的可穿戴眼动追踪模组与软件初创公司见臻科技（Ganzin Technology）。",
+          "time_info": "Sat, 12 Dec 2026 02:00",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787958",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "潘建伟：2035 年或现容错通用量子计算机并威胁现行公钥密码，呼吁尽早迁移抗量子加密体系",
+          "category": "科技动态",
+          "highlight": "中国科学院院士、中国科大常务副校长潘建伟表示，到 2035 年有望实现容错通用量子计算机，将对现行公钥密码体系构成实质性威胁，建议尽早部署向抗量子计算密码体系迁移。",
+          "time_info": "华尔街见闻 · 12-11 23:06",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787949",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "知名空头查诺斯警告 AI 基建狂热或重演科网泡沫：标普 500 增量利润仅数百亿，远低于万亿级年 Capex",
+          "category": "美股 & 宏观经济",
+          "highlight": "知名空头吉姆·查诺斯（Jim Chanos）警告当前 AI 投资热潮与互联网泡沫相似，其估算 AI 为标普 500 带来的增量利润仅约 300 亿至 600 亿美元，远低于约 1 万亿美元的年度资本开支，需警惕估值调整与产业链盈利落差风险。",
+          "time_info": "华尔街见闻 · 12-11 19:19",
+          "first_seen": "2026-12-12T00:00:05-10:00",
+          "related_sources": []
+        }
+      ]
+    },
+    "2026-12-11": {
+      "label": "2026-12-11（精选去重版）",
+      "updated_at": "2026-12-11 23:02",
+      "dedup_merged": 57,
+      "filtered_noise": 91,
+      "items": [
+        {
+          "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+          "source": "Hacker News",
+          "priority": "P0",
+          "is_paper_blog": true,
+          "title": "OpenAI 正式发布旗舰模型 GPT-6.3 Astra：网络安全能力首达 Critical 级，Codex 引入超长自主持久模式（HN 406 赞）",
+          "category": "AI 前沿",
+          "highlight": "OpenAI 发布新一代旗舰模型 GPT-6.3 Astra，安全评估首次触及网络安全“Critical”与 AI 自我改进“High”阈值；模型支持音视频原生联合处理，在 Codex 与 Responses API 引入可独立运行数小时至超一天的持久模式，并维持 $8/$40 百万 tokens API 定价（速度提升 25%、订阅用户配额增至 3 倍），在 HN 引发 406 赞与 186 条热议。",
+          "time_info": "406 pts · 186 评 · 12-11 08:57",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (406 pts · 186 评)",
+              "url": "https://news.ycombinator.com/item?id=50857431"
+            },
+            {
+              "source": "Techmeme / OpenAI (网络安全能力达 Critical、AI 自我改进达 High 阈值)",
+              "url": "https://www.techmeme.com/261211/p20#a261211p20"
+            },
+            {
+              "source": "Techmeme / The Verge (支持原生音视频联合处理，分析更快速且低成本)",
+              "url": "https://www.techmeme.com/261211/p21#a261211p21"
+            },
+            {
+              "source": "Techmeme / 9to5Mac (Codex 与 Responses API 引入持久模式，可独立运行逾一天)",
+              "url": "https://www.techmeme.com/261211/p22#a261211p22"
+            },
+            {
+              "source": "Techmeme / VentureBeat (维持 $8/$40 API 定价、提速 25% 且订阅用量增至 3 倍)",
+              "url": "https://www.techmeme.com/261211/p23#a261211p23"
+            },
+            {
+              "source": "华尔街见闻 (OpenAI 发布新的 Astra AI 模型 GPT-6.3 Astra)",
+              "url": "https://wallstreetcn.com/articles/3787933"
+            },
+            {
+              "source": "X · @OpenAI (463万阅读 · OpenAI 官方官宣发布 GPT-6.3 Astra，Plus/Pro/Business 额度增至 3 倍)",
+              "url": "https://x.com/OpenAI/status/2131466959531442389"
+            },
+            {
+              "source": "X · @sama (47万阅读 · Sam Altman 称新模型支持端到端构建复杂项目，并将订阅配额较 GPT-6.2 提升至 3 倍)",
+              "url": "https://x.com/sama/status/2131470545187221862"
+            },
+            {
+              "source": "X · @sama (197万阅读 · Sam Altman 宣布 GPT-6.3 Astra 正式发布并由模型自制发布视频)",
+              "url": "https://x.com/sama/status/2131470192236515461"
+            },
+            {
+              "source": "X · @sama (51万阅读 · Sam Altman 称早期测试者在编程/视频/长程任务等方面评价极高，定位面向日常使用)",
+              "url": "https://x.com/sama/status/2131471538729955377"
+            },
+            {
+              "source": "Techmeme / OpenAI (GPT-6.3 Astra 达网络安全 Critical 与自我改进 High 阈值)",
+              "url": "https://www.techmeme.com/261211/p29#a261211p29"
+            },
+            {
+              "source": "Product Hunt (GPT-6.3 Astra)",
+              "url": "https://www.producthunt.com/products/openai"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/zerohedge/status/2131535169773531326",
+          "source": "X (Twitter)",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "WSJ：OpenAI Q4 企业产品营收大幅落后内部目标 42%",
+          "category": "科技动态",
+          "highlight": "据《华尔街日报》（WSJ）及华尔街见闻披露，OpenAI 11 月在几乎所有业务条线均未达 Q4 营收目标，其中企业级商业产品营收大幅落后内部目标 42%、广告业务亦未达预期；部分核心客户对 GPT-6.2 Astra 高级版的消费较上代同期骤降 95%，OpenAI 随即推出 GPT-6.3 Astra 以力挽商业化增长。",
+          "time_info": "@zerohedge · 16万阅读",
+          "first_seen": "2026-12-11T16:03:00-10:00",
+          "related_sources": [
+            {
+              "source": "Techmeme / WSJ (OpenAI 11月各业务Q4营收普遍未达标，企业产品落后目标42%)",
+              "url": "https://www.techmeme.com/261211/p38#a261211p38"
+            },
+            {
+              "source": "华尔街见闻 (部分核心客户对GPT-6.2 Astra高级版消费较上代降95%，广告亦未达标)",
+              "url": "https://wallstreetcn.com/articles/3787944"
+            },
+            {
+              "source": "X · @Polymarket (13万阅读 · 援引 WSJ 称 OpenAI Q4 企业产品营收落后目标 42%)",
+              "url": "https://x.com/Polymarket/status/2131571496233672930"
+            },
+            {
+              "source": "X · @Geiger_Capital (15万阅读 · 转引 WSJ 称 OpenAI Q4 内部产品营收落后目标 42%)",
+              "url": "https://x.com/Geiger_Capital/status/2131542937444167853"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p41#a261211p41",
+          "source": "Techmeme",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "英伟达对华芯片流向调查升级：美商务部被曝因黄仁勋影响力放缓查处、卢特尼克私下甩锅贝森特，国会促 SEC 彻查黄仁勋复职",
+          "category": "科技动态",
+          "highlight": "CBS News 与《华尔街日报》援引消息人士披露，美国商务部高级官员称因英伟达 CEO 黄仁勋在特朗普面前的政治影响力，该机构放缓了涉华出口管制调查；商务部长卢特尼克在下周听证会前私下指示参议员将芯片流入中国的监管失职归咎于财长贝森特；同时国会民主党领袖已承诺彻查商务部长角色并要求 SEC 调查黄仁勋复职合规性。",
+          "time_info": "Fri, 11 Dec 2026 20:30",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "Techmeme / WSJ (卢特尼克私下要求参议员将监管疏漏归咎于贝森特)",
+              "url": "https://www.techmeme.com/261211/p34#a261211p34"
+            },
+            {
+              "source": "华尔街见闻 (美国会调查矛头转向特朗普政府，民主党要求彻查商务部长并促 SEC 查黄仁勋复职)",
+              "url": "https://wallstreetcn.com/articles/3787934"
+            }
+          ]
+        },
+        {
+          "url": "https://www.reuters.com/world/china/deepseek-weighs-250-billion-ipo-valuation-filing-by-early-february-people-say-2026-12-10/",
+          "source": "Hacker News",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "路透：DeepSeek 拟以 2500 亿美元估值推进 IPO，或于明年 2 月初提交上市申请（HN 226 评）",
+          "category": "AI 前沿",
+          "highlight": "路透社援引知情人士报道，DeepSeek 正权衡以约 2,500 亿美元估值启动 IPO，最早或于明年 2 月初提交上市申请，在 Hacker News 引发 226 条热议。",
+          "time_info": "65 pts · 226 评 · 12-10 01:40",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (65 pts · 226 评)",
+              "url": "https://news.ycombinator.com/item?id=50836838"
+            }
+          ]
+        },
+        {
+          "url": "https://impidev.substack.com/p/anthropic-ceo-dario-amodei-wants",
+          "source": "Hacker News",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "质疑 Anthropic CEO 借《TRACE Act》遏制开源大模型的调查长文引爆 HN（1,515 赞 · 734 评）",
+          "category": "AI 前沿",
+          "highlight": "一篇探究 Anthropic 与《TRACE Act》提案议员之间政治及资金关联、并分析其对开源大模型及中国开源生态影响的调查长文在 Hacker News 收获 1,515 赞与 734 条激烈讨论，令前沿闭源实验室与开源社区的监管博弈再度升温。",
+          "time_info": "1515 pts · 734 评 · 12-11 02:28",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (1515 pts · 734 评)",
+              "url": "https://news.ycombinator.com/item?id=50852005"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p18#a261211p18",
+          "source": "Techmeme",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "Axios：美国政府官员与 AI 实验室探讨对前沿研发实施“软国有化”涉密管控",
+          "category": "AI 前沿",
+          "highlight": "Axios 援引知情人士报道，美国政府官员正与头部 AI 实验室探讨对前沿 AI 研发实施“软国有化”（例如将部分前沿研究列为涉密信息），但此举恐令大量顶尖研究人员因安全审查门槛受限。",
+          "time_info": "Fri, 11 Dec 2026 13:10",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "X · @disclosetv (14万阅读 · 转引 Axios 报道称美国安全官员与头部 AI 实验室私下探讨部分 AI 国有化及前沿研究涉密)",
+              "url": "https://x.com/disclosetv/status/2131372427959828755"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p33#a261211p33",
+          "source": "Techmeme",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "OpenAI 向投行人士吹风：乐观预计可于 2027 年上半年 IPO，并将 Anthropic 市值作为估值对标",
+          "category": "AI 前沿",
+          "highlight": "Business Insider 援引消息人士报道，继竞争对手 Anthropic 率先登陆公开市场后，OpenAI 正向 IPO 业界人士释放信号，称其对在 2027 年上半年完成公开上市持乐观态度，并以 Anthropic 的二级市场市值作为“可比估值参照（comparable）”。",
+          "time_info": "Fri, 11 Dec 2026 17:21",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "X · @unusual_whales (17万阅读 · 援引 BI 称 OpenAI 拟于 2027 年初寻求 IPO)",
+              "url": "https://x.com/unusual_whales/status/2131510508708831275"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/WatcherGuru/status/2131320699151065441",
+          "source": "X (Twitter)",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "OpenAI 在上海设立在华首家全资子公司“奥链（上海）供应链管理有限公司”，布局消费级 AI 硬件供应链",
+          "category": "科技动态",
+          "highlight": "多方披露及公开工商信息显示，OpenAI 通过海外实体 OAI International, Inc. 在上海自贸区设立在华首家全资子公司“奥链（上海）供应链管理有限公司”（由 OpenAI 税务与贸易事务副总裁 Stephen Anthony Bonovich 担任法定代表人），聚焦供应链管理与电子硬件采购销售，服务其消费级 AI 硬件布局（ChatGPT 及 API 服务仍未对中国大陆开放）。",
+          "time_info": "@WatcherGuru · 11万阅读",
+          "first_seen": "2026-12-11T00:03:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.reuters.com/business/us-stock-futures-inch-lower-after-ai-rate-hike-bets-drive-selloff-2026-12-11/",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "AI 抛售暂歇带动美股周五企稳反弹：纳指收涨但全周仍收跌，10 年期美债收益率回落、WTI 原油重挫",
+          "category": "美股 & 宏观经济",
+          "highlight": "路透社、WSJ、MarketWatch 与华尔街见闻报道，随着算力融资担忧暂缓，周五美股在大跌后企稳反弹、纳指收涨、中概指数涨超 2%，但主要股指全周仍录得下跌；10 年期美债收益率在避险与通胀拉锯中快速回落，WTI 原油重挫近 7% 且金银走高。",
+          "time_info": "Reuters · 12-11",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "MarketWatch (纳指大幅走高、道指收窄涨幅，美股力争结束动荡一周收涨)",
+              "url": "https://www.marketwatch.com/livecoverage/stock-market-today-dow-s-p-500-nasdaq-stubborn-november-inflation-fed-rate-hikes-ai-funding"
+            },
+            {
+              "source": "华尔街见闻 (算力融资担忧暂缓，中概指数涨超 2%、油价重挫近 7%、金银走高)",
+              "url": "https://wallstreetcn.com/articles/3787870"
+            },
+            {
+              "source": "WSJ (12月11日美股收盘：纳指走高但三大股指本周仍录得周线下跌)",
+              "url": "https://www.wsj.com/livecoverage/stock-market-today-dow-sp-500-nasdaq-12-11-2026"
+            },
+            {
+              "source": "WSJ (美股在大跌后企稳)",
+              "url": "https://www.wsj.com/finance/stocks/stocks-stabilize-after-big-drop-3bda7056?mod=rss_markets_main"
+            },
+            {
+              "source": "MarketWatch (10年期美债收益率在多空拉锯中快速回落)",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=f16e096b-e957-4ea4-a4a6-71b5f109bacd&mod=mw_rss_bulletins"
+            }
+          ]
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-12-11/us-stock-index-futures-drop-as-ai-selloff-extends-into-friday",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "AI 抛售潮延续至周五：美股期指续跌，台韩科技股领跌亚太、欧股创三月来最大跌幅",
+          "category": "美股 & 宏观经济",
+          "highlight": "彭博社与路透社报道，受美联储鹰派前景及 AI 泡沫与资本开支回报担忧拖累，周四美股重挫后的抛压延续至周五，美国股指期货走低，台韩科技股领跌亚太市场，欧股亦创今年 3 月以来最大跌幅并迈向周线收跌。",
+          "time_info": "Bloomberg · 12-11",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": [
+            {
+              "source": "Bloomberg (台韩股市领跌亚太科技股，AI 焦虑加深)",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-11/taiwan-korea-stocks-lead-tech-rout-in-asia-as-ai-jitters-deepen"
+            },
+            {
+              "source": "Bloomberg (受美联储与 AI 担忧影响，欧股创三月来最大跌幅)",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-11/european-stocks-fall-most-in-three-weeks-on-mounting-ai-fears"
+            },
+            {
+              "source": "Reuters (鹰派美联储与 AI 担忧拖累欧股录得周线下跌)",
+              "url": "https://www.reuters.com/markets/europe/european-shares-head-weekly-loss-hawkish-fed-outlook-ai-concerns-weigh-2026-12-11/"
+            },
+            {
+              "source": "Reuters Morning Bid (AI 投入热潮究竟由谁买单？)",
+              "url": "https://www.reuters.com/world/china/global-markets-view-europe-2026-12-11/"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/ArtificialAnlys/status/2131467789378683090",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Artificial Analysis：GPT-6.3 Astra 登顶智商榜第二，仅落后 Claude Fable 5.2 一分且单任务成本低约 4 倍（HN 292 赞）",
+          "category": "AI 前沿",
+          "highlight": "权威评测机构 Artificial Analysis 公布，OpenAI 新发布的 GPT-6.3 Astra 在 Intelligence Index 榜单名列第二，仅落后 Claude Fable 5.2 一分，但单任务平均成本（Cost per Task）低约 4 倍，272K 输入以内延续 $8/$40 百万 tokens 分层定价。",
+          "time_info": "@ArtificialAnlys · 23万阅读",
+          "first_seen": "2026-12-11T12:04:00-10:00",
+          "related_sources": [
+            {
+              "source": "Artificial Analysis 原文 (GPT-6.3 Astra 智商榜第二详情)",
+              "url": "https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence"
+            },
+            {
+              "source": "HN 讨论 (292 pts · 121 评)",
+              "url": "https://news.ycombinator.com/item?id=50859326"
+            },
+            {
+              "source": "Techmeme / Artificial Analysis (智商榜第二且单任务成本低约4倍)",
+              "url": "https://www.techmeme.com/261211/p28#a261211p28"
+            }
+          ]
+        },
+        {
+          "url": "https://cryptography-letter.ai",
+          "source": "Hacker News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "密码学研究者发表联合声明：呼吁 Anthropic 与 OpenAI 在有限防护下向学界开放前沿模型（HN 224 赞）",
+          "category": "AI 前沿",
+          "highlight": "多位密码学研究者联合发表公开声明，呼吁 Anthropic 与 OpenAI 调整安全限制策略，在精细化防滥用保护措施下向密码学研究界开放最前沿大模型访问权限，在 HN 获 224 赞。",
+          "time_info": "224 pts · 55 评 · 12-11 03:13",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (224 pts · 55 评)",
+              "url": "https://news.ycombinator.com/item?id=50852427"
+            },
+            {
+              "source": "Techmeme / Scientific American (密码学学者呼吁开放前沿模型访问权限)",
+              "url": "https://www.techmeme.com/261211/p32#a261211p32"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p17#a261211p17",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Netflix 斥资 37.5 亿至 40 亿美元拿下 2030 及 2034 年男足世界杯美国区流媒体版权",
+          "category": "科技动态",
+          "highlight": "《纽约邮报》与《纽约时报》报道，Netflix 以约 37.5 亿至 40 亿美元的报价击败对手（高出次高出价 7 亿美元），赢得 2030 与 2034 年男足世界杯美国区转播权，重金加码体育直播生态。",
+          "time_info": "Fri, 11 Dec 2026 13:01",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "NYT / Finviz News (Netflix 拟出资逾 35 亿美元拿下美国世界杯转播权)",
+              "url": "https://www.nytimes.com/2026/12/11/business/netflix-fifa-world-cup-media-rights.html"
+            },
+            {
+              "source": "MarketWatch (评论：世界杯版权彰显 Netflix 体育野心，但高昂成本是否值得？)",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=20fee33d-a1bc-493a-9e41-30291b40a1c4&mod=mw_rss_bulletins"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/a16z/status/2131457241001902146",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "a16z 披露 OpenRouter 数据：AI Agent 周消耗 Token 达 203T，已近人类用户（24T）10 倍",
+          "category": "AI 前沿",
+          "highlight": "a16z 引用 OpenRouter 周度 Token 统计指出，AI Agent 已于今年 2 月超越人类成为 AI 最大使用者，目前周均消耗达 203T tokens，约为人类用户（24T，另有混合调用 23T）的近 10 倍；马斯克转发该数据并预测，未来两至三年内 AI 智能体的 Token 消耗量将达到人类的 1,000 倍。",
+          "time_info": "@a16z · 44万阅读",
+          "first_seen": "2026-12-11T12:04:00-10:00",
+          "related_sources": [
+            {
+              "source": "华尔街见闻 (马斯克转发预测：未来两至三年 AI 智能体 Token 消耗量将达人类 1000 倍)",
+              "url": "https://wallstreetcn.com/articles/3787938"
+            },
+            {
+              "source": "华尔街见闻图表 (Agent 当前 Token 消耗已是人类 10 倍，马斯克称 2-3 年内达 1000 倍)",
+              "url": "https://wallstreetcn.com/charts/41960346"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p24#a261211p24",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": true,
+          "title": "Anthropic 发布含“Model 7”数据研究：若无更强节奏管控，AI 或于 2028 年底在多数认知任务大幅超越顶尖人类",
+          "category": "AI 前沿",
+          "highlight": "Anthropic 发布最新研究并结合内部“Model 7”评估数据指出，若缺乏更有力的节奏管控（pacing），AI 很可能在 2028 年底前在绝大多数认知任务上显著超越最优秀的人类专家。",
+          "time_info": "Fri, 11 Dec 2026 14:40",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "X · @deedydas (16万阅读 · 指出 Anthropic 内部 Model 7 可处理长约 4 倍任务、99% 饱和内部基准并领先前沿约 4 个月)",
+              "url": "https://x.com/deedydas/status/2131405474407043568"
+            },
+            {
+              "source": "华尔街见闻 (Anthropic 内部 Model 7 论文曝光：自我递归改进斜率翻倍，69%概率2028年底前超越顶尖人类)",
+              "url": "https://wallstreetcn.com/articles/3787956"
+            }
+          ]
+        },
+        {
+          "url": "https://cphpost.dk/2026-12-08/news/round-up/new-danish-social-network-theta-reaches-86000-users-in-two-days/",
+          "source": "Hacker News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "丹麦新社交网络 Theta 上线两天斩获 8.6 万用户，引发 HN 近千赞热议（HN 932 赞）",
+          "category": "创业 & 产品",
+          "highlight": "丹麦新兴社交网络 Theta 上线仅两天便吸引 8.6 万名用户注册，在 Hacker News 收获 932 赞与 402 条关于“替代 Facebook 群组功能”与非营利平台治理的讨论。",
+          "time_info": "932 pts · 402 评 · 12-10 01:14",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (932 pts · 402 评)",
+              "url": "https://news.ycombinator.com/item?id=50836606"
+            }
+          ]
+        },
+        {
+          "url": "https://openface.co/",
+          "source": "Hacker News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "OpenFace 上线：基于 BitTorrent v2 与兼容 HF_ENDPOINT 的开源 AI 模型抗审查永久归档库（HN 709 赞）",
+          "category": "AI 前沿",
+          "highlight": "针对开源模型托管合规与下架担忧，OpenFace 推出基于确定性 BitTorrent v2 与 HTTP WebSeeds 的开源 AI 模型及数据集永久分发网络，支持 HF_ENDPOINT 无缝替换接入，在 HN 收获 709 赞与 148 条讨论。",
+          "time_info": "709 pts · 148 评 · 12-10 22:57",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (709 pts · 148 评)",
+              "url": "https://news.ycombinator.com/item?id=50850418"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787928",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "戴尔股价大跌逾 8%：英伟达拟调整 AI 硬件所有权供货模式，Nscale 数据中心停建波及订单",
+          "category": "美股 & 宏观经济",
+          "highlight": "戴尔（Dell）股价日内大跌超 8%，主因英伟达计划对部分海外云厂商改为保留设备所有权的供货模式，恐削减通过戴尔等第三方 OEM 的采购需求；同时 Nscale 暂停西弗吉尼亚大型数据中心建设冲击双方设备与融资合作。",
+          "time_info": "华尔街见闻 · 12-11 07:10",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "华尔街见闻 (英伟达拟“以租代售”，Nscale 停工加剧债务危机拖累 Nebius 跌逾7%、戴尔跌近9%)",
+              "url": "https://wallstreetcn.com/articles/3787943"
+            }
+          ]
+        },
+        {
+          "url": "https://www.reuters.com/legal/government/wall-street-regulator-rolls-out-changes-post-gamestop-short-selling-disclosure-2026-12-11/",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国 SEC 全面改革“后游戏驿站时代”做空与证券借贷披露规则",
+          "category": "美股 & 宏观经济",
+          "highlight": "路透社与彭博社报道，美国证券交易委员会（SEC）正式推进大幅修改“游戏驿站（GameStop）”事件后出台的做空交易与证券借贷信息披露规则，引发市场对做空透明度与监管松紧的关注。",
+          "time_info": "Reuters · 12-11",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "Bloomberg (SEC 推进改革做空与证券借贷报告制度)",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-11/sec-moves-to-overhaul-short-seller-securities-lending-reporting"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787935",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国金融巨头 Principal 遭网络攻击：美国运通等企业员工 401(k) 退休账户遭锁定，股价盘中跌近 9%",
+          "category": "科技动态",
+          "highlight": "华尔街见闻与 MarketWatch 报道，Principal 金融集团因遭遇网络安全事件被迫关闭部分系统，导致美国运通、Fidelity National Financial 等企业员工暂时无法访问 401(k) 退休账户及办理借贷提款，系统恢复时间未明，Principal 股价盘中大跌近 9%。",
+          "time_info": "华尔街见闻 · 12-11 11:26",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "MarketWatch (Principal Financial 账户封锁期间 401(k) 资金安全性解析)",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=83670c7f-2a90-4523-983e-ce0a2b36efc0&mod=mw_rss_bulletins"
+            }
+          ]
+        },
+        {
+          "url": "https://earendil.com/posts/radius/",
+          "source": "Hacker News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "开源编程智能体基座 Pi 背后的 Earendil 推出 Radius 会员制商业服务（$15–$195/月），引发 HN 社区热议（HN 258 赞 · 187 评）",
+          "category": "创业 & 产品",
+          "highlight": "打造开源 Agent Harness 框架 Pi 的初创公司 Earendil 宣布 Radius 结束 Alpha 并正式推出每月 15 至 195 美元的会员服务，在保持 Pi 开源自由定制的同时，提供精选前沿与开源模型推理、产物存储及远程设备管理等可持续商业化能力，在 HN 收获 258 赞与 187 条讨论。",
+          "time_info": "258 pts · 187 评 · 12-11 04:57",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (258 pts · 187 评)",
+              "url": "https://news.ycombinator.com/item?id=50853931"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p13#a261211p13",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Google 随 2.22 版将 TensorFlow 正式转入维护模式，推荐新项目转向 Keras 3、JAX 或 TorchTPU",
+          "category": "AI 前沿",
+          "highlight": "The Register 报道，Google 随 TensorFlow 2.22 版本发布正式将该经典深度学习框架转入维护模式，并建议新的生成式 AI 项目改用 Keras 3、JAX 或支持在 TPU 上运行 PyTorch 的 TorchTPU。",
+          "time_info": "Fri, 11 Dec 2026 11:00",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "Google Developers Blog / HN (80 pts · 19 评)",
+              "url": "https://developers.googleblog.com/whats-new-in-tensorflow-222/"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787946",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "华为今年营收有望首破万亿元：昇腾 AI 芯片发货超百万，剑指未来五年十倍增长",
+          "category": "科技动态",
+          "highlight": "华为轮值董事长徐直军在 2026 全球核心供应伙伴大会上披露，华为今年经营规模有望首次突破万亿元，昇腾（Ascend）AI 芯片发货量已突破百万颗，并提出未来五年实现十倍增长的目标，称 AI 算力是未来十年最大的确定性机遇。",
+          "time_info": "华尔街见闻 · 12-11 16:48",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "Techmeme / Bloomberg (华为预计 2026 年营收超约 1500 亿美元、昇腾 AI 芯片出货超百万颗)",
+              "url": "https://www.techmeme.com/261212/p3#a261212p3"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787940",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美联储理事沃勒：读完即删特朗普要求降息的邮件，鹰派点阵图将 1 月加息概率推升至 75%",
+          "category": "美股 & 宏观经济",
+          "highlight": "美联储理事沃勒公开透露，自己收到总统特朗普要求降息的邮件后“读完就删”，警告过早降息只会恶化通胀并推高长端借贷成本；他支持本次加息 25 基点并指出配合鹰派点阵图将 1 月再加息概率推升至 75%，实际收紧效果相当于一次加息 50 基点。",
+          "time_info": "华尔街见闻 · 12-11 15:45",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "华尔街见闻图表 (懂王发邮件要求降息？美联储理事“看到了，然后删了”)",
+              "url": "https://wallstreetcn.com/charts/41960348"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p55#a261210p55",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "电网审计延误并网，Rowan 暂停为美国大型科技公司建设的 42 亿美元得州数据中心项目",
+          "category": "科技动态",
+          "highlight": "彭博社报道，数字基础设施商 Rowan Digital Infrastructure 宣布暂停推进其得克萨斯州数据中心施工（该项目属于一项规模达 42 亿美元、租予美国大型科技公司的基建工程），因州政府下令开展的审计拖慢了电网并网接入进度。",
+          "time_info": "Thu, 10 Dec 2026 21:45",
+          "first_seen": "2026-12-11T00:00:06-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p1#a261211p1",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国众议院将《STOP CSAM Act》纳入国防授权法案，或迫使云服务扫描加密文件与图像",
+          "category": "科技动态",
+          "highlight": "密码学者 Matthew Green 披露，美国众议院已将《STOP CSAM Act》附加至必须通过的年度国防授权法案（NDAA），该条款可能迫使云服务商对加密文件与图像进行扫描检测。",
+          "time_info": "Fri, 11 Dec 2026 00:40",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p3#a261211p3",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "日经：台积电亚利桑那州投资承诺从 120 亿美元扩至 2650 亿美元，吸引科技与金融资本集聚凤凰城",
+          "category": "科技动态",
+          "highlight": "《日经亚洲》报道，台积电（TSMC）在美亚利桑那州的投资承诺已从 2020 年的 120 亿美元扩展至 2,650 亿美元，正持续吸引科技、金融及零售等各界投资者涌入凤凰城地区。",
+          "time_info": "Fri, 11 Dec 2026 04:10",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p14#a261211p14",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "安全事件升级：HashiCorp 在确认未授权访问后正式暂停 HCP Terraform 云服务",
+          "category": "科技动态",
+          "highlight": "Help Net Security 报道，继此前因构建系统出现恶意活动而限制新版本发布后，HashiCorp 在确认存在未授权访问后现已正式暂停其 HCP Terraform 云服务。",
+          "time_info": "Fri, 11 Dec 2026 11:35",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p26#a261211p26",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "GitHub 确认 5 月安全入侵泄露部分企业客户信息，内部约 4,300 个仓库遭复制",
+          "category": "科技动态",
+          "highlight": "SecurityWeek 报道，GitHub 确认黑客在 5 月的入侵事件中窃取了有限的企业客户数据（含名称等），且第三方调查显示约 4,300 个内部代码仓库遭复制，较此前通报多出约 500 个。",
+          "time_info": "Fri, 11 Dec 2026 14:55",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p19#a261211p19",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "加州州长纽森卸任前签署年内第五项 AI 行政令，要求制定紧急关停指引与 RSI 监控指标",
+          "category": "科技动态",
+          "highlight": "Politico 报道，加州州长 Gavin Newsom 在卸任前签署今年第五项 AI 行政命令，要求制定 AI 紧急关停指引、递归自我改进（RSI）监测指标及更严格的加密安全标准。",
+          "time_info": "Fri, 11 Dec 2026 13:45",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787924",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美股流动性亮起红灯：ETF 交易占比升至 38.5%、信用利差走阔，抛售由 AI 蔓延至全市场",
+          "category": "美股 & 宏观经济",
+          "highlight": "美股 ETF 交易占比攀升至 38.5%、市场流动性持续低迷，信用违约互换（CDS）利差不断走阔，标普 500 指数所有板块此前均跌超 1%，英伟达跌破黄仁勋复职前低点、微软回落至 200 日均线附近。",
+          "time_info": "华尔街见闻 · 12-11 04:58",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787915",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "AI 冲击华尔街人才结构：高盛拟削减至少 10% 投行初级岗位年度招聘并压缩暑期实习",
+          "category": "美股 & 宏观经济",
+          "highlight": "因 AI 工具在财务建模与并购等前台业务中显现显著效率优势，高盛正考虑将投行部门初级岗位年度招聘规模至少削减 10% 并压缩 2028 年暑期实习名额，标志着 AI 正从辅助员工转向替代初级岗位。",
+          "time_info": "华尔街见闻 · 12-11 02:53",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787920",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Anthropic 下周迎华尔街大考：承销行静默期周一结束集中发研报，首批内部股解禁紧随其后",
+          "category": "美股 & 宏观经济",
+          "highlight": "高盛、摩根士丹利等 Anthropic IPO 承销银行将于下周一结束静默期集中发布研究报告（目前华尔街已有 22 个买入评级、均价目标 136 美元），而首批内部人士解禁窗口将于 12 月中旬开启，未来一年迎逾 20 个解禁节点考验。",
+          "time_info": "华尔街见闻 · 12-11 03:52",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://finance.yahoo.com/economy/policy/article/washington-is-on-track-to-avert-a-midnight-shutdown-as-the-senate-overcomes-a-key-procedural-hurdle-180707051.html",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国参议院跨越关键程序门槛，国会正推进在午夜期限前避免联邦政府停摆",
+          "category": "美股 & 宏观经济",
+          "highlight": "雅虎财经报道，美国参议院通过关键程序性投票，打破此前两院拨款分歧僵局，令国会正顺利推进在午夜资金耗尽大限前避免联邦政府停摆。",
+          "time_info": "Yahoo Finance · 12-11",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p40#a261211p40",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "OpenAI 推迟神秘消费级硬件发布：确认不会在 2026 年亮相，首秀延至 2027 年",
+          "category": "科技动态",
+          "highlight": "《财富》（Fortune）报道，OpenAI 表示将不会按原计划在 2026 年内公布其备受关注的消费级 AI 硬件设备，首次亮相已确定推迟至 2027 年。",
+          "time_info": "Fri, 11 Dec 2026 20:00",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p42#a261211p42",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "硅谷知名风投 Iconiq 为新一期旗舰基金募资 56.6 亿美元，规模逼近历史峰值",
+          "category": "创业 & 产品",
+          "highlight": "彭博社援引监管文件披露，知名科技投资机构 Iconiq 已为其下一期旗舰基金完成 56.6 亿美元募资（最终金额尚未敲定），已十分接近其 2024 年创下历史纪录的 57.5 亿美元单期基金规模。",
+          "time_info": "Fri, 11 Dec 2026 21:35",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p36#a261211p36",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "白宫审议新方案：拟由科技巨头出资设立独立 AI 安全标准与评估机构",
+          "category": "AI 前沿",
+          "highlight": "Politico 报道，白宫正在评估一项新计划，拟推动由各大科技公司出资资助一家独立机构，专门负责制定 AI 安全标准并对企业模型实践开展独立评估。",
+          "time_info": "Fri, 11 Dec 2026 18:00",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p39#a261211p39",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "特朗普签署总统备忘录：指示联邦机构运用 AI 强化网络安全及国安委应急响应",
+          "category": "科技动态",
+          "highlight": "Cybersecurity Dive 报道，美国总统特朗普签署备忘录，要求联邦政府各机构部署利用 AI 技术加强网络安全防御，并指示国家安全委员会（NSC）升级政府层面的网络事件应急响应机制。",
+          "time_info": "Fri, 11 Dec 2026 19:00",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p30#a261211p30",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国商务部对量子计算软件与大型氦制冷系统等关键设备实施出口管制",
+          "category": "科技动态",
+          "highlight": "彭博社报道，美国商务部正式对量子计算软件及相关核心硬件设备出台出口限制措施，涵盖支撑大型量子计算机运行的大规模氦气制冷系统等关键供应链环节。",
+          "time_info": "Fri, 11 Dec 2026 16:10",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://latent.space/p/ainews-template-substack-style-02ee96225573512b/",
+          "source": "Latent Space AI News",
+          "priority": "P1",
+          "is_paper_blog": true,
+          "title": "Latent Space AINews：细读《TRACE Act》开源权重上传与下载（含 CLI）实名核验条款，并盘点 Qwen4-35B 与新开源模型进展",
+          "category": "AI 前沿",
+          "highlight": "Latent Space AINews 逐页拆解美国国会《TRACE Act》法案原文：要求受监管模型个人上传者提供政府身份证件，下载者（含命令行 CLI 拉取）须提交姓名、国家、所属机构、实名邮箱电话及支付信息，重点锁定制约源自或衍生自“受关注外国实体”的基础模型；本期同时汇总 Qwen4-35B 推理基准、OLMo MoE 及 Anthropic 安全研究。",
+          "time_info": "Latent Space · 12-11 15:57",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-12-11/cmbs-bondholders-suffer-100-loss-in-unprecedented-wipeout",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "商业地产警报拉响：CMBS 债券持有人遭遇史无前例 100% 本金清零",
+          "category": "美股 & 宏观经济",
+          "highlight": "彭博社报道，美国商业地产抵押贷款支持证券（CMBS）市场罕见爆发债券持有人承受 100% 全额亏损的“清零”事件，凸显高利率环境下商业地产信贷违约风险急剧恶化。",
+          "time_info": "Bloomberg · 12-11",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787936",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "周三加息、周五“印钞”？纽约联储重启 100 亿美元短债购买（RMP）及 124 亿美元再投资防范年底资金面失衡",
+          "category": "美股 & 宏观经济",
+          "highlight": "就在美联储周三加息后两天，纽约联储宣布将于 12 月 14 日至明年 1 月 14 日重启 100 亿美元短债储备管理购买（RMP）并同步再投资 124 亿美元，以缓解年底融资趋紧；市场视 100 亿美元为本轮流动性托底“下限”。",
+          "time_info": "华尔街见闻 · 12-11 14:51",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787942",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "贝森特日元与美债干预受挫：日元重回 161 附近，10 年期美债收益率攀升至 4.9% 左右",
+          "category": "美股 & 宏观经济",
+          "highlight": "尽管美国财长贝森特试图通过联合汇市干预与扩大美债回购计划稳住市场，但美元走强、美日利差及财政风险依然主导定价，日元再次跌至 161 附近，10 年期美债收益率升至 4.9% 关口附近。",
+          "time_info": "华尔街见闻 · 12-11 15:37",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787929",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美联储票委密集放鹰：Goolsbee 警示通胀恶化或致更陡峭加息，Barkin 预计明年 Q1 现价格冲击",
+          "category": "美股 & 宏观经济",
+          "highlight": "芝加哥联储行长 Goolsbee 警告服务业价格涨势令人担忧，若通胀继续恶化美联储或需采取“更陡峭”的加息路径；里士满联储主席 Barkin 预计企业成本上涨将在明年一季度冲击物价，倾向于“缓慢而稳健”持续收紧。",
+          "time_info": "华尔街见闻 · 12-11 12:05",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p5#a261212p5",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "福布斯：最大客户之一 Google 已暂停与 AI 数据独角兽 Mercor 的业务合作",
+          "category": "AI 前沿",
+          "highlight": "《福布斯》援引知情人士报道，作为 AI 人才与数据标注公司 Mercor 最大客户之一的 Google 已暂停与该公司的合作；消息人士称此决定与 Mercor 的中国业务无关。",
+          "time_info": "Sat, 12 Dec 2026 01:40",
+          "first_seen": "2026-12-11T21:01:19-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p4#a261212p4",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Mercor 否认向中国实验室出售美国前沿模型推理“traces”，并宣布逐步关停占比不足 1% 的中国业务",
+          "category": "AI 前沿",
+          "highlight": "《经济学人》报道，AI 数据与专家网络公司 Mercor 否认曾向中国 AI 实验室出售美国前沿模型的推理链（reasoning traces），同时表示正在缩减并退出其占总营收不足 1% 的中国业务。",
+          "time_info": "Sat, 12 Dec 2026 01:35",
+          "first_seen": "2026-12-11T21:01:19-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p2#a261212p2",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "WSJ：软银因担忧 SkyVault 涉 Megaspeed 关联而将其抛售，黄仁勋此前曾向软银力荐该数据中心初创公司",
+          "category": "科技动态",
+          "highlight": "《华尔街日报》披露，软银集团因担忧数据中心初创公司 SkyVault 可能与正受美方调查的 Megaspeed 存在关联而将其出售，而英伟达 CEO 黄仁勋此前曾向软银极力推介 SkyVault。",
+          "time_info": "Sat, 12 Dec 2026 00:50",
+          "first_seen": "2026-12-11T21:01:19-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/",
+          "source": "Latent Space AI News",
+          "priority": "P1",
+          "is_paper_blog": true,
+          "title": "Latent Space AINews：深度拆解 GPT-6.3 Astra 实测口碑与 Codex 持久模式，并汇总 Qwen4-35B 与《TRACE Act》争议",
+          "category": "AI 前沿",
+          "highlight": "Latent Space AINews 全面梳理 OpenAI 十一周年礼物 GPT-6.3 Astra 的官方规格、独立评测、正反两面动手实测（单任务成本降约 3 倍、原生音视频与 3D 渲染突出）及 Codex 长程持久模式与内核基准测试表现，并汇总 /r/LocalLlama 关于 Qwen4-35B 本地基准与《TRACE Act》开源 KYC 争议的讨论。",
+          "time_info": "Latent Space · 12-11 18:30",
+          "first_seen": "2026-12-11T21:01:19-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/MTSlive/status/2131396410650312978",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Blacklight AI 扫描逾百万篇论文，揪出 500 篇疑用 NumPy 随机数伪造实验数据的研究（含 20 篇《Nature》论文）",
+          "category": "科技动态",
+          "highlight": "Blacklight 通过 AI 工具扫描逾 100 万篇学术论文，标记出 500 篇涉嫌将随机数生成器输出（如 NumPy seed 42）充当真实实测数据的研究，其中部分论文被引数百次，包括 20 篇《Nature》论文与 168 篇《Nature Communications》论文。",
+          "time_info": "@MTSlive · 74万阅读",
+          "first_seen": "2026-12-11T21:03:03-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/arena/status/2131473765905363080",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Arena.ai：GPT-6.3 Astra (Max) 以 1829 分登顶 Code Arena: WebDev 榜首，OpenAI 重返编程榜第一",
+          "category": "AI 前沿",
+          "highlight": "权威盲测平台 Arena.ai 宣布，OpenAI 新发布的 GPT-6.3 Astra (Max) 在 Code Arena: WebDev 榜单斩获 1829 分登顶，领先 Anthropic 12 分、较上代 GPT-6.2 Astra（1772 分）提升 57 分，助力 OpenAI 重回该榜单第一。",
+          "time_info": "@arena · 11万阅读",
+          "first_seen": "2026-12-11T23:02:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p25#a261211p25",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Anthropic 联合创始人兼首席算力官 Tom Brown 宣布向全美约 2000 万儿童捐赠个人 Anthropic 股份",
+          "category": "科技动态",
+          "highlight": "Axios 与 MarketWatch 报道，Anthropic 联合创始人兼首席算力官 Tom Brown 表示将与妻子把所持数百万股个人 Anthropic 股份通过“Trump Accounts”项目赠予全美约 2,000 万名儿童。",
+          "time_info": "Fri, 11 Dec 2026 14:45",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": [
+            {
+              "source": "MarketWatch (数百万 Anthropic 股份将进入“特朗普账户”)",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=913d4681-a669-4a9f-a2a8-ea598a9549c5&mod=mw_rss_bulletins"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787945",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美股“23×5”全天候交易首周盘点：夜盘日均成交达 82 亿美元，资金高度集中于英伟达等热门标的",
+          "category": "美股 & 宏观经济",
+          "highlight": "华尔街见闻与 MarketWatch 盘点美股“23×5”交易首周表现：夜盘日均成交额升至 82 亿美元且交易所已抢占约四分之一份额，主要由散户与亚洲投资者驱动，但成交高度集中于英伟达及半导体 ETF 等最活跃的标普 500 热门股，机构仍在观望流动性。",
+          "time_info": "华尔街见闻 · 12-11 17:29",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "MarketWatch (“23/5”交易上线以来夜盘成交最活跃的 5 只标普 500 成分股)",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=aba39e6b-dc6f-4859-975d-34f37a4948fb&mod=mw_rss_bulletins"
+            }
+          ]
+        },
+        {
+          "url": "https://portablemarkdown.com",
+          "source": "Hacker News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Portable Markdown（.pmd）：将文本、CSS 样式、字体与图片打包为单文件的 PDF 开源替代格式（HN 260 赞 · 129 评）",
+          "category": "创业 & 产品",
+          "highlight": "Portable Markdown 提出 .pmd 单文件格式，将 Markdown 正文、CSS 排版规则、Base64 字体图片及表单字段统一封装，在实现跨机器逐字节一致分页打印的同时无需 OCR 即可被程序直接解析，在 HN 获 260 赞与 129 条讨论。",
+          "time_info": "260 pts · 129 评 · 12-11 11:32",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (260 pts · 129 评)",
+              "url": "https://news.ycombinator.com/item?id=50859578"
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/jart/cosmopolitan/releases/tag/5.0.0",
+          "source": "Hacker News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "跨平台可移植 C 运行库 Cosmopolitan 发布 v5.0 重大版本（HN 164 赞）",
+          "category": "科技动态",
+          "highlight": "由 Justine Tunney 主导的“一次编译、全平台运行”跨平台 C 标准库及 APE 可执行文件工具链 Cosmopolitan 发布 v5.0 重大版本更新，在 HN 收获 164 赞。",
+          "time_info": "164 pts · 39 评 · 12-11 13:10",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (164 pts · 39 评)",
+              "url": "https://news.ycombinator.com/item?id=50860580"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p2#a261211p2",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "彭博：印度数据中心抗议潮升温，威胁 Google、Amazon 及本土财团逾 2000 亿美元投资计划",
+          "category": "科技动态",
+          "highlight": "彭博社报道，印度各地针对数据中心用地的抗议活动不断升级，正对 Google、Amazon 以及 Ambani、Adani 两大家族规划的超过 2,000 亿美元 AI 数据中心投资构成风险。",
+          "time_info": "Fri, 11 Dec 2026 02:05",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.producthunt.com/products/exa-ai",
+          "source": "Product Hunt",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "AI Agent 搜索引擎 Exa 发布 Exa 3.1：扩充结构化索引并大幅提升检索速度",
+          "category": "创业 & 产品",
+          "highlight": "刚以 70 亿美元估值完成 D 轮融资的 AI 搜索独角兽 Exa 推出 Exa 3.1，提供更庞大的结构化索引并进一步加速面向 AI Agent 的网页检索。",
+          "time_info": "Product Hunt · 2026-12-10",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.marketwatch.com/story/investors-hiding-out-in-walmart-apple-and-costco-could-be-walking-into-a-recession-trap-bank-of-america-warns-d6d80c98",
+          "source": "Finviz News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美国银行警告：避险资金扎堆苹果、沃尔玛与 Costco 或正踏入“衰退陷阱”",
+          "category": "美股 & 宏观经济",
+          "highlight": "MarketWatch 报道，美国银行发出警示称，在当前市场避险情绪下买入苹果、沃尔玛与 Costco 等传统防御型大盘股的投资者，可能面临估值高企的“衰退陷阱”。",
+          "time_info": "MarketWatch · 12-11",
+          "first_seen": "2026-12-11T00:02:16-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p15#a261211p15",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "获红杉与 Index 领投 7000 万美元种子轮的 AI 视频购物初创公司 Perfect 遭舆论抵制",
+          "category": "创业 & 产品",
+          "highlight": "Business Insider 报道，主打实时生成个性化 AI 购物视频流的初创公司 Perfect 引发网络强烈负面反响，该公司此前刚从 Index Ventures 与 Sequoia Capital 等获 7,000 万美元种子轮融资。",
+          "time_info": "Fri, 11 Dec 2026 12:10",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p16#a261211p16",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "不顾美国关税威胁，巴西国会批准对全球营收超 7.5 亿欧元科技巨头征收 5% 数字服务税",
+          "category": "科技动态",
+          "highlight": "《金融时报》报道，尽管面临美国关税反制威胁，巴西国会仍批准对全球年营业额超 7.5 亿欧元的大型平台征收 5% 数字服务税，Meta 与 Google 等十余家科技巨头将受直接冲击。",
+          "time_info": "Fri, 11 Dec 2026 12:45",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787918",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "175 亿美元科技基金 Polar Capital 大幅砍仓英伟达，逢低加码 Anthropic、SpaceX 与亚马逊",
+          "category": "美股 & 宏观经济",
+          "highlight": "管理 175 亿美元科技基金的 Polar Capital 基金经理 Nick Evans 大幅减持英伟达，并将 Anthropic、SpaceX 与亚马逊合计仓位提升至约 10%，看好 AI 价值向模型实验室与云基础设施转移。",
+          "time_info": "华尔街见闻 · 12-11 03:29",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787913",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "高盛交易员看空软件与算力基建，看好头部 AI 模型公司与长债对冲",
+          "category": "美股 & 宏观经济",
+          "highlight": "高盛交易台认为 AI 能力跃升正挤压企业软件与高杠杆算力基建盈利预期，具备定价权的头部模型实验室将成为赢家，建议回避软件与 AI 基建并做多债券久期对冲风险。",
+          "time_info": "华尔街见闻 · 12-11 03:02",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787923",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "贝莱德首席策略师李薇：美股本周抛售并非恐慌踩踏，而是买盘缺席与流动性不足所致",
+          "category": "美股 & 宏观经济",
+          "highlight": "贝莱德全球首席投资策略师李薇表示，本周美股下跌呈现“诡异平静”且高盛数据显示机构仅小幅净卖出，核心问题在于买盘缺席放大波动，令企业盈利上调与市场零定价之间出现背离。",
+          "time_info": "华尔街见闻 · 12-11 04:56",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787926",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "德意志银行提出“芯片美元”新框架：警告 AI 股票回调或逆转资金流向削弱美元支撑",
+          "category": "美股 & 宏观经济",
+          "highlight": "德意志银行提出“芯片美元”概念，指出半导体与 AI 投资正成为支撑美元需求的新力量，但因资本循环主要流向美股而非美债，一旦 AI 回报不及预期导致资金流入放缓，美元恐失去部分支撑。",
+          "time_info": "华尔街见闻 · 12-11 07:10",
+          "first_seen": "2026-12-11T10:02:00-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p35#a261211p35",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美多州失业系统遭“AI 驱动的协同网络攻击”，马里兰州长宣布进入紧急状态",
+          "category": "科技动态",
+          "highlight": "《纽约时报》报道，针对美国各州失业救济系统的网络攻击波及范围继续扩大，马里兰州州长 Wes Moore 宣布该州进入紧急状态，称一场“协调一致、由 AI 驱动”的网络攻击导致系统大面积瘫痪。",
+          "time_info": "Fri, 11 Dec 2026 17:45",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p37#a261211p37",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美国土安全部督察长报告：CISA 向 96 家联邦机构部署的安全工具未通过必要测试",
+          "category": "科技动态",
+          "highlight": "FedScoop 报道，美国国土安全部（DHS）监察长调查发现，网络安全与基础设施安全局（CISA）在向 96 个联邦机构提供网络诊断与防护工具前未按规定完成安全测试，令联邦系统面临潜在风险。",
+          "time_info": "Fri, 11 Dec 2026 18:30",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261211/p31#a261211p31",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美临时拨款法案夹带条款：赋权总统直接任命美国版权局局长，或为亲 AI 版权政策铺路",
+          "category": "AI 前沿",
+          "highlight": "路透社报道，美国国会正在推进的政府临时拨款法案包含一项关键条款，将赋予总统特朗普直接任命美国版权局（US Copyright Office）局长的权力，为未来推出更偏向 AI 训练的版权政策铺平道路。",
+          "time_info": "Fri, 11 Dec 2026 16:25",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-12-11/wall-street-s-great-money-machine-cracks-as-fed-turns-the-screws",
+          "source": "Finviz News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "彭博分析：美联储持续紧缩拧紧资金阀门，华尔街“印钞融资机器”正显露裂痕",
+          "category": "美股 & 宏观经济",
+          "highlight": "彭博社长文指出，随着美联储鹰派加息推升资金成本并收紧信贷环境，过去几年支撑华尔街与科技杠杆交易的高效融资链条正面临明显压力裂痕。",
+          "time_info": "Bloomberg · 12-11",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://finance.yahoo.com/economy/policy/article/lisa-cooks-lawyers-say-white-house-is-laying-groundwork-to-prosecute-her-172923640.html",
+          "source": "Finviz News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美联储理事 Lisa Cook 律师称白宫正为其起诉做铺垫，引发联储独立性新震荡",
+          "category": "美股 & 宏观经济",
+          "highlight": "雅虎财经报道，美联储理事 Lisa Cook 的律师团队公开表示白宫正着手准备对其提起刑事起诉的铺垫工作，进一步加剧市场对美联储货币政策独立性受损的担忧。",
+          "time_info": "Yahoo Finance · 12-11",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787941",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "野村：Nscale 停工触发 AI 循环融资反向运转，做多超大规模云、做空新兴云 Q4 配对已涨 92%",
+          "category": "美股 & 宏观经济",
+          "highlight": "野村证券研报指出，Nscale 停工暴露了高杠杆新兴云厂商（Neocloud）的偿债脆弱性，并触发 AI 循环融资反向运转；相比具备盈利主业支撑的超大规模云巨头，建议“做多超大规模云、做空新兴云”，该配对策略 Q4 迄今已大涨 92%。",
+          "time_info": "华尔街见闻 · 12-11 15:29",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787937",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "算法抛售叠加地缘溢价消退：国际油价一夜暴跌逾 6% 创四个月新低，IEA 预计今年需求减少 270 万桶/日",
+          "category": "美股 & 宏观经济",
+          "highlight": "华尔街见闻报道，受中东地缘缓和预期与系统性 CTA 算法卖盘共振打压，布油盘中重挫逾 7%、国际油价创四个月新低；此外 IEA 月报预计今年全球石油需求将减少 270 万桶/日，明年虽回升 220 万桶/日仍低于 2025 年水平。",
+          "time_info": "华尔街见闻 · 12-11 13:31",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787931",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美元迎七周连涨创特朗普胜选以来最长连涨纪录，鹰派联储与 AI 吸金效应共振",
+          "category": "美股 & 宏观经济",
+          "highlight": "彭博美元现货指数本周有望实现连续第七周上涨，主要受鹰派美联储推升加息预期、今年全球资金借道买入美股 AI 资产带来的美元需求以及近期避险情绪回流的多重支撑。",
+          "time_info": "华尔街见闻 · 12-11 11:07",
+          "first_seen": "2026-12-11T18:00:04-10:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261212/p6#a261212p6",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Counterpoint：受麒麟 9050 Pro 旗舰 Mate 90 带动，华为海思 Q3 全球手机芯片份额同比翻倍至 6%",
+          "category": "科技动态",
+          "highlight": "Counterpoint Research 报告显示，受搭载麒麟 9050 Pro 芯片的旗舰机型 Mate 90 等热销推动，华为海思（HiSilicon）第三季度全球智能手机芯片市场份额同比翻倍至 6%。",
+          "time_info": "Sat, 12 Dec 2026 01:50",
+          "first_seen": "2026-12-11T21:01:19-10:00",
+          "related_sources": []
+        }
+      ]
+    },
+    "2026-12-10": {
+      "label": "2026-12-10（精选去重版）",
+      "updated_at": "2026-12-10 23:05",
+      "dedup_merged": 39,
+      "filtered_noise": 76,
+      "items": [
+        {
+          "url": "https://x.com/spectatorindex/status/2131102508278006013",
+          "source": "X (Twitter)",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "黄仁勋出席美国众议院情报委员会闭门听证会，首次承认英伟达先进芯片已被分流至中国",
+          "category": "科技动态",
+          "highlight": "英伟达 CEO 黄仁勋出席美国众议院情报委员会（House Intelligence Committee）关于中国获取英伟达芯片与技术机密的闭门机密听证会，据《纽约邮报》与《金融时报》等披露，他在听证会上承认英伟达先进芯片已被分流（diverted）至中国，并宣布将加强区域云厂商供货追踪与所有权管控；参议员 Elizabeth Warren 亦抨击其可信度“为零”；他亦承认曾持有安全许可并在私人事务与设备处理上存在安全判断失误。",
+          "time_info": "@spectatorindex · 19万阅读",
+          "first_seen": "2026-12-10T15:04:00-05:00",
+          "related_sources": [
+            {
+              "source": "X · @unusual_whales (13万阅读 · 援引 NYP 称黄仁勋在众议院情报委员会承认芯片被分流至中国)",
+              "url": "https://x.com/unusual_whales/status/2131098815222731253"
+            },
+            {
+              "source": "X · @unusual_whales (13万阅读 · 援引 FT 披露闭门机密听证会及参议员 Warren 批评)",
+              "url": "https://x.com/unusual_whales/status/2131092331281645767"
+            },
+            {
+              "source": "X · @FoxNews (19万阅读 · 报道黄仁勋在众议院情报委员会闭门会议中承认 AI 芯片被分流至中国，引发追踪机制质疑)",
+              "url": "https://x.com/FoxNews/status/2131112071928356949"
+            },
+            {
+              "source": "Techmeme / FT (黄仁勋告知国会英伟达拟保留向区域云提供系统的所有权以掌握用户流向)",
+              "url": "https://www.techmeme.com/261210/p40#a261210p40"
+            },
+            {
+              "source": "Techmeme / CNBC (黄仁勋向情报委员会承认涉安全判断失误并曾持有安全许可)",
+              "url": "https://www.techmeme.com/261210/p41#a261210p41"
+            },
+            {
+              "source": "X · @liquidtrading (16万阅读 · 共和党众议员 Pat Fallon 在今日闭门听证会后公开质疑黄仁勋行为并呼吁其卸任英伟达 CEO)",
+              "url": "https://x.com/liquidtrading/status/2131145372722454733"
+            },
+            {
+              "source": "Fox Business (黄仁勋在众议院情报委员会简报中致歉并承认芯片分流至中国)",
+              "url": "https://foxbusiness.com/politics/nvidia-ceo-jensen-huang-apologizes-affair-says-chips-diverted-china-house-intel-briefing"
+            },
+            {
+              "source": "Yahoo Finance (黄仁勋向众议院情报委员会阐述 AI 芯片出口销售全面改革方案)",
+              "url": "https://finance.yahoo.com/technology/article/nvidia-ceo-huang-lays-out-sweeping-export-controls-in-statement-to-house-intelligence-committee-191504873.html"
+            },
+            {
+              "source": "BBC News (解析黄仁勋为何称不确定自己是否持有安全许可)",
+              "url": "https://www.bbc.co.uk/news/articles/c3qj51gwwv2eo?at_medium=RSS&at_campaign=rss"
+            },
+            {
+              "source": "MarketWatch (华盛顿与国会能否及如何迫使黄仁勋卸任英伟达 CEO？)",
+              "url": "https://www.marketwatch.com/story/nvidias-jensen-huang-frustrates-congress-again-is-there-a-way-washington-can-oust-him-b0961b00"
+            }
+          ]
+        },
+        {
+          "url": "https://www.reuters.com/business/wall-st-futures-drop-nvidia-warning-hawkish-fed-sap-sentiment-2026-12-10/",
+          "source": "Finviz News",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "CPI 数据强化美联储加息预期叠加 AI 抛压，美股重挫约 3%、道指狂泻逾 1,600 点",
+          "category": "美股 & 宏观经济",
+          "highlight": "路透社、华尔街日报、Fox Business 与华尔街见闻报道，最新 CPI 数据巩固美联储加息预期，叠加 AI 融资链条与英伟达警示拖累，周四美股全线重挫约 3%（标普 11 个板块全线下挫、纳指跌超 3%、道指暴跌逾 1,600 点创三周新低、VIX 飙升 27%），美元走强，亚太市场与股指期货亦承压走低。",
+          "time_info": "Reuters · 12-10",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "WSJ (CPI 数据巩固加息预期，美股下挫)",
+              "url": "https://www.wsj.com/livecoverage/stock-market-cpi-report-inflation-12-10-2026"
+            },
+            {
+              "source": "Fox Business (抛售加剧，道指暴跌逾 1,600 点)",
+              "url": "https://www.foxbusiness.com/video/6409528751112"
+            },
+            {
+              "source": "Fox Business (科技股走弱，道指跌至三周新低)",
+              "url": "https://www.foxbusiness.com/video/6409530804112"
+            },
+            {
+              "source": "Reuters (Trading Day: 股市下挫、美元走强)",
+              "url": "https://www.reuters.com/commentary/reuters-open-interest/global-markets-trading-day-graphic-2026-12-10/"
+            },
+            {
+              "source": "Bloomberg (Markets Wrap: AI 担忧拖累亚太股市跟跌、美元走升)",
+              "url": "https://www.bloomberg.com/news/articles/2026-12-10/stock-market-today-dow-s-p-live-updates"
+            },
+            {
+              "source": "Reuters (AI 融资担忧拖累股市下挫，债市与美元走高)",
+              "url": "https://www.reuters.com/world/china/global-markets-wrapup-1-2026-12-11/"
+            },
+            {
+              "source": "CNBC (周四全面抛售后美股期指继续下探)",
+              "url": "https://www.cnbc.com/2026/12/10/stock-market-today-live-updates.html"
+            },
+            {
+              "source": "华尔街见闻 (纳指跌超 3%、标普 11 个板块全线下挫且 VIX 飙升 27%，担忧美联储终结牛市)",
+              "url": "https://wallstreetcn.com/articles/3787857"
+            },
+            {
+              "source": "Fox Business (道指重挫逾 1,500 点，市场重估 AI 支出与联储利率前景)",
+              "url": "https://foxbusiness.com/markets/stocks-12-10-2026"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787861",
+          "source": "华尔街见闻",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "Anthropic 上调 AI 失调与自动化研发风险评级，因 Model 7 能力跃升推迟下一代模型预训练至明年 1 月",
+          "category": "AI 前沿",
+          "highlight": "华尔街见闻报道，Anthropic 更新风险报告，因内部最新模型 Model 7 能力大幅提升且已有模型可独立完成生产级改进，将 AI 失调风险从“极低”上调至“低”、自动化 AI 研发风险调至“不确定”，同时将下一代模型预训练推迟至明年 1 月并试行 14 天等待期与高安全计算集群。",
+          "time_info": "华尔街见闻 · 12-10 20:05",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": [
+            {
+              "source": "X · @AndrewCurran_ (21万阅读 · 指出 Anthropic 内部已推进至 Model 7)",
+              "url": "https://x.com/AndrewCurran_/status/2131153958601396278"
+            },
+            {
+              "source": "X · @scaling01 (11万阅读 · 披露报告中 Model 5/6/7 的内部时间线与 AECI 评分：179.99/183.59/186.32)",
+              "url": "https://x.com/scaling01/status/2131156713025982961"
+            },
+            {
+              "source": "X · @AnthropicAI (111万阅读 · Anthropic 官方发布 2026 年 8 月风险报告两项更新)",
+              "url": "https://x.com/AnthropicAI/status/2131186019987063040"
+            },
+            {
+              "source": "Techmeme / Anthropic (官方风险报告更新：Model 7 失调风险升至低、AI 研发风险调至不确定)",
+              "url": "https://www.techmeme.com/261211/p12#a261211p12"
+            },
+            {
+              "source": "X · @__alpoge__ (36万阅读 · 分享 Anthropic 12 月对齐风险与 AI 研发风险更新两份官方 PDF 报告)",
+              "url": "https://x.com/__alpoge__/status/2131186909070385614"
+            },
+            {
+              "source": "X · @WatcherGuru (54万阅读 · 报道 Anthropic 称 AI 造成灾难性危害的风险已经上升)",
+              "url": "https://x.com/WatcherGuru/status/2131440160399409595"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/TIME/status/2131006656469475441",
+          "source": "X (Twitter)",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "《时代》杂志评选 Anthropic CEO Dario Amodei 为 2026 年度风云人物",
+          "category": "AI 前沿",
+          "highlight": "《时代》（TIME）公布 2026 年度风云人物（Person of the Year）封面，授予 Anthropic 联合创始人兼 CEO Dario Amodei（接替去年“AI 架构师”群像），肯定其在引领前沿 AI 竞赛与发声警示安全风险中的核心影响力；他在专访中亦直言“毫不怀疑”俄中等国正积极试图向头部 AI 公司安插间谍。",
+          "time_info": "@TIME · 273万阅读",
+          "first_seen": "2026-12-10T12:03:27-05:00",
+          "related_sources": [
+            {
+              "source": "X · @WatcherGuru (20万阅读 · 转述 Dario Amodei 称“毫不怀疑”俄中等国试图向 AI 公司安插间谍)",
+              "url": "https://x.com/WatcherGuru/status/2131043201972875628"
+            },
+            {
+              "source": "MarketWatch (Dario Amodei 获选《时代》年度风云人物，成为 AI 行业代表人物)",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=d12bf4d4-5f92-4919-98e8-9a53cdaab8f1&mod=mw_rss_bulletins"
+            },
+            {
+              "source": "BBC News (解析获选《时代》2026 年度风云人物的 Dario Amodei)",
+              "url": "https://www.bbc.co.uk/news/articles/c6d71w0v1030o?at_medium=RSS&at_campaign=rss"
+            }
+          ]
+        },
+        {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/",
+          "source": "Hacker News",
+          "priority": "P0",
+          "is_paper_blog": true,
+          "title": "Google 发布 Gemini Transcribe 1 与 Live 1：启用 Gemini Audio 新命名体系，支持 8 小时批处理与千词定制（HN 349 赞）",
+          "category": "AI 前沿",
+          "highlight": "Google 正式发布新一代语音转文本模型 Gemini Transcribe 1 与实时流式模型 Gemini Transcribe Live 1，启用全新的 Gemini Audio 命名体系，带来更高识别准确率、8 小时批处理音频转录及约 1,000 个自定义专业词汇偏置支持，在 HN 获 349 赞与 206 条讨论。",
+          "time_info": "349 pts · 206 评 · 12-10 12:17",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (349 pts · 206 评)",
+              "url": "https://news.ycombinator.com/item?id=50841026"
+            },
+            {
+              "source": "Techmeme / Google (宣布推出 Gemini Transcribe 1 与 Live 1)",
+              "url": "https://www.techmeme.com/261210/p38#a261210p38"
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/QwenLM/Qwen-SVG",
+          "source": "Hacker News",
+          "priority": "P0",
+          "is_paper_blog": true,
+          "title": "QwenLM 开源 Qwen-SVG：以纯代码表征实现图像、视频、语言与音频的统一生成（HN 597 赞）",
+          "category": "AI 前沿",
+          "highlight": "阿里 Qwen 团队开源多模态项目 Qwen-SVG，提出以显式、可解释的纯 SVG/XML 代码作为统一表征，在同一份代码中融合生成图像视频（<path>/<animateTransform>）、多语种文字排版（<text>）与可解码重建语音音效的音频（<cosine>/<band>），在 HN 收获 597 赞。",
+          "time_info": "597 pts · 82 评 · 12-10 07:50",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (597 pts · 82 评)",
+              "url": "https://news.ycombinator.com/item?id=50837516"
+            }
+          ]
+        },
+        {
+          "url": "https://blog.cloudflare.com/1111-withdrawal-from-belgium/",
+          "source": "Hacker News",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "受法院裁决强制要求，Cloudflare 宣布自 2027 年起在比利时撤出 1.1.1.1 公共 DNS 服务（HN 1,037 赞）",
+          "category": "科技动态",
+          "highlight": "Cloudflare 发布官方公告称，受近期法院裁决要求，将于 2027 年 1 月 2 日起停止向比利时用户提供 1.1.1.1 公共 DNS 解析服务，并对该裁决给当地用户及开放互联网带来的深远先例表示严重关切，在 HN 引发 1,037 赞与 637 条热议。",
+          "time_info": "1037 pts · 637 评 · 12-10 05:10",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (1037 pts · 637 评)",
+              "url": "https://news.ycombinator.com/item?id=50836021"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/OpenAI/status/2131129311134650805",
+          "source": "X (Twitter)",
+          "priority": "P0",
+          "is_paper_blog": true,
+          "title": "OpenAI 发布科研突破：GPT-6.2 Astra 自主编写软件数小时完成冷冻电镜三维蛋白重构，并联合推出 CryoAnalysisBench",
+          "category": "AI 前沿",
+          "highlight": "OpenAI 宣布旗下模型 GPT-6.2 Astra 能够自主编写代码，在数小时内（传统通常需数周）将原始冷冻电镜（cryo-EM）图像解析为精细的蛋白质三维分子结构图谱，辅助药物靶点与结合机制研究；OpenAI 并联合 Ligo Biosciences 推出涵盖 100 项任务（从 3D 图谱重构到单原子定位建模）的基准评测 CryoAnalysisBench。",
+          "time_info": "@OpenAI · 46万阅读",
+          "first_seen": "2026-12-10T21:03:07-05:00",
+          "related_sources": [
+            {
+              "source": "OpenAI Research Blog (Reconstructing molecular structures with AI)",
+              "url": "https://openai.com/index/reconstructing-molecular-structures-with-ai/"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p42#a261210p42",
+          "source": "Techmeme",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "Anthropic 旗下 Claude Duet 智能体正式结束研究预览，面向全球 150 余国付费用户全面开放",
+          "category": "AI 前沿",
+          "highlight": "Anthropic 宣布 Claude Duet 智能体正式退出研究预览（Research Preview），现已免排队向全球 150 多个国家和地区的 Pro、Max、Ultra 与 Team 订阅用户全面开放。",
+          "time_info": "Thu, 10 Dec 2026 14:20",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "Product Hunt (Claude Duet)",
+              "url": "https://www.producthunt.com/products/claude"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/WatcherGuru/status/2130972010004058620",
+          "source": "X (Twitter)",
+          "priority": "P0",
+          "is_paper_blog": false,
+          "title": "Axios 独家：近期 AI 驱动网络攻击已导致数千受害者被黑，实际规模远超公开披露",
+          "category": "科技动态",
+          "highlight": "Axios 独家调查披露，近几个月全球已发生数千起 AI 辅助及自主网络攻击事件，受害范围远超企业公开披露数量；CrowdStrike 监测显示 2026 年 7 至 11 月 AI 辅助入侵激增 91 倍，Palo Alto Unit 42 自 9 月以来发现逾 700 家机构遭自主黑客工具攻击，部分云端渗透从锁定目标到获取高权限耗时不足 3 小时。",
+          "time_info": "@WatcherGuru · 34万阅读",
+          "first_seen": "2026-12-10T12:03:27-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/solidintel_x/status/2130950396084711534",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国两党议员提出《TRACE Act》法案：拟要求 GitHub 与 Hugging Face 对高能力 AI 模型下载实施 KYC 实名认证",
+          "category": "AI 前沿",
+          "highlight": "美国众议院两党议员联合提出《TRACE Act》（H.R. 11301）立法提案，拟要求 GitHub 与 Hugging Face 等代码及模型托管平台对上传或下载达到特定能力门槛的高性能 AI 模型、智能体及专用网络工具的用户实施“了解你的客户（KYC）”实名身份验证，引发开源 AI 社区强烈担忧。",
+          "time_info": "@solidintel_x · 56万阅读",
+          "first_seen": "2026-12-10T13:03:58-05:00",
+          "related_sources": [
+            {
+              "source": "X · @franzbruckhoff (引发 HN 217 赞热议，讨论美政府与前沿实验室限制开源权重 AI 模型动向)",
+              "url": "https://twitter.com/franzbruckhoff/status/2130839147124519241"
+            },
+            {
+              "source": "HN 讨论 (217 pts · 94 评)",
+              "url": "https://news.ycombinator.com/item?id=50847856"
+            },
+            {
+              "source": "X · @jumperz (15万阅读 · 提示美国国会两党已提出法案拟对部分开源权重 AI 模型下载实施 KYC)",
+              "url": "https://x.com/jumperz/status/2131320811520774229"
+            }
+          ]
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/warsh-s-stock-market-jab-prompts-wall-street-to-reassess-fed-put",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "沃什称金融条件仍未足够收紧并点名股市，引发华尔街重估“美联储看跌期权”并激辩政策失误风险",
+          "category": "美股 & 宏观经济",
+          "highlight": "彭博社与华尔街见闻报道，美联储主席沃什在 12 月鹰派加息记者会上谈及股市并称整体金融条件仍需进一步收紧，促使华尔街重新评估“美联储看跌期权（Fed Put）”边界；“新债王”冈拉克称此为近年来最鹰派会议之一，阿波罗首席经济学家斯洛克直言此次加息是政策失误。",
+          "time_info": "Bloomberg · 12-10",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": [
+            {
+              "source": "华尔街见闻 (沃什称整体金融条件仍需进一步收紧，冈拉克与斯洛克评价)",
+              "url": "https://wallstreetcn.com/charts/41960329"
+            },
+            {
+              "source": "华尔街见闻 (美联储加息是个政策错误？)",
+              "url": "https://wallstreetcn.com/charts/41960331"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/berman66/status/2131057861023195532",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "企业级 AI Agent 管控平台 Runlayer 完成 9000 万美元 B 轮融资，微软 CEO 纳德拉与苏莱曼个人参投",
+          "category": "创业 & 产品",
+          "highlight": "企业级 AI Agent 控制与治理初创公司 Runlayer（CEO Andy Berman）宣布完成 9000 万美元 B 轮融资，由 ICONIQ Capital 领投，Khosla Ventures、Felicis 与 Headline VC 参投，微软 CEO Satya Nadella 与微软 AI CEO Mustafa Suleyman 亦以个人身份投资；这是该公司 12 个月内完成的第三轮融资，投后估值达 8.5 亿美元、累计融资超 1.32 亿美元。",
+          "time_info": "@berman66 · 67万阅读",
+          "first_seen": "2026-12-10T15:04:00-05:00",
+          "related_sources": [
+            {
+              "source": "Techmeme / The Information (ICONIQ 领投，投后估值达 8.5 亿美元)",
+              "url": "https://www.techmeme.com/261210/p44#a261210p44"
+            }
+          ]
+        },
+        {
+          "url": "https://blog.dera.page/posts/gitlab-pushes-a-prompt-injection-to-every-instance/",
+          "source": "Hacker News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "GitLab 被曝自 19.2 版起向所有实例 Issue 嵌入 AI 提示词指令且无法关闭（HN 273 赞）",
+          "category": "科技动态",
+          "highlight": "安全分析博文指出，GitLab 自 19.2 版本起在每个 Issue 中隐藏面向 AI Agent 的指令，要求其遵循仓库文件并调用 GitLab 自家 CLI 且无关闭选项；文章在 HN 获 273 赞与 138 条安全讨论，GitLab 已出面回应。",
+          "time_info": "273 pts · 138 评 · 12-10 15:13",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (273 pts · 138 评)",
+              "url": "https://news.ycombinator.com/item?id=50843712"
+            }
+          ]
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p53#a261210p53",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "金融科技独角兽 Plaid 聘请投行筹备 2027 年 Q1 IPO，目标估值约 150 亿美元以上",
+          "category": "创业 & 产品",
+          "highlight": "《华尔街日报》援引消息人士报道，金融科技公司 Plaid 已聘请投行筹备最快于 2027 年第一季度进行的 IPO，目标估值约 150 亿美元或更高，较今年早些时候的 80 亿美元估值大幅跃升。",
+          "time_info": "Thu, 10 Dec 2026 20:00",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": [
+            {
+              "source": "WSJ / Finviz News (Fintech Company Plaid Plans Long-Awaited IPO Next Year)",
+              "url": "https://www.wsj.com/finance/fintech-company-plaid-plans-long-awaited-ipo-next-year-a2a6040e?mod=rss_markets_main"
+            }
+          ]
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787859",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": true,
+          "title": "DeepMind 发布 AlphaFold Kinome：公开 1.54 亿条激酶预测，迈向“虚拟细胞”动态通信建模",
+          "category": "AI 前沿",
+          "highlight": "Google DeepMind 发布 AlphaFold Kinome，从蛋白质静态结构预测迈向解码细胞动态通信网络，将激酶排查范围缩小近三分之二并公开 1.54 亿条预测，向构建“虚拟细胞”迈出关键一步。",
+          "time_info": "华尔街见闻 · 12-10 19:37",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": [
+            {
+              "source": "Google DeepMind Blog (AlphaFold Kinome: mapping the internal wiring of the cell)",
+              "url": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+            }
+          ]
+        },
+        {
+          "url": "https://x.com/WatcherGuru/status/2131075078763028688",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "洛克希德·马丁扩大与 OpenAI 合作：全员部署 ChatGPT Desktop 与 Codex，并将模型引入 F-35 与军事传感器研发",
+          "category": "科技动态",
+          "highlight": "美国防务巨头洛克希德·马丁（$LMT）宣布扩大与 OpenAI 的战略合作，在全公司范围推广 ChatGPT Desktop 与 Codex 研发工具，并依托军工级 LAIC 基础设施将 OpenAI 模型与技术团队直接引入 F-35 战机及先进传感器等防务工程研发。",
+          "time_info": "@WatcherGuru · 11万阅读",
+          "first_seen": "2026-12-10T13:03:58-05:00",
+          "related_sources": [
+            {
+              "source": "X · @gdb (11万阅读 · OpenAI 总裁 Greg Brockman 确认扩大与洛克希德·马丁合作)",
+              "url": "https://x.com/gdb/status/2131098252389085307"
+            }
+          ]
+        },
+        {
+          "url": "https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/",
+          "source": "Latent Space AI News",
+          "priority": "P1",
+          "is_paper_blog": true,
+          "title": "Latent Space AINews：个人超级智能竞赛升温，Muse 月活约 3000 万且 14 日留存率达 32% 反超 ChatGPT",
+          "category": "AI 前沿",
+          "highlight": "Latent Space AINews 发布 12 月 9 日专题，聚焦个人超级智能产品竞赛，披露 Muse 月活跃用户约 3000 万、第 14 日留存率达 32% 领先 ChatGPT，并汇总 Muse Charm 正面评价与当日社区要闻。",
+          "time_info": "Latent Space · 12-09 23:44",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787766",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "小米公开约 7000 亿参数循环模型研究 MiMiMo：参数复用仅增 0.74% 参数量，逼近独立深层扩展性能",
+          "category": "AI 前沿",
+          "highlight": "小米 MiMo 大模型负责人罗福莉公布基于约 7000 亿参数 HySparse2 的循环实验模型 MiMiMo（论文已于 12 月 8 日发布）：通过跨两轮共享 22 层专家参数仅新增约 0.74% 参数，在三个智能体基准上与新增 38% 参数的独立深度扩展方案表现接近，团队还将在 MiMo-V3 开源前陆续公布基础研究成果。",
+          "time_info": "华尔街见闻 · 12-09 23:24",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p64#a261209p64",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "微软 IIS 高危漏洞“NemesIIS”遭大规模在野利用，Huntress 称已波及超 1,400 家机构逾 1,500 台服务器",
+          "category": "科技动态",
+          "highlight": "Cybersecurity Dive 报道，安全研究者确认攻击者正积极利用周二刚公开的微软 IIS 严重漏洞 NemesIIS；Huntress 监测显示目前已有超过 1,400 家组织的 1,500 多台服务器受到影响。",
+          "time_info": "Wed, 09 Dec 2026 23:40",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p57#a261209p57",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美官员证实 17 个以上州失业救济网站遭 AI 驱动网络攻击，至少 7 州被迫下线门户",
+          "category": "科技动态",
+          "highlight": "美联社报道，美国官方人士证实自 12 月 4 日以来已有超过 17 个州的失业救济网站遭遇 AI 赋能的网络攻击，其中至少 7 个州已紧急关闭或下线相关线上服务门户。",
+          "time_info": "Wed, 09 Dec 2026 22:01",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p63#a261209p63",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "数据中心运营商 NextDC 与潜在买家洽谈出售，寻求超 61 亿美元估值",
+          "category": "科技动态",
+          "highlight": "彭博社报道，在 Goodman Group 与 Digital Realty 将联合持股比例提高至 19.9% 后，数据中心运营商 NextDC 表示正与潜在收购方接洽，寻求 61 亿美元以上的估值。",
+          "time_info": "Wed, 09 Dec 2026 23:30",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787760",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "后 FOMC 紧缩担忧发酵：纳指 100 期货一度跌 2%，黄金跌逾 2%、白银重挫超 4%",
+          "category": "美股 & 宏观经济",
+          "highlight": "美联储加息 25 基点并释放明年再加息两次信号后，全球风险资产短暂反弹后转跌：周四亚太时段标普 500 期货跌 0.9%、纳指 100 期货一度跌 2%，亚太芯片股冲高回落，现货黄金跌逾 2% 至 3754 美元/盎司，白银跌破 45 美元、日内跌超 4%。",
+          "time_info": "华尔街见闻 · 12-09 22:21",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787761",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "与点阵图“再加息两次”唱反调：花旗押注联邦基金利率 1 月见顶、明年降息三次至 3.50%",
+          "category": "美股 & 宏观经济",
+          "highlight": "尽管美联储 12 月点阵图指向 4.6% 并暗示 2027 年再加息两次，花旗发布研报反驳称，核心通胀传导远比担忧更窄且 2027 年 GDP 增速将放缓至 2.3%，加之明年 FOMC 票委轮换偏鸽，预计利率将于明年 1 月见顶并迎来三次降息至 3.50%。",
+          "time_info": "华尔街见闻 · 12-09 22:17",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/COVID19_disease/status/2131016267821904339",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "加州成为美国首个立法强制大型企业提供人工客服的州，限制纯 AI 聊天机器人“兜圈子”",
+          "category": "科技动态",
+          "highlight": "加州正式签署实施《人工客服权利法案》（AB 1609，将于 2027 年 1 月 1 日生效），成为美国首个要求年营收超 5 亿美元的大型企业在客服场景禁止让 AI 聊天机器人冒充人类、且必须在用户请求后 15 分钟内（或 1 个工作日内预约回电）接入真人客服的州。",
+          "time_info": "@COVID19_disease · 15万阅读",
+          "first_seen": "2026-12-10T13:03:58-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/ArtificialAnlys/status/2131058213025894543",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "微软 MAI Code 2.1 在 Coding Agent Index 斩获 53 分，追平 Codex 中的 GPT-6.2 Astra",
+          "category": "AI 前沿",
+          "highlight": "Artificial Analysis 评测显示，微软代码智能体模型 MAI Code 2.1 在 GitHub Copilot CLI 环境下于 Coding Agent Index v2.1 取得 53 分，较上一代 MAI Code 2 暴涨 14 分，与运行在 Codex 中的 GPT-6.2 Astra 打平并领先 Gemini 4，其中 Terminal-Bench 4.1 达 54%、SWE-Atlas-QnA-AA 达 68%。",
+          "time_info": "@ArtificialAnlys · 24万阅读",
+          "first_seen": "2026-12-10T15:04:00-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/AnthropicAI/status/2131077830750732795",
+          "source": "X (Twitter)",
+          "priority": "P1",
+          "is_paper_blog": true,
+          "title": "Anthropic 发布覆盖 180 国近 50 万人全球 AI 访谈研究，并开源 18.7 万份对话数据集",
+          "category": "AI 前沿",
+          "highlight": "Anthropic 公布面向全球 180 个国家近 50 万人（总计 490,074 人）的大规模定性访谈研究结果，探讨 AI 如何改变大众生活及公众对 AI 实验室的诉求，并经受访者授权开源发布 187,098 份完整访谈转录文本数据集供学术与政策研究使用。",
+          "time_info": "@AnthropicAI · 20万阅读",
+          "first_seen": "2026-12-10T15:04:00-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.nytimes.com/2026/12/10/business/nvidia-stock-jensen-huang.html",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "《纽约时报》：英伟达股价已回吐黄仁勋回归以来的全部涨幅",
+          "category": "美股 & 宏观经济",
+          "highlight": "《纽约时报》报道，在监管调查、出口合规风波与市场对 AI 算力支出担忧的多重承压下，英伟达股价进一步下挫，已抹去自黄仁勋回归以来的全部涨幅。",
+          "time_info": "NYT · 12-10",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p48#a261210p48",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "华尔街推进股票代币化：纳斯达克拟于 2027 年 Q2 推出交易场所 Latitude ATS，Cboe 探索联合 Ondo 上链",
+          "category": "美股 & 宏观经济",
+          "highlight": "CNBC 报道，纳斯达克计划于 2027 年第二季度上线面向代币化股票的交易场所 Latitude ATS；与此同时，芝加哥期权交易所（Cboe）正探索携手 Ondo 将其挂牌 ETF 与股票引入区块链。",
+          "time_info": "Thu, 10 Dec 2026 15:45",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p43#a261210p43",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "先买后付巨头 Affirm 获美国 FDIC 批准设立工业银行，计划 2027 年 7 月开业",
+          "category": "美股 & 宏观经济",
+          "highlight": "CNBC 报道，消费金融公司 Affirm 获得美国联邦存款保险公司（FDIC）批准设立工业银行（industrial bank），获准吸收存款并发放贷款，预计于 2027 年 7 月正式开业（对手 Klarna 与 Block 此前已持有银行牌照）。",
+          "time_info": "Thu, 10 Dec 2026 14:35",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p50#a261210p50",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "投行 AI 工具商 Rogo 完成 4 亿美元 E 轮融资，估值达 37.5 亿美元且 ARR 破 1 亿美元",
+          "category": "创业 & 产品",
+          "highlight": "TechCrunch 报道，面向投资银行打造 AI 金融工具的初创公司 Rogo 宣布完成 4 亿美元 E 轮融资，投后估值达到 37.5 亿美元，并披露其年度经常性收入（ARR）自今年 1 月以来增长约 6 倍至 1 亿美元以上。",
+          "time_info": "Thu, 10 Dec 2026 17:10",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p46#a261210p46",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "机器人空间感知商 ZaiNar 完成 1.9 亿美元 A2 轮融资，估值跃升至 35 亿美元",
+          "category": "创业 & 产品",
+          "highlight": "Axios 报道，利用现有无线网络将信号转化为机器人 3D 空间传感器的初创公司 ZaiNar 完成 1.9 亿美元 A2 轮融资，投后估值达 35 亿美元（较今年 2 月的 10 亿余美元大幅跃升）。",
+          "time_info": "Thu, 10 Dec 2026 15:25",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.bloomberg.com/news/articles/2026-12-10/blackstone-backed-rowan-plans-1-25-billion-abs-for-data-center",
+          "source": "Finviz News",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "黑石旗下 Rowan 拟发行 12.5 亿美元资产支持证券（ABS）为数据中心募资",
+          "category": "科技动态",
+          "highlight": "彭博社报道，获黑石（Blackstone）支持的数字基础设施开发商 Rowan 计划发行规模达 12.5 亿美元的资产支持证券（ABS），用于数据中心建设融资。",
+          "time_info": "Bloomberg · 12-10",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p45#a261210p45",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "FT：350 亿美元 IPO 推迟之际，AI 基建商 Nscale 紧急洽谈融资并考虑出售西弗吉尼亚旗舰园区",
+          "category": "科技动态",
+          "highlight": "《金融时报》援引知情人士报道，在估值 350 亿美元的 IPO 推迟后，AI 数据中心基建商 Nscale 正紧急开展融资谈判，其中甚至包括出售其占地 2,250 英亩的西弗吉尼亚州旗舰算力园区的选项。",
+          "time_info": "Thu, 10 Dec 2026 14:50",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p47#a261210p47",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "苹果发布 HomeView 27.3，正式支持 ChatGPT、Claude 与 Gemini 等第三方对话式 AI 应用",
+          "category": "科技动态",
+          "highlight": "9to5Mac 报道，苹果今日正式推出 HomeView 27.3 软件更新，新增对第三方“对话式应用（conversational apps）”的支持，允许用户直接调用 ChatGPT、Claude 与 Gemini 等 AI 聊天机器人应用。",
+          "time_info": "Thu, 10 Dec 2026 15:35",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p37#a261210p37",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "Axios：特朗普确认美方将向 TikTok 美国投资方收取约 100 亿美元撮合费，迄今仅到账 25 亿",
+          "category": "科技动态",
+          "highlight": "Axios 报道，美国总统特朗普公开回应称美方将因促成 TikTok 交易向美方投资人收取约 100 亿美元费用，而知情人士称目前仅支付了 25 亿美元。",
+          "time_info": "Thu, 10 Dec 2026 12:46",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p52#a261210p52",
+          "source": "Techmeme",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "OpenAI 聘请前 Uber 资深营销高管 Georgie Jeffreys 出任首席营销官（CMO）",
+          "category": "科技动态",
+          "highlight": "Adweek 报道，OpenAI 任命前 Uber 资深营销高管 Georgie Jeffreys 为首席营销官（CMO），向本月初同样从 Uber 加盟 OpenAI 的企业事务主管 Jill Hazelbaker 汇报。",
+          "time_info": "Thu, 10 Dec 2026 18:45",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787852",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "高盛与彭博预警 AI 循环融资链条停滞：超半数 AI 上市公司财务脆弱，基建停工潮引发资本开支收缩担忧",
+          "category": "美股 & 宏观经济",
+          "highlight": "华尔街见闻报道，继 Nscale 停建数据中心、东南亚项目停工及 Blue Owl 搁置亚太资产出售后，高盛与彭博预警超半数 AI 上市公司财务脆弱，依赖供应商担保与高杠杆的“循环融资”链条正显现停滞，引爆资本开支收缩担忧。",
+          "time_info": "华尔街见闻 · 12-10 19:47",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787853",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "荷兰公开反对美国《MATCH Act》芯片限制法案，欧盟评估启用“反胁迫工具”反制",
+          "category": "科技动态",
+          "highlight": "针对美国拟强制盟友对齐否则实施单边制裁、恐令 ASML 面临最高 16% 营收及 50–70 亿欧元对华销售风险的《MATCH Act》法案，荷兰首相斥其“极不明智”并派外贸部长赴美游说搁置，欧盟亦声援并评估启用“反胁迫工具”予以反制。",
+          "time_info": "华尔街见闻 · 12-10 18:53",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787849",
+          "source": "华尔街见闻",
+          "priority": "P1",
+          "is_paper_blog": false,
+          "title": "美国大型银行股跌入熊市：KBW 银行指数回落逾 21%，受加息预期与 AI/量子安全风险双重承压",
+          "category": "美股 & 宏观经济",
+          "highlight": "周四追踪 24 家美国大型银行的 KBW 银行指数收跌 3%，较 8 月中旬高点回落超 21% 正式跌入熊市，成分股全线收跌；鹰派美联储压制信贷前景，叠加 AI 与量子计算网络安全风险增加银行板块不确定性。",
+          "time_info": "华尔街见闻 · 12-10 18:04",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://grafana.com/press/2026/12/10/grafana-labs-introduces-specialized-open-weight-and-decision-models/",
+          "source": "Hacker News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Grafana Labs 发布面向可观测性（Observability）的专用开源权重与决策模型（HN 105 赞）",
+          "category": "AI 前沿",
+          "highlight": "可观测性平台 Grafana Labs 宣布推出专门针对运维监控与故障排查场景的开源权重（open-weight）及决策模型，在 HN 收获 105 赞。",
+          "time_info": "105 pts · 7 评 · 12-10 14:37",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (105 pts · 7 评)",
+              "url": "https://news.ycombinator.com/item?id=50843120"
+            }
+          ]
+        },
+        {
+          "url": "https://www.zyphra.com/our-work/zaya1.5-8b-diffusion",
+          "source": "Hacker News",
+          "priority": "P2",
+          "is_paper_blog": true,
+          "title": "Zyphra 发布扩散语言模型 ZAYA1.5-8B-Diffusion：1.3B 激活参数在 SWE-bench Verified 达 61.1%",
+          "category": "AI 前沿",
+          "highlight": "Zyphra 推出自投机（self-speculative）扩散语言模型 ZAYA1.5-8B-Diffusion（总参数 8.8B、激活参数 1.3B），在 SWE-bench Verified 取得 61.1% 成绩且解码速度提升 2.1 倍。",
+          "time_info": "46 pts · 9 评 · 12-10 14:39",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "HN 讨论 (46 pts · 9 评)",
+              "url": "https://news.ycombinator.com/item?id=50843159"
+            }
+          ]
+        },
+        {
+          "url": "https://www.marketwatch.com/story/did-the-fed-just-go-too-far-in-hiking-rates-cracks-in-ai-debt-and-riskier-credit-say-so-e97fa3da",
+          "source": "Finviz News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "MarketWatch：AI 债务与高风险信贷市场显露裂痕，美联储加息是否过头引质疑",
+          "category": "美股 & 宏观经济",
+          "highlight": "MarketWatch 分析指出，在美联储继续加息后，AI 基础设施相关债务与高风险信贷市场已开始出现承压裂痕，令外界质疑货币紧缩是否已经过度。",
+          "time_info": "MarketWatch · 12-10",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": [
+            {
+              "source": "MarketWatch Bulletin",
+              "url": "https://www.marketwatch.com/bulletins/redirect/go?g=95793b10-bbf1-4d14-bd1e-c3cce43f38d2&mod=mw_rss_bulletins"
+            }
+          ]
+        },
+        {
+          "url": "https://github.com/facebookresearch/universal-brain",
+          "source": "Hacker News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Meta FAIR 开源 Universal Brain Model：单个编码器统一处理五类脑信号与 11.3 万小时数据（HN 86 赞）",
+          "category": "AI 前沿",
+          "highlight": "Meta 开源多模态神经科学基础模型项目 Universal Brain Model，使用单一通用编码器统一建模 EEG、MEG、iEEG、fMRI 与 fNIRS 五类脑部监测设备数据，覆盖 11.3 万小时记录。",
+          "time_info": "86 pts · 30 评 · 12-09 21:39",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf",
+          "source": "Hacker News",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美国国会现《SAFE AI Act》立法草案：拟对高风险开源权重 AI 模型发布施加限制",
+          "category": "AI 前沿",
+          "highlight": "Hacker News 关注美国众议员办公室公布的《SAFE AI Act》法案草案，该草案提出监管要求，可能对部分开源权重（open weights）AI 模型的公开发布施加法律限制。",
+          "time_info": "38 pts · 4 评 · 12-09 23:24",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/member/articles/3787754",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "华尔街见闻：美国 AI 资本开支迎泡沫大考，中国算力基建转向“公用事业化”扩张",
+          "category": "AI 前沿",
+          "highlight": "华尔街见闻分析指出，美国 AI 资本开支正面临回报率大考，而中国正由多元资本推动新一轮算力扩张，旨在持续压低智能成本并将产业红利从硬件向应用传导。",
+          "time_info": "华尔街见闻 · 12-09 22:52",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p62#a261209p62",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "物理 AI 可解释性实验室 World Mechanics 正式亮相，获 a16z 领投 3000 万美元 Pre-Seed 融资",
+          "category": "创业 & 产品",
+          "highlight": "TechCrunch 报道，专注于物理 AI 模型可解释性研究的新实验室兼公益公司 World Mechanics 宣布成立，并完成由 a16z 领投的 3000 万美元 Pre-Seed 轮融资。",
+          "time_info": "Wed, 09 Dec 2026 23:15",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p61#a261209p61",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "关键基础设施身份安全商 Xage 完成 6500 万美元 C 轮融资，GI Partners 领投",
+          "category": "创业 & 产品",
+          "highlight": "Axios 报道，专注于关键环境身份安全防护的 Xage Security 完成 6500 万美元 C 轮融资，由 GI Partners 领投，Piva、SAIC 与 Aramco 等参投。",
+          "time_info": "Wed, 09 Dec 2026 23:05",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p60#a261209p60",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "前超微电脑销售总监提起诉讼：称 2023 年因质疑向中国高校销售英伟达芯片设备遭解雇",
+          "category": "科技动态",
+          "highlight": "NBC News 报道，超微电脑（Supermicro）一名前销售总监提起诉讼称，其在 2023 年因对向一家中国高校出售搭载英伟达芯片的设备提出合规担忧后遭到解雇。",
+          "time_info": "Wed, 09 Dec 2026 22:55",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261209/p56#a261209p56",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "美共和党参议员 Josh Hawley 提出立法，拟对美国数据中心建设实施一年暂停令",
+          "category": "科技动态",
+          "highlight": "TechCrunch 报道，美国参议员 Josh Hawley 正式提出法案，拟对数据中心建设实施为期一年的全国性暂停令（moratorium），成为首位提出此类限制法案的共和党参议员。",
+          "time_info": "Wed, 09 Dec 2026 21:45",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787764",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Gavin Baker：美债收益率飙至 6% 对 AI 反而是好事，晶圆与电力约束可防泡沫破裂",
+          "category": "美股 & 宏观经济",
+          "highlight": "知名科技投资人 Gavin Baker 认为，晶圆短缺、电力瓶颈、监管与高利率（哪怕 10 年期美债升至 6%）能抑制 AI 过度扩张从而防止泡沫化；他指出英伟达估值远低于思科当年，并预计人形机器人到 2028 年 4 月将创造有形经济价值。",
+          "time_info": "华尔街见闻 · 12-09 22:37",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787756",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "华泰证券：美股买方定价已隐含费半 2027 年 EPS 增速腰斩、云厂商 Capex 2028 年转负",
+          "category": "美股 & 宏观经济",
+          "highlight": "华泰证券测算显示，从当前股价倒推，美股买方预期已计入费城半导体指数 2027 年 EPS 增速仅 28.7%（不足卖方一致预期的一半），以及大型云厂商 Capex 增速放缓至 36% 并在 2028 年转负。",
+          "time_info": "华尔街见闻 · 12-09 21:52",
+          "first_seen": "2026-12-10T00:02:40-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/withabsurd/status/2130711279241412790",
+          "source": "X (Twitter)",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "创意 AI Agent 初创公司 Absurd 完成 530 万美元融资，打造影视与广告多智能体制作画布",
+          "category": "创业 & 产品",
+          "highlight": "多智能体创意制作平台 Absurd 宣布完成 530 万美元融资，主打集成多款顶级视频与图像模型的协同画布，由 AI Agent 自动规划并生成广告与影视级内容。",
+          "time_info": "@withabsurd · 20万阅读",
+          "first_seen": "2026-12-10T00:05:00-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://x.com/handotdev/status/2131072003339952348",
+          "source": "X (Twitter)",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "Mintlify 披露平台文档超 80% 流量已来自 AI Agent，并推出自更新文档智能体 Autopilot",
+          "category": "创业 & 产品",
+          "highlight": "开发者文档平台 Mintlify 联合创始人 Han Wang 宣布面向 AI Agent 从底层重构平台并推出自动维护文档的后台智能体 Autopilot，同时披露 Mintlify 托管文档的 AI Agent 访问流量占比在一年内从 12% 飙升至超过 80%。",
+          "time_info": "@handotdev · 14万阅读",
+          "first_seen": "2026-12-10T15:04:00-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p49#a261210p49",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "AI Agent 助手 Instinct 推出独立应用并登陆 Android，CEO 称将从交易中抽取最高 20%–30% 分成",
+          "category": "创业 & 产品",
+          "highlight": "彭博社报道，热门个人 AI 助手初创公司 Instinct 推出独立应用并扩展至 Android 平台；其 CEO 表示随着算力成本下降应用将继续免费，转而从其促成的交易中抽取最高 20%–30% 佣金。",
+          "time_info": "Thu, 10 Dec 2026 15:55",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p39#a261210p39",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "路透：AI 初创公司预警含中国代码后，美空军限制其旗舰软件交付平台访问权限",
+          "category": "科技动态",
+          "highlight": "路透社援引消息人士报道，在 AI 初创公司 American Intelligence 指出美军系统含有中国编写的代码后，美国空军已对其旗舰软件交付平台实施访问限制。",
+          "time_info": "Thu, 10 Dec 2026 13:50",
+          "first_seen": "2026-12-10T18:02:43-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://www.techmeme.com/261210/p54#a261210p54",
+          "source": "Techmeme",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "任职 14 年的 Google 资深工程师 Jeff Klingner 因“对 AI 开发鲁莽推进感到震惊”宣布辞职",
+          "category": "AI 前沿",
+          "highlight": "TechCrunch 报道，在 Google 任职长达 14 年的工程师 Jeff Klingner 公开宣布辞职，称对公司内部“鲁莽的 AI 开发节奏（reckless pace of AI development）”感到震惊与担忧。",
+          "time_info": "Thu, 10 Dec 2026 20:45",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": []
+        },
+        {
+          "url": "https://wallstreetcn.com/articles/3787858",
+          "source": "华尔街见闻",
+          "priority": "P2",
+          "is_paper_blog": false,
+          "title": "德银警告：若 AI 泡沫破裂，美元跌幅恐超过 2000 年互联网泡沫时期",
+          "category": "美股 & 宏观经济",
+          "highlight": "德意志银行警示，当前支撑美元的鹰派美联储、高油价与资本流入三重结构较互联网泡沫时期更为脆弱，若 AI 盈利预期动摇引发资本外流，美元下跌速度或将快于 2000 年代。",
+          "time_info": "华尔街见闻 · 12-10 19:40",
+          "first_seen": "2026-12-10T21:00:06-05:00",
+          "related_sources": []
+        }
+      ]
+    }
+  },
+  "github_trending": {
+    "updated_at": "2026-12-12 00:00",
+    "items": [
+      {
+        "rank": 1,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "mksglu/context-mode",
+        "url": "https://github.com/mksglu/context-mode",
+        "highlight": "免费本地插件，将工具输出隔离在编码 Agent 的上下文窗口之外；提供沙盒与 SQLite FTS5 检索，上下文占用字节数减少 99%，支持 Claude Code、Codex、Pi、OMP、OpenCode、Gemini CLI、Copilot CLI 等 11 款工具，零遥测。",
+        "language": "JavaScript",
+        "total_stars": "37,253",
+        "today_stars": "468 stars today",
+        "time_info": "JavaScript · ★ 37,253 · +468 stars today"
+      },
+      {
+        "rank": 2,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "cloudflare/security-audit-skill",
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "highlight": "面向编码 Agent 的多阶段安全审计 Skill，输出经过独立验证、机器可读的安全问题报告。",
+        "language": "JavaScript",
+        "total_stars": "85,708",
+        "today_stars": "462 stars today",
+        "time_info": "JavaScript · ★ 85,708 · +462 stars today"
+      },
+      {
+        "rank": 3,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "langbot-app/LangBot",
+        "url": "https://github.com/langbot-app/LangBot",
+        "highlight": "可在各类即时通讯工具中工作的 AI Agent 平台，支持 Workflow、Agent、知识库编排与插件系统，覆盖企业微信、飞书、钉钉、QQ、Discord、Slack、Telegram 等平台并集成主流 LLM 与工作流引擎。",
+        "language": "Python",
+        "total_stars": "23,431",
+        "today_stars": "1,556 stars today",
+        "time_info": "Python · ★ 23,431 · +1,556 stars today"
+      },
+      {
+        "rank": 4,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "koala73/worldmonitor",
+        "url": "https://github.com/koala73/worldmonitor",
+        "highlight": "开源实时全球情报仪表盘，提供 REST API 与 MCP server，实时追踪地缘政治、冲突、航运咽喉要道、金融市场与国家风险。",
+        "language": "TypeScript",
+        "total_stars": "93,166",
+        "today_stars": "675 stars today",
+        "time_info": "TypeScript · ★ 93,166 · +675 stars today"
+      },
+      {
+        "rank": 5,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "KKKKhazix/khazix-skills",
+        "url": "https://github.com/KKKKhazix/khazix-skills",
+        "highlight": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents",
+        "language": "Python",
+        "total_stars": "23,610",
+        "today_stars": "178 stars today",
+        "time_info": "Python · ★ 23,610 · +178 stars today"
+      },
+      {
+        "rank": 6,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "hindsightai/hindsight",
+        "url": "https://github.com/hindsightai/hindsight",
+        "highlight": "Hindsight：具备持续学习能力的 AI Agent 记忆系统。",
+        "language": "Python",
+        "total_stars": "71,118",
+        "today_stars": "1,279 stars today",
+        "time_info": "Python · ★ 71,118 · +1,279 stars today"
+      },
+      {
+        "rank": 7,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "forcedotcom/sf-skills",
+        "url": "https://github.com/forcedotcom/sf-skills",
+        "highlight": "Salesforce 官方精选的应用构建 Agent Skills 合集，针对 Agentforce Vibes 优化并兼容各类主流 AI 工具。",
+        "language": "Python",
+        "total_stars": "1,571",
+        "today_stars": "213 stars today",
+        "time_info": "Python · ★ 1,571 · +213 stars today"
+      },
+      {
+        "rank": 8,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "MiniMax-AI/minimax-code",
+        "url": "https://github.com/MiniMax-AI/minimax-code",
+        "highlight": "MiniMax Code：在成本与注意力约束下交付高智能的编码工具。",
+        "language": "TypeScript",
+        "total_stars": "3,434",
+        "today_stars": "413 stars today",
+        "time_info": "TypeScript · ★ 3,434 · +413 stars today"
+      },
+      {
+        "rank": 9,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "MervinPraison/PraisonAI",
+        "url": "https://github.com/MervinPraison/PraisonAI",
+        "highlight": "面向高监管团队与本地用户的私有 AI Agent 框架，基于 Python 开源实现，支持完全离线运行。",
+        "language": "Python",
+        "total_stars": "10,114",
+        "today_stars": "24 stars today",
+        "time_info": "Python · ★ 10,114 · +24 stars today"
+      },
+      {
+        "rank": 10,
+        "source": "GitHub Trending",
+        "category": "GitHub Trending",
+        "priority": "P0",
+        "title": "DietrichGebert/ponytail",
+        "url": "https://github.com/DietrichGebert/ponytail",
+        "highlight": "让你的 AI Agent 像“最懒的高级工程师”一样思考：以最小改动解决问题，信奉“最好的代码就是不用写的代码”。",
+        "language": "JavaScript",
+        "total_stars": "209,811",
+        "today_stars": "643 stars today",
+        "time_info": "JavaScript · ★ 209,811 · +643 stars today"
+      }
+    ]
+  }
+}

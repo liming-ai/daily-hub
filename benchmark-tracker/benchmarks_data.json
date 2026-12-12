@@ -1,0 +1,3890 @@
+{
+  "schemaVersion": "1.0",
+  "updatedAt": "2026-12-11",
+  "description": "Structured leaderboard dataset for Score vs. Cost-per-Task analysis across 13 frontier benchmarks. Add new models or reasoning efforts directly to this file and reload in the interactive explorer.",
+  "models": [
+    {
+      "id": "Gemini 4 Neon",
+      "short": "G4 Neon",
+      "vendor": "Google",
+      "color": "#3b82f6"
+    },
+    {
+      "id": "Gemini 4 Carbon",
+      "short": "G4 Carbon",
+      "vendor": "Google",
+      "color": "#06b6d4"
+    },
+    {
+      "id": "Gemini 4 Hydrogen",
+      "short": "G4 Hydrogen",
+      "vendor": "Google",
+      "color": "#10b981"
+    },
+    {
+      "id": "Fable 5.2",
+      "short": "Fable 5.2",
+      "vendor": "Anthropic",
+      "color": "#f97316"
+    },
+    {
+      "id": "Opus 5.5",
+      "short": "Opus 5.5",
+      "vendor": "Anthropic",
+      "color": "#a855f7"
+    },
+    {
+      "id": "GPT-6.2-Sol",
+      "short": "GPT-6.2-Sol",
+      "vendor": "OpenAI",
+      "color": "#eab308"
+    },
+    {
+      "id": "GPT-6.2-Astra",
+      "short": "GPT-6.2-Astra",
+      "vendor": "OpenAI",
+      "color": "#ef4444"
+    },
+    {
+      "id": "GPT-6.3-Astra",
+      "short": "GPT-6.3-Astra",
+      "vendor": "OpenAI",
+      "color": "#ec4899"
+    }
+  ],
+  "benchmarks": [
+    {
+      "id": "FrontierCode 2.0",
+      "label": "FrontierCode 2.0",
+      "url": "https://cognition.com/frontiercode",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Score (%), Cost / rollout (USD)"
+    },
+    {
+      "id": "CursorBench 4.1",
+      "label": "CursorBench 4.1",
+      "url": "https://cursor.com/cn/cursorbench",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Score (%), Cost / task (USD)"
+    },
+    {
+      "id": "Terminal-Bench 4.1",
+      "label": "Terminal-Bench 4.1",
+      "url": "https://www.tbench.ai/",
+      "category": "coding",
+      "costType": "total",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "tbench.ai official Resolution Rate (%), Total Cost across all trials (USD; absorbed by log-FE)"
+    },
+    {
+      "id": "FrontierCS 2",
+      "label": "FrontierCS 2",
+      "url": "https://www.kaggle.com/benchmarks/frontiercs/frontiercs-2",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "Pass Rate (%, 48 tasks), Mean Cost / Run (USD); excluded from composite (only 3/7 models covered)"
+    },
+    {
+      "id": "SWE Atlas v1.1",
+      "label": "SWE Atlas v1.1",
+      "url": "https://labs.scale.com/leaderboard/swe-atlas",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Overall Pass@1 (%), Derived Cost / Task = Total API Cost / 284 tasks (3 models with cost)"
+    },
+    {
+      "id": "Vibe Code Bench",
+      "label": "Vibe Code Bench",
+      "url": "https://www.vals.ai/benchmarks/vibe-code",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Vals AI v1.1 Score (%), Cost / Test (USD); canonical table + effort sweep"
+    },
+    {
+      "id": "Vibe Code Bench 1-100",
+      "label": "Vibe Code Bench 1-100",
+      "url": "https://www.vals.ai/benchmarks/vcb-1-100-v1-1",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Vals AI Vibe Code Bench 1-100 v1.1 Score (%), Cost / Test (USD); existing large codebase feature iteration & bug fixing"
+    },
+    {
+      "id": "ARC-AGI-2",
+      "label": "ARC-AGI-2",
+      "url": "https://arcprize.org/leaderboard#leaderboard-table",
+      "category": "reasoning",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "ARC Prize ARC-AGI-2 (%), Cost / task (USD)"
+    },
+    {
+      "id": "Vals RSI Index",
+      "label": "Vals RSI Index",
+      "url": "https://www.vals.ai/benchmarks/rsi_index",
+      "category": "research",
+      "costType": "per_task",
+      "scale": "0-100 (Index x100)",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Overall Index (0-1 scaled x100), Mean Cost / Task across 4 RSI tasks (USD)"
+    },
+    {
+      "id": "Vals Index",
+      "label": "Vals Index",
+      "url": "https://www.vals.ai/benchmarks/vals_index",
+      "category": "general",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": true,
+      "includeInComposite": false,
+      "note": "Vals Index v2.2 Accuracy (%), Cost / Test (USD); excluded from composite to avoid double-counting Vibe Code & Terminal-Bench"
+    },
+    {
+      "id": "Vals Science Index",
+      "label": "Vals Science Index",
+      "url": "https://www.vals.ai/benchmarks/science_index",
+      "category": "science",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Accuracy (%), Cost / Test (USD)"
+    },
+    {
+      "id": "HiL-Bench",
+      "label": "HiL-Bench",
+      "url": "https://labs.scale.com/leaderboard/hil",
+      "category": "agent",
+      "costType": "none",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Combined Score (%); no cost data on page"
+    },
+    {
+      "id": "MultiChallenge",
+      "label": "MultiChallenge",
+      "url": "https://labs.scale.com/leaderboard/multichallenge",
+      "category": "reasoning",
+      "costType": "none",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Rubric Pass Rate (%, Large tab); no cost data on page"
+    },
+    {
+      "id": "HSS",
+      "label": "HSS",
+      "url": "https://labs.scale.com/leaderboard/hss",
+      "category": "reasoning",
+      "costType": "none",
+      "scale": "0-100%",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "Humanity's Sixth Sense Pass@1 (%); no cost data on page"
+    },
+    {
+      "id": "ARC-AGI-1",
+      "label": "ARC-AGI-1",
+      "url": "https://arcprize.org/leaderboard#leaderboard-table",
+      "category": "reasoning",
+      "costType": "per_task",
+      "scale": "0-100%",
+      "multiEffort": true,
+      "includeInComposite": false,
+      "note": "Near-saturated (97.5-98.5%); excluded from default composite, available in single-bench view"
+    },
+    {
+      "id": "AA Intelligence Index",
+      "label": "AA Intelligence Index",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "general",
+      "costType": "per_task",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": false,
+      "note": "Artificial Analysis Intelligence Index (0-100) & Cost per Task (USD); 31/31 full Model x Effort sweep. Used in Daily subset (excluded from full composite to avoid overlap with FrontierCode/TB4.1)."
+    },
+    {
+      "id": "AA AutomationBench",
+      "label": "AA AutomationBench",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "agent",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Artificial Analysis AutomationBench (%), multi-step agentic workflow automation; 31/31 full Model x Effort sweep."
+    },
+    {
+      "id": "AA GDP-PDF",
+      "label": "AA GDP-PDF",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "work",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Artificial Analysis GDP-PDF (%), real-world PDF document & professional knowledge work; 31/31 full Model x Effort sweep."
+    },
+    {
+      "id": "Terminal-Bench Science",
+      "label": "Terminal-Bench Science",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "science",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Artificial Analysis Terminal-Bench Science (%), agentic scientific computing in terminal; 31/31 full Model x Effort sweep."
+    },
+    {
+      "id": "AA Terminal-Bench 4.1",
+      "label": "AA Terminal-Bench 4.1",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "coding",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": false,
+      "note": "Terminal-Bench 4.1 (%) via Artificial Analysis harness (31/31); excluded from composite to avoid double-counting tbench.ai official."
+    },
+    {
+      "id": "LiveBench 2.0",
+      "label": "LiveBench 2.0",
+      "url": "https://livebench.ai/",
+      "category": "general",
+      "costType": "per_task",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "LiveBench 2.0 Overall Score (%) & Cost per successful task (USD), contamination-free long-horizon suite (7/7 models)."
+    },
+    {
+      "id": "LiveBench 2.0 Coding",
+      "label": "LiveBench 2.0 Coding",
+      "url": "https://livebench.ai/",
+      "category": "coding",
+      "costType": "per_task",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "LiveBench 2.0 Coding sub-score (%) & overall task cost (USD); used in Coding subset (7/7 models)."
+    },
+    {
+      "id": "SemiAnalysis GDPx",
+      "label": "SemiAnalysis GDPx",
+      "url": "https://www.semianalysis.com/",
+      "category": "work",
+      "costType": "per_task",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": true,
+      "note": "SemiAnalysis GDPx Score (%) & Cost per Task (USD), 206 long-horizon high-value enterprise tasks across 11 domains (6/7 models)."
+    },
+    {
+      "id": "HLE Diamond",
+      "label": "HLE Diamond",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "reasoning",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Humanity's Last Exam Diamond (%), frontier multidisciplinary reasoning via Artificial Analysis; 31/31 full Model x Effort sweep."
+    },
+    {
+      "id": "CritPT v2 Hard",
+      "label": "CritPT v2 Hard",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "science",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "CritPT v2 Hard (%), hard scientific/physics reasoning via Artificial Analysis; 31/31 full Model x Effort sweep."
+    },
+    {
+      "id": "AA Omniscience",
+      "label": "AA Omniscience",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "general",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Artificial Analysis Omniscience Accuracy (%), broad factual knowledge & accuracy; 31/31 full Model x Effort sweep."
+    },
+    {
+      "id": "AA Briefcase",
+      "label": "AA Briefcase",
+      "url": "https://artificialanalysis.ai/leaderboards/models",
+      "category": "work",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": true,
+      "includeInComposite": true,
+      "note": "Artificial Analysis Briefcase Elo converted to expected win rate (%) vs Elo 1500 baseline; reflects real-world professional work & human preference (31/31 full sweep)."
+    },
+    {
+      "id": "LMArena Text",
+      "label": "LMArena Text",
+      "url": "https://arena.ai/leaderboard/chat/text",
+      "category": "general",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "LMArena Text Arena Elo (1464-1527) converted to expected win rate (%) vs Elo 1500 baseline; shared across efforts of the same model in Daily interaction-feel dimension (7/7 models)."
+    },
+    {
+      "id": "Arena Alignment",
+      "label": "Arena Alignment",
+      "url": "https://arena.ai/leaderboard/agent/alignment",
+      "category": "agent",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "Arena AI Alignment Index (0-100, 212k real sessions): intent alignment, honest reporting, low unauthorized actions & deceptive completion; shared across efforts of the same model in Daily."
+    },
+    {
+      "id": "Arena Steering",
+      "label": "Arena Steering",
+      "url": "https://arena.ai/leaderboard/agent/steerability",
+      "category": "agent",
+      "costType": "per_task",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "Arena AI Steering Index (3.17M sessions): following mid-task user corrections; Elo converted to expected win rate (%) vs 1200 baseline (7/7 models)."
+    },
+    {
+      "id": "Arena Tool Use",
+      "label": "Arena Tool Use",
+      "url": "https://arena.ai/leaderboard/agent/tool-efficiency",
+      "category": "agent",
+      "costType": "per_task",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "Arena AI Tool Use Index (3.17M sessions): real-world agent tool-calling efficiency; Elo converted to expected win rate (%) vs 1150 baseline (7/7 models)."
+    },
+    {
+      "id": "LiveBench 2.0 Browser Use",
+      "label": "LiveBench 2.0 Browser Use",
+      "url": "https://livebench.ai/",
+      "category": "computer_use",
+      "costType": "none",
+      "scale": "0-100",
+      "multiEffort": false,
+      "includeInComposite": false,
+      "note": "LiveBench 2.0 Browser Use sub-score (%): autonomous browser navigation & interactive web tasks (7/7 models)."
+    }
+  ],
+  "results": {
+    "FrontierCode 2.0": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 27.4,
+          "cost": 0.96
+        },
+        {
+          "effort": "medium",
+          "score": 38.2,
+          "cost": 2.17
+        },
+        {
+          "effort": "high",
+          "score": 46.2,
+          "cost": 4.38
+        },
+        {
+          "effort": "xhigh",
+          "score": 44.8,
+          "cost": 7.67
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 31.5,
+          "cost": 7.72
+        },
+        {
+          "effort": "medium",
+          "score": 40.9,
+          "cost": 4.49
+        },
+        {
+          "effort": "high",
+          "score": 42.6,
+          "cost": 5.06
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 10.5,
+          "cost": 0.35
+        },
+        {
+          "effort": "medium",
+          "score": 28.2,
+          "cost": 0.9
+        },
+        {
+          "effort": "high",
+          "score": 38.2,
+          "cost": 2.4
+        },
+        {
+          "effort": "xhigh",
+          "score": 38.9,
+          "cost": 4.95
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 35.3,
+          "cost": 2.62
+        },
+        {
+          "effort": "medium",
+          "score": 38.8,
+          "cost": 3.1
+        },
+        {
+          "effort": "high",
+          "score": 46.2,
+          "cost": 8.4
+        },
+        {
+          "effort": "xhigh",
+          "score": 50.2,
+          "cost": 17.73
+        },
+        {
+          "effort": "max",
+          "score": 48.2,
+          "cost": 55.87
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 14.8,
+          "cost": 0.75
+        },
+        {
+          "effort": "medium",
+          "score": 31.4,
+          "cost": 1.7
+        },
+        {
+          "effort": "high",
+          "score": 36.3,
+          "cost": 2.42
+        },
+        {
+          "effort": "xhigh",
+          "score": 44.7,
+          "cost": 5.18
+        },
+        {
+          "effort": "max",
+          "score": 47.3,
+          "cost": 12.82
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 33.1,
+          "cost": 0.4
+        },
+        {
+          "effort": "medium",
+          "score": 38.3,
+          "cost": 0.69
+        },
+        {
+          "effort": "high",
+          "score": 39.7,
+          "cost": 0.88
+        },
+        {
+          "effort": "xhigh",
+          "score": 39.8,
+          "cost": 0.98
+        },
+        {
+          "effort": "max",
+          "score": 43.8,
+          "cost": 1.29
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 38.1,
+          "cost": 1.42
+        },
+        {
+          "effort": "medium",
+          "score": 42.2,
+          "cost": 2.47
+        },
+        {
+          "effort": "high",
+          "score": 43.6,
+          "cost": 3.95
+        },
+        {
+          "effort": "xhigh",
+          "score": 44.1,
+          "cost": 4.29
+        },
+        {
+          "effort": "max",
+          "score": 44.2,
+          "cost": 5.97
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 18.3,
+          "cost": 0.74
+        },
+        {
+          "effort": "medium",
+          "score": 35.3,
+          "cost": 1.34
+        },
+        {
+          "effort": "high",
+          "score": 39.5,
+          "cost": 2.22
+        },
+        {
+          "effort": "xhigh",
+          "score": 43.9,
+          "cost": 2.89
+        },
+        {
+          "effort": "max",
+          "score": 44.1,
+          "cost": 4.56
+        }
+      ]
+    },
+    "CursorBench 4.1": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 45.5,
+          "cost": 1.26
+        },
+        {
+          "effort": "medium",
+          "score": 57.7,
+          "cost": 3.07
+        },
+        {
+          "effort": "high",
+          "score": 63.7,
+          "cost": 6.54
+        },
+        {
+          "effort": "xhigh",
+          "score": 65.4,
+          "cost": 10.67
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 55.0,
+          "cost": 8.64
+        },
+        {
+          "effort": "medium",
+          "score": 60.4,
+          "cost": 7.22
+        },
+        {
+          "effort": "high",
+          "score": 61.5,
+          "cost": 8.52
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 23.9,
+          "cost": 0.28
+        },
+        {
+          "effort": "medium",
+          "score": 46.4,
+          "cost": 1.28
+        },
+        {
+          "effort": "high",
+          "score": 57.3,
+          "cost": 4.57
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.4,
+          "cost": 8.09
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 53.4,
+          "cost": 4.26
+        },
+        {
+          "effort": "medium",
+          "score": 54.2,
+          "cost": 5.01
+        },
+        {
+          "effort": "high",
+          "score": 56.5,
+          "cost": 10.51
+        },
+        {
+          "effort": "xhigh",
+          "score": 58.8,
+          "cost": 17.84
+        },
+        {
+          "effort": "max",
+          "score": 61.3,
+          "cost": 48.11
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 42.7,
+          "cost": 1.43
+        },
+        {
+          "effort": "medium",
+          "score": 50.0,
+          "cost": 2.85
+        },
+        {
+          "effort": "high",
+          "score": 54.5,
+          "cost": 3.87
+        },
+        {
+          "effort": "xhigh",
+          "score": 56.7,
+          "cost": 6.54
+        },
+        {
+          "effort": "max",
+          "score": 58.1,
+          "cost": 11.88
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 45.7,
+          "cost": 1.57
+        },
+        {
+          "effort": "medium",
+          "score": 58.8,
+          "cost": 3.17
+        },
+        {
+          "effort": "high",
+          "score": 62.8,
+          "cost": 5.36
+        },
+        {
+          "effort": "xhigh",
+          "score": 63.1,
+          "cost": 6.44
+        },
+        {
+          "effort": "max",
+          "score": 65.2,
+          "cost": 8.12
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 38.4,
+          "cost": 0.36
+        },
+        {
+          "effort": "medium",
+          "score": 50.5,
+          "cost": 0.79
+        },
+        {
+          "effort": "high",
+          "score": 53.0,
+          "cost": 1.06
+        },
+        {
+          "effort": "xhigh",
+          "score": 53.8,
+          "cost": 1.23
+        },
+        {
+          "effort": "max",
+          "score": 57.3,
+          "cost": 1.67
+        }
+      ]
+    },
+    "Terminal-Bench 4.1": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 61.2,
+          "cost": 1900
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 64.5,
+          "cost": 1400
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "high",
+          "score": 56.4,
+          "cost": 800
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 65.8,
+          "cost": 16500
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 65.8,
+          "cost": 4700
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 61.5,
+          "cost": 300
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 62.1,
+          "cost": 1400
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 68.2,
+          "cost": 1653
+        }
+      ]
+    },
+    "FrontierCS 2": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 54.2,
+          "cost": 39.81
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "high",
+          "score": 37.5,
+          "cost": 23.6,
+          "note": "Unlabeled Antigravity default; mapped to high"
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 58.3,
+          "cost": 20.04
+        }
+      ]
+    },
+    "SWE Atlas v1.1": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 71.45,
+          "cost": 3.34
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 80.55,
+          "cost": 15.43
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 77.45,
+          "cost": 4.57
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 60.48,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 60.46,
+          "cost": null
+        }
+      ]
+    },
+    "Vibe Code Bench": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 93.7,
+          "cost": 6.76
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 89.06,
+          "cost": 8.25
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 87.78,
+          "cost": 4.55
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 93.9,
+          "cost": 6.86,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "high",
+          "score": 93.77,
+          "cost": 22.13,
+          "note": "Canonical leaderboard"
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 85.6,
+          "cost": 2.36,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "high",
+          "score": 92.3,
+          "cost": 9.14,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "max",
+          "score": 90.29,
+          "cost": 35.77,
+          "note": "Canonical leaderboard"
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 87.62,
+          "cost": 3.23
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 79.6,
+          "cost": 1.3,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "medium",
+          "score": 81.7,
+          "cost": 3.22,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "high",
+          "score": 91.4,
+          "cost": 4.9,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "xhigh",
+          "score": 93.8,
+          "cost": 5.83,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "max",
+          "score": 89.9,
+          "cost": 7.92,
+          "note": "Canonical leaderboard"
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 85.22,
+          "cost": 16.01
+        }
+      ]
+    },
+    "ARC-AGI-2": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 49.6,
+          "cost": 0.098
+        },
+        {
+          "effort": "medium",
+          "score": 94.2,
+          "cost": 0.375
+        },
+        {
+          "effort": "high",
+          "score": 92.1,
+          "cost": 0.684
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 65.8,
+          "cost": 0.142
+        },
+        {
+          "effort": "medium",
+          "score": 89.2,
+          "cost": 0.284
+        },
+        {
+          "effort": "high",
+          "score": 90.0,
+          "cost": 0.459
+        },
+        {
+          "effort": "xhigh",
+          "score": 92.5,
+          "cost": 1.26
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 86.7,
+          "cost": 0.516
+        },
+        {
+          "effort": "medium",
+          "score": 89.6,
+          "cost": 0.627
+        },
+        {
+          "effort": "high",
+          "score": 90.4,
+          "cost": 0.908
+        },
+        {
+          "effort": "xhigh",
+          "score": 93.8,
+          "cost": 0.983
+        },
+        {
+          "effort": "max",
+          "score": 92.5,
+          "cost": 2.81
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 70.1,
+          "cost": 0.241
+        },
+        {
+          "effort": "medium",
+          "score": 87.5,
+          "cost": 0.337
+        },
+        {
+          "effort": "high",
+          "score": 93.3,
+          "cost": 0.408
+        },
+        {
+          "effort": "xhigh",
+          "score": 92.5,
+          "cost": 0.671
+        },
+        {
+          "effort": "max",
+          "score": 91.7,
+          "cost": 1.85
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 57.9,
+          "cost": 0.076
+        },
+        {
+          "effort": "medium",
+          "score": 82.9,
+          "cost": 0.103
+        },
+        {
+          "effort": "high",
+          "score": 85.8,
+          "cost": 0.133
+        },
+        {
+          "effort": "xhigh",
+          "score": 85.8,
+          "cost": 0.174
+        },
+        {
+          "effort": "max",
+          "score": 85.8,
+          "cost": 0.261
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 91.7,
+          "cost": 0.275
+        },
+        {
+          "effort": "medium",
+          "score": 93.3,
+          "cost": 0.309
+        },
+        {
+          "effort": "high",
+          "score": 94.6,
+          "cost": 0.408
+        },
+        {
+          "effort": "xhigh",
+          "score": 95.8,
+          "cost": 0.5
+        },
+        {
+          "effort": "max",
+          "score": 95.8,
+          "cost": 0.97
+        }
+      ]
+    },
+    "Vals RSI Index": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "high",
+          "score": 34.0,
+          "cost": 118.75
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 28.0,
+          "cost": 230.5
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 38.0,
+          "cost": 384.0
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 37.0,
+          "cost": 411.75
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 29.0,
+          "cost": 341.75
+        }
+      ]
+    },
+    "Vals Index": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 70.87,
+          "cost": 7.4
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 70.45,
+          "cost": 10.51
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 68.49,
+          "cost": 9.84
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "high",
+          "score": 71.31,
+          "cost": 17.94
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 55.9,
+          "cost": 4.26,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "high",
+          "score": 68.1,
+          "cost": 10.76,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "max",
+          "score": 70.14,
+          "cost": 24.77,
+          "note": "Canonical leaderboard"
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 66.06,
+          "cost": 3.18
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 60.9,
+          "cost": 2.81,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "medium",
+          "score": 63.9,
+          "cost": 4.32,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "high",
+          "score": 65.8,
+          "cost": 5.81,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "xhigh",
+          "score": 67.3,
+          "cost": 7.0,
+          "note": "From Reasoning Effort sweep chart"
+        },
+        {
+          "effort": "max",
+          "score": 67.66,
+          "cost": 10.68,
+          "note": "Canonical leaderboard"
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 56.28,
+          "cost": 1.68
+        },
+        {
+          "effort": "medium",
+          "score": 66.12,
+          "cost": 3.31
+        },
+        {
+          "effort": "high",
+          "score": 67.96,
+          "cost": 5.31
+        },
+        {
+          "effort": "xhigh",
+          "score": 69.18,
+          "cost": 7.66
+        },
+        {
+          "effort": "max",
+          "score": 71.74,
+          "cost": 19.7
+        }
+      ]
+    },
+    "Vals Science Index": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 62.63,
+          "cost": 8.26
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "high",
+          "score": 63.74,
+          "cost": 8.79
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 58.65,
+          "cost": 8.71
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 57.76,
+          "cost": 1.12
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 68.44,
+          "cost": 4.76
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 73.83,
+          "cost": 6.97
+        }
+      ]
+    },
+    "HiL-Bench": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "medium",
+          "score": 50.33,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "high",
+          "score": 55.33,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "medium",
+          "score": 77.33,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "high",
+          "score": 59.0,
+          "cost": null,
+          "note": "Unlabeled SWE-agent default; mapped to high"
+        }
+      ]
+    },
+    "MultiChallenge": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 85.9,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "high",
+          "score": 80.6,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "high",
+          "score": 80.4,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "high",
+          "score": 72.0,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "high",
+          "score": 73.2,
+          "cost": null
+        }
+      ]
+    },
+    "HSS": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 75.86,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 71.1,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 63.35,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 59.5,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "xhigh",
+          "score": 44.6,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "xhigh",
+          "score": 56.83,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "xhigh",
+          "score": 63.22,
+          "cost": null
+        }
+      ]
+    },
+    "ARC-AGI-1": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 85.5,
+          "cost": 0.064
+        },
+        {
+          "effort": "medium",
+          "score": 98.5,
+          "cost": 0.162
+        },
+        {
+          "effort": "high",
+          "score": 97.5,
+          "cost": 0.407
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 87.0,
+          "cost": 0.078
+        },
+        {
+          "effort": "medium",
+          "score": 95.5,
+          "cost": 0.13
+        },
+        {
+          "effort": "high",
+          "score": 98.5,
+          "cost": 0.183
+        },
+        {
+          "effort": "xhigh",
+          "score": 98.5,
+          "cost": 0.601
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 94.5,
+          "cost": 0.23
+        },
+        {
+          "effort": "medium",
+          "score": 97.5,
+          "cost": 0.264
+        },
+        {
+          "effort": "high",
+          "score": 97.5,
+          "cost": 0.329
+        },
+        {
+          "effort": "xhigh",
+          "score": 98.5,
+          "cost": 0.358
+        },
+        {
+          "effort": "max",
+          "score": 97.5,
+          "cost": 0.921
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 88.5,
+          "cost": 0.12
+        },
+        {
+          "effort": "medium",
+          "score": 97.5,
+          "cost": 0.152
+        },
+        {
+          "effort": "high",
+          "score": 98.5,
+          "cost": 0.158
+        },
+        {
+          "effort": "xhigh",
+          "score": 97.5,
+          "cost": 0.223
+        },
+        {
+          "effort": "max",
+          "score": 97.5,
+          "cost": 0.641
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 84.0,
+          "cost": 0.044
+        },
+        {
+          "effort": "medium",
+          "score": 94.5,
+          "cost": 0.05
+        },
+        {
+          "effort": "high",
+          "score": 97.5,
+          "cost": 0.059
+        },
+        {
+          "effort": "xhigh",
+          "score": 97.0,
+          "cost": 0.079
+        },
+        {
+          "effort": "max",
+          "score": 97.5,
+          "cost": 0.106
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 98.5,
+          "cost": 0.169
+        },
+        {
+          "effort": "medium",
+          "score": 98.5,
+          "cost": 0.175
+        },
+        {
+          "effort": "high",
+          "score": 98.5,
+          "cost": 0.195
+        },
+        {
+          "effort": "xhigh",
+          "score": 98.5,
+          "cost": 0.219
+        },
+        {
+          "effort": "max",
+          "score": 98.5,
+          "cost": 0.351
+        }
+      ]
+    },
+    "AA Intelligence Index": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 44.08,
+          "cost": 0.882
+        },
+        {
+          "effort": "medium",
+          "score": 54.91,
+          "cost": 1.905
+        },
+        {
+          "effort": "high",
+          "score": 59.82,
+          "cost": 3.743
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.55,
+          "cost": 6.445
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 54.17,
+          "cost": 7.187
+        },
+        {
+          "effort": "medium",
+          "score": 58.36,
+          "cost": 6.586
+        },
+        {
+          "effort": "high",
+          "score": 60.13,
+          "cost": 7.756
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 26.89,
+          "cost": 0.367
+        },
+        {
+          "effort": "medium",
+          "score": 41.13,
+          "cost": 0.798
+        },
+        {
+          "effort": "high",
+          "score": 50.99,
+          "cost": 1.873
+        },
+        {
+          "effort": "xhigh",
+          "score": 54.07,
+          "cost": 3.16
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 53.89,
+          "cost": 3.097
+        },
+        {
+          "effort": "medium",
+          "score": 56.32,
+          "cost": 3.803
+        },
+        {
+          "effort": "high",
+          "score": 61.87,
+          "cost": 9.078
+        },
+        {
+          "effort": "xhigh",
+          "score": 62.22,
+          "cost": 14.829
+        },
+        {
+          "effort": "max",
+          "score": 64.77,
+          "cost": 26.539
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 34.75,
+          "cost": 0.976
+        },
+        {
+          "effort": "medium",
+          "score": 48.26,
+          "cost": 2.451
+        },
+        {
+          "effort": "high",
+          "score": 51.79,
+          "cost": 3.465
+        },
+        {
+          "effort": "xhigh",
+          "score": 57.52,
+          "cost": 6.047
+        },
+        {
+          "effort": "max",
+          "score": 59.12,
+          "cost": 10.036
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 40.55,
+          "cost": 0.184
+        },
+        {
+          "effort": "medium",
+          "score": 52.43,
+          "cost": 0.406
+        },
+        {
+          "effort": "high",
+          "score": 54.84,
+          "cost": 0.564
+        },
+        {
+          "effort": "xhigh",
+          "score": 55.63,
+          "cost": 0.648
+        },
+        {
+          "effort": "max",
+          "score": 57.26,
+          "cost": 1.014
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 45.65,
+          "cost": 0.662
+        },
+        {
+          "effort": "medium",
+          "score": 57.05,
+          "cost": 1.618
+        },
+        {
+          "effort": "high",
+          "score": 60.29,
+          "cost": 2.074
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.76,
+          "cost": 2.521
+        },
+        {
+          "effort": "max",
+          "score": 62.19,
+          "cost": 3.998
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 43.24,
+          "cost": 0.385
+        },
+        {
+          "effort": "medium",
+          "score": 57.24,
+          "cost": 1.014
+        },
+        {
+          "effort": "high",
+          "score": 61.05,
+          "cost": 1.951
+        },
+        {
+          "effort": "xhigh",
+          "score": 62.17,
+          "cost": 2.737
+        },
+        {
+          "effort": "max",
+          "score": 64.03,
+          "cost": 6.131
+        }
+      ]
+    },
+    "AA AutomationBench": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 75.99,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 77.81,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 79.24,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 79.34,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 63.46,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 77.6,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 77.82,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 60.51,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 72.01,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 74.44,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 76.14,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 68.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 68.82,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 71.36,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 74.16,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 76.42,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 52.93,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 61.22,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 63.21,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 64.95,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 69.54,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 63.23,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 70.28,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 69.85,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 70.55,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 71.28,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 68.57,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 72.83,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 76.02,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 76.06,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 77.25,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 64.79,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 72.32,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 74.07,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 74.71,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 76.17,
+          "cost": null
+        }
+      ]
+    },
+    "AA GDP-PDF": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 31.4,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 32.8,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 33.4,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 28.0,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 28.6,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 29.6,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 28.4,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 28.2,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 32.8,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 30.0,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 27.6,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 26.8,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 23.8,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 21.8,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 21.4,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 24.2,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 25.6,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 25.6,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 28.8,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 26.6,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 26.2,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 28.6,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 29.2,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 28.8,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 28.4,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 30.0,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 28.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 28.4,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 28.6,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 28.0,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 29.8,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 33.4,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 32.4,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 32.0,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 33.2,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 31.6,
+          "cost": null
+        }
+      ]
+    },
+    "Terminal-Bench Science": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 27.14,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 54.76,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 65.71,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 70.0,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 61.9,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 62.38,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 64.76,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 2.38,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 15.24,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 41.43,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 49.52,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 53.81,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 60.48,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 70.0,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 67.62,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 73.33,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 24.29,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 43.33,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 49.05,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.9,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 59.05,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 37.14,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 60.48,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 67.62,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 66.67,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 67.62,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 50.95,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 74.76,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 75.24,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 78.57,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 78.1,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 41.9,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 73.33,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 78.1,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 79.05,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 82.86,
+          "cost": null
+        }
+      ]
+    },
+    "AA Terminal-Bench 4.1": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 32.83,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 55.05,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 63.64,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 65.15,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 62.12,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 61.62,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 66.16,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 6.57,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 28.28,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 56.06,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 55.05,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 54.55,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 54.55,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 60.1,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.62,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 61.62,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 31.31,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 53.03,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 56.06,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 59.6,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 59.09,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 37.88,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 53.54,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 58.08,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 55.05,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 60.1,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 51.01,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 59.09,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 62.12,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 66.16,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 64.65,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 48.48,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 60.61,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 64.14,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 66.67,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 66.16,
+          "cost": null
+        }
+      ]
+    },
+    "LiveBench 2.0": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 87.4,
+          "cost": 2.654
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 83.3,
+          "cost": 2.028
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 77.0,
+          "cost": 1.924
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "xhigh",
+          "score": 84.9,
+          "cost": 9.85
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 83.4,
+          "cost": 6.723
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 80.3,
+          "cost": 0.523
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 84.9,
+          "cost": 1.941
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 85.0,
+          "cost": 2.757
+        }
+      ]
+    },
+    "LiveBench 2.0 Coding": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 89.7,
+          "cost": 2.654
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 91.0,
+          "cost": 2.028
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 78.5,
+          "cost": 1.924
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "xhigh",
+          "score": 79.2,
+          "cost": 9.85
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 87.1,
+          "cost": 6.723
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 83.7,
+          "cost": 0.523
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 91.9,
+          "cost": 1.941
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 89.1,
+          "cost": 2.757
+        }
+      ]
+    },
+    "SemiAnalysis GDPx": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 10.1,
+          "cost": 29.04
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 10.9,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 16.4,
+          "cost": 88.15
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 11.9,
+          "cost": 51.87
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 11.5,
+          "cost": 9.22
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 19.3,
+          "cost": 46.76
+        }
+      ]
+    },
+    "HLE Diamond": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 54.2,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 63.6,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 68.4,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 71.3,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 61.9,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 67.4,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 69.1,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 32.2,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 47.7,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 54.9,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 58.8,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 60.8,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 66.3,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 73.8,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 75.8,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 80.2,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 41.7,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 51.4,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 55.6,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 64.0,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 67.9,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 34.5,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 50.7,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 58.3,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.8,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 64.0,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 47.7,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 56.0,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 65.9,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 67.3,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 72.2,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 45.9,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 56.2,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 66.0,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 69.1,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 73.9,
+          "cost": null
+        }
+      ]
+    },
+    "CritPT v2 Hard": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 62.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 61.5,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 59.0,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 60.5,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 65.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 69.0,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 69.0,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 48.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 61.0,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 61.5,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 66.0,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 60.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 61.5,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 73.0,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 73.5,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 76.5,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 36.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 54.0,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 59.5,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 67.5,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 68.0,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 58.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 64.0,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 61.5,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 62.5,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 62.5,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 61.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 67.5,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 71.5,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 70.5,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 71.5,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 58.0,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 66.5,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 70.5,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 71.0,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 72.0,
+          "cost": null
+        }
+      ]
+    },
+    "AA Omniscience": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 56.63,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 57.93,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 59.4,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 60.47,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 49.23,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 48.93,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 58.27,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 46.23,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 48.33,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 48.17,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 50.47,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 76.3,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 76.97,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 77.23,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 78.03,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 79.13,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 63.33,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 63.9,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 64.83,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 65.53,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 65.5,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 54.63,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 59.17,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 61.43,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 60.7,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 61.63,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 60.63,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 64.17,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 66.33,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 67.2,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 68.57,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 58.67,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 60.43,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 62.8,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 65.17,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 65.37,
+          "cost": null
+        }
+      ]
+    },
+    "AA Briefcase": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "low",
+          "score": 23.56,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 52.46,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 68.05,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 75.74,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "low",
+          "score": 59.54,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 64.24,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 65.4,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "low",
+          "score": 3.99,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 23.59,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 49.27,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 59.57,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "low",
+          "score": 59.08,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 67.02,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 73.4,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 79.67,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 83.51,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "low",
+          "score": 21.79,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 65.91,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 73.97,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 81.52,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 84.62,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "low",
+          "score": 17.28,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 49.03,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 55.76,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 61.02,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 65.45,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "low",
+          "score": 6.57,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 36.62,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 59.75,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 63.03,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 69.37,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "low",
+          "score": 12.95,
+          "cost": null
+        },
+        {
+          "effort": "medium",
+          "score": 48.42,
+          "cost": null
+        },
+        {
+          "effort": "high",
+          "score": 69.86,
+          "cost": null
+        },
+        {
+          "effort": "xhigh",
+          "score": 75.01,
+          "cost": null
+        },
+        {
+          "effort": "max",
+          "score": 81.27,
+          "cost": null
+        }
+      ]
+    },
+    "LMArena Text": {
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 53.88,
+          "cost": null,
+          "rawElo": 1527
+        }
+      ],
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 51.73,
+          "cost": null,
+          "rawElo": 1512
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "high",
+          "score": 51.01,
+          "cost": null,
+          "rawElo": 1507
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 50.29,
+          "cost": null,
+          "rawElo": 1502
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 48.56,
+          "cost": null,
+          "rawElo": 1490
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 45.27,
+          "cost": null,
+          "rawElo": 1467
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 44.84,
+          "cost": null,
+          "rawElo": 1464
+        }
+      ]
+    },
+    "Arena Alignment": {
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 86.1,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 85.1,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 78.2,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 70.8,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 70.7,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "high",
+          "score": 68.2,
+          "cost": null
+        }
+      ]
+    },
+    "Arena Steering": {
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 67.76,
+          "cost": 20.47,
+          "rawElo": 1329
+        }
+      ],
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 63.74,
+          "cost": 3.23,
+          "rawElo": 1298
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "high",
+          "score": 54.31,
+          "cost": 2.29,
+          "rawElo": 1230
+        },
+        {
+          "effort": "max",
+          "score": 59.39,
+          "cost": 7.12,
+          "rawElo": 1266
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 59.25,
+          "cost": 3.09,
+          "rawElo": 1265
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 58.69,
+          "cost": 1.65,
+          "rawElo": 1261
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 53.16,
+          "cost": 1.2,
+          "rawElo": 1222
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 49.14,
+          "cost": 4.28,
+          "rawElo": 1194
+        }
+      ]
+    },
+    "Arena Tool Use": {
+      "Opus 5.5": [
+        {
+          "effort": "high",
+          "score": 58.13,
+          "cost": 2.29,
+          "rawElo": 1207
+        },
+        {
+          "effort": "max",
+          "score": 62.27,
+          "cost": 7.12,
+          "rawElo": 1237
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "max",
+          "score": 61.18,
+          "cost": 20.47,
+          "rawElo": 1229
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 54.16,
+          "cost": 4.28,
+          "rawElo": 1179
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 46.84,
+          "cost": 1.2,
+          "rawElo": 1128
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 36.26,
+          "cost": 1.65,
+          "rawElo": 1052
+        }
+      ],
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 34.81,
+          "cost": 3.23,
+          "rawElo": 1041
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 34.81,
+          "cost": 3.09,
+          "rawElo": 1041
+        }
+      ]
+    },
+    "LiveBench 2.0 Browser Use": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 95.6,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 93.0,
+          "cost": null
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 88.4,
+          "cost": null
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 88.2,
+          "cost": null
+        }
+      ],
+      "Fable 5.2": [
+        {
+          "effort": "xhigh",
+          "score": 86.9,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 80.0,
+          "cost": null
+        }
+      ],
+      "Gemini 4 Hydrogen": [
+        {
+          "effort": "xhigh",
+          "score": 77.1,
+          "cost": null
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 96.6,
+          "cost": null
+        }
+      ]
+    },
+    "Vibe Code Bench 1-100": {
+      "Gemini 4 Neon": [
+        {
+          "effort": "xhigh",
+          "score": 42.3,
+          "cost": 44.11
+        }
+      ],
+      "Gemini 4 Carbon": [
+        {
+          "effort": "high",
+          "score": 49.73,
+          "cost": 57.92
+        }
+      ],
+      "Opus 5.5": [
+        {
+          "effort": "max",
+          "score": 30.95,
+          "cost": 115.1
+        }
+      ],
+      "GPT-6.2-Sol": [
+        {
+          "effort": "max",
+          "score": 40.94,
+          "cost": 12.74
+        }
+      ],
+      "GPT-6.2-Astra": [
+        {
+          "effort": "max",
+          "score": 55.16,
+          "cost": 45.66
+        }
+      ],
+      "GPT-6.3-Astra": [
+        {
+          "effort": "max",
+          "score": 49.28,
+          "cost": 108.43
+        }
+      ]
+    }
+  }
+}

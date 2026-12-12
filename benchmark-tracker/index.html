@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13 大 Frontier Benchmarks 综合性能探索器 (Model × Reasoning Effort)</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      --background: #f5f7fb; --card: #ffffff; --border: #e5e9f2;
+      --foreground: #0f172a; --muted-foreground: #64748b;
+      --primary: #2563eb; --primary-foreground: #ffffff; --link: #2563eb;
+      --success: #16a34a; --warning: #d97706; --error: #dc2626;
+      --chart-1: #2563eb; --chart-2: #0891b2; --chart-3: #059669; --chart-4: #ea580c; --chart-5: #7c3aed;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b0f17; --card: #131926; --border: #232d3f;
+        --foreground: #e5e7eb; --muted-foreground: #94a3b8;
+        --primary: #3b82f6; --primary-foreground: #ffffff; --link: #60a5fa;
+        --success: #22c55e; --warning: #f59e0b; --error: #ef4444;
+        --chart-1: #3b82f6; --chart-2: #06b6d4; --chart-3: #10b981; --chart-4: #f97316; --chart-5: #a78bfa;
+      }
+    }
+    body { margin: 0; padding: 0; }
+    .tab-btn, .pill-btn { transition: all 0.15s ease; }
+    svg text { user-select: none; }
+    .tooltip-box { pointer-events: none; transition: opacity 0.12s ease; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased min-h-screen">
+  <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-5">
+
+    <!-- Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 border-b border-[var(--border)] pb-4">
+      <div>
+        <h1 class="text-xl font-semibold tracking-tight text-[var(--foreground)]">
+          13 大 Frontier Benchmarks 综合性能对比（模型 × Reasoning Effort）
+        </h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-1">
+          纵坐标：得分 (0–100%) · 横坐标：Cost per Task (USD) · 默认将每个 <span class="font-mono">(模型, Effort)</span> 作为独立节点进行固定效应校正并绘出扩展曲线
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium">
+          导入本地 JSON
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button id="exportJsonBtn" class="px-3 py-1.5 rounded-lg bg-[var(--card)] border border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)] font-medium">
+          导出 JSON
+        </button>
+        <span id="dataStatusBadge" class="px-2.5 py-1 rounded-full bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)] font-mono">
+          内置数据 (2026-11-21)
+        </span>
+      </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3.5">
+      <!-- Row 1: View Mode + Grouping + Axis -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="viewModeGroup">
+          <button data-mode="composite_all" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border">综合 20 榜 (FE校正)</button>
+          <button data-mode="common_8" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border">全员满档 8 榜</button>
+          <button data-mode="work_11" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border">研究分析 11 榜</button>
+          <button data-mode="coding_6" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border">纯编程 7 榜</button>
+          <button data-mode="cu_2" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border">Computer Use</button>
+          <button data-mode="single" class="tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border">单榜原始视图</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 text-xs">
+          <!-- Granularity toggle (shown in composite modes) -->
+          <div id="granularityWrap" class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
+            <button id="granJoint" class="px-2.5 py-1 rounded-md text-xs font-medium">展开全部 Effort</button>
+            <button id="granModel" class="px-2.5 py-1 rounded-md text-xs font-medium">每模型仅最优</button>
+          </div>
+
+          <div id="singleBenchWrap" class="hidden items-center gap-1.5">
+            <span class="text-[var(--muted-foreground)]">选择单榜:</span>
+            <select id="singleBenchSelect" class="bg-[var(--background)] border border-[var(--border)] rounded-lg px-2.5 py-1 text-xs text-[var(--foreground)] focus:outline-none"></select>
+          </div>
+
+          <div class="flex items-center gap-1 bg-[var(--background)] border border-[var(--border)] rounded-lg p-0.5">
+            <button id="scaleLog" class="px-2.5 py-1 rounded-md text-xs font-medium">对数 X 轴</button>
+            <button id="scaleLin" class="px-2.5 py-1 rounded-md text-xs font-medium">线性 X 轴</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Benchmark Checkboxes -->
+      <div id="benchCheckboxWrap" class="pt-3 border-t border-[var(--border)]">
+        <div class="flex items-center justify-between mb-2">
+          <span class="text-xs font-medium text-[var(--muted-foreground)]">参与聚合的 Benchmarks（自由勾选实时重算）：</span>
+          <span class="text-[11px] text-[var(--muted-foreground)] font-mono">$ = 单题成本 · $* = 总成本比例 · 无成本 = 仅计分</span>
+        </div>
+        <div id="benchCheckboxes" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- Row 3: Model Filter + Effort Filter -->
+      <div class="pt-3 border-t border-[var(--border)] flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs text-[var(--muted-foreground)] mr-1">模型:</span>
+          <div id="modelLegend" class="flex flex-wrap gap-1.5"></div>
+        </div>
+        <div id="effortFilterWrap" class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs text-[var(--muted-foreground)] mr-1">Effort:</span>
+          <div id="effortLegend" class="flex flex-wrap gap-1"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Chart + Ranking Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <!-- Chart Panel -->
+      <div class="lg:col-span-8 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 relative flex flex-col">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div>
+            <h2 id="chartTitle" class="text-sm font-semibold text-[var(--foreground)]">综合得分 vs. 校正 Cost per Task</h2>
+            <p id="chartSubtitle" class="text-xs text-[var(--muted-foreground)]"></p>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-[var(--muted-foreground)]">
+            <label class="flex items-center gap-1.5 cursor-pointer font-medium text-[var(--foreground)]">
+              <input id="toggleParetoOnly" type="checkbox" checked class="accent-[var(--primary)]" />
+              仅显示 Pareto 前沿
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="toggleLines" type="checkbox" checked class="accent-[var(--primary)]" />
+              Effort 轨迹线
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input id="togglePareto" type="checkbox" checked class="accent-[var(--primary)]" />
+              Pareto 连线
+            </label>
+          </div>
+        </div>
+
+        <div id="chartContainer" class="w-full relative" style="height: 460px;">
+          <svg id="scatterSvg" class="w-full h-full overflow-visible"></svg>
+          <div id="tooltip" class="tooltip-box opacity-0 absolute z-20 bg-[var(--card)] border border-[var(--border)] shadow-lg rounded-lg p-3 text-xs min-w-[235px] max-w-[310px]"></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-[11px] text-[var(--muted-foreground)]">
+          <span>圆圈大小 = 该 (模型, Effort) 的榜单覆盖率 · 粗边框 = 位于 Pareto 最优前沿</span>
+          <span>悬停任意圆点查看详细得分、成本与覆盖榜数</span>
+        </div>
+      </div>
+
+      <!-- Right Ranking Panel -->
+      <div class="lg:col-span-4 bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-col justify-between space-y-3">
+        <div class="flex flex-col min-h-0">
+          <div class="flex items-center justify-between pb-2 border-b border-[var(--border)]">
+            <h2 id="rankTitle" class="text-sm font-semibold text-[var(--foreground)]">当前视图 Top 排行</h2>
+            <span id="rankNote" class="text-xs text-[var(--muted-foreground)]">按得分降序</span>
+          </div>
+          <div id="rankingCards" class="mt-2.5 space-y-1.5 overflow-y-auto pr-1" style="max-height: 365px;"></div>
+        </div>
+
+        <div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs space-y-1 text-[var(--muted-foreground)]">
+          <div class="font-medium text-[var(--foreground)]">建模与增量更新说明</div>
+          <p id="methodExplanation" class="leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-Scenario Top-10 Auto Recommendations -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">三大场景 Top-10 推荐（模型 × Reasoning Effort，随数据自动重算）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            每次导入新版 <span class="font-mono">benchmarks_data.json</span> 后自动基于 13 榜 FE 结果重新评选；点击任意卡片可在上方图表高亮该模型。
+          </p>
+        </div>
+      </div>
+      <div id="scenarioRecs" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </div>
+
+    <!-- Matrix Table -->
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+        <div>
+          <h2 class="text-sm font-semibold text-[var(--foreground)]">全 13 榜明细矩阵（按 模型 × Reasoning Effort）</h2>
+          <p class="text-xs text-[var(--muted-foreground)]">
+            每行对应一个 <span class="font-mono">(模型, Effort)</span> 节点；<span class="font-mono">—</span> 表示该榜未测试该档位；点击上方 Effort 筛选器可聚焦特定档位。
+          </p>
+        </div>
+      </div>
+      <div class="overflow-x-auto max-h-[520px] overflow-y-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead id="matrixHead" class="border-b border-[var(--border)] text-[var(--muted-foreground)] sticky top-0 bg-[var(--card)] z-10"></thead>
+          <tbody id="matrixBody" class="divide-y divide-[var(--border)]"></tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ===================== EMBEDDED DATASET (SYNCED WITH benchmarks_data.json) =====================
+    let DATASET = {
+      schemaVersion: "1.0",
+      updatedAt: "2026-11-21",
+      models: [
+        { id: "Gemini 4 Neon", short: "G4 Neon", vendor: "Google", color: "#3b82f6" },
+        { id: "Gemini 4 Carbon", short: "G4 Carbon", vendor: "Google", color: "#06b6d4" },
+        { id: "Gemini 4 Hydrogen", short: "G4 Hydrogen", vendor: "Google", color: "#10b981" },
+        { id: "Fable 5.2", short: "Fable 5.2", vendor: "Anthropic", color: "#f97316" },
+        { id: "Opus 5.5", short: "Opus 5.5", vendor: "Anthropic", color: "#a855f7" },
+        { id: "GPT-6.2-Sol", short: "GPT-6.2-Sol", vendor: "OpenAI", color: "#eab308" },
+        { id: "GPT-6.2-Astra", short: "GPT-6.2-Astra", vendor: "OpenAI", color: "#ef4444" }
+      ],
+      benchmarks: [
+        { id: "FrontierCode 2.0", label: "FrontierCode 2.0", category: "coding", costType: "per_task", multiEffort: true, includeInComposite: true },
+        { id: "CursorBench 4.1", label: "CursorBench 4.1", category: "coding", costType: "per_task", multiEffort: true, includeInComposite: true },
+        { id: "Terminal-Bench 4.1", label: "Terminal-Bench 4.1", category: "coding", costType: "total", multiEffort: false, includeInComposite: true },
+        { id: "FrontierCS 2", label: "FrontierCS 2", category: "coding", costType: "per_task", multiEffort: false, includeInComposite: true },
+        { id: "SWE Atlas v1.1", label: "SWE Atlas v1.1", category: "coding", costType: "per_task", multiEffort: false, includeInComposite: true },
+        { id: "Vibe Code Bench", label: "Vibe Code Bench", category: "coding", costType: "per_task", multiEffort: true, includeInComposite: true },
+        { id: "ARC-AGI-2", label: "ARC-AGI-2", category: "reasoning", costType: "per_task", multiEffort: true, includeInComposite: true },
+        { id: "Vals RSI Index", label: "Vals RSI Index", category: "research", costType: "per_task", multiEffort: false, includeInComposite: true },
+        { id: "Vals Index", label: "Vals Index", category: "general", costType: "per_task", multiEffort: true, includeInComposite: false },
+        { id: "Vals Science Index", label: "Vals Science Index", category: "science", costType: "per_task", multiEffort: false, includeInComposite: true },
+        { id: "HiL-Bench", label: "HiL-Bench", category: "agent", costType: "none", multiEffort: false, includeInComposite: true },
+        { id: "MultiChallenge", label: "MultiChallenge", category: "reasoning", costType: "none", multiEffort: false, includeInComposite: true },
+        { id: "HSS", label: "HSS", category: "reasoning", costType: "none", multiEffort: false, includeInComposite: true },
+        { id: "ARC-AGI-1", label: "ARC-AGI-1", category: "reasoning", costType: "per_task", multiEffort: true, includeInComposite: false }
+      ],
+      results: {
+        "FrontierCode 2.0": {
+          "Gemini 4 Neon": [ { effort: "low", score: 27.4, cost: 0.96 }, { effort: "medium", score: 38.2, cost: 2.17 }, { effort: "high", score: 46.2, cost: 4.38 }, { effort: "xhigh", score: 44.8, cost: 7.67 } ],
+          "Gemini 4 Carbon": [ { effort: "low", score: 31.5, cost: 7.72 }, { effort: "medium", score: 40.9, cost: 4.49 }, { effort: "high", score: 42.6, cost: 5.06 } ],
+          "Gemini 4 Hydrogen": [ { effort: "low", score: 10.5, cost: 0.35 }, { effort: "medium", score: 28.2, cost: 0.90 }, { effort: "high", score: 38.2, cost: 2.40 }, { effort: "xhigh", score: 38.9, cost: 4.95 } ],
+          "Fable 5.2": [ { effort: "low", score: 35.3, cost: 2.62 }, { effort: "medium", score: 38.8, cost: 3.10 }, { effort: "high", score: 46.2, cost: 8.40 }, { effort: "xhigh", score: 50.2, cost: 17.73 }, { effort: "max", score: 48.2, cost: 55.87 } ],
+          "Opus 5.5": [ { effort: "low", score: 14.8, cost: 0.75 }, { effort: "medium", score: 31.4, cost: 1.70 }, { effort: "high", score: 36.3, cost: 2.42 }, { effort: "xhigh", score: 44.7, cost: 5.18 }, { effort: "max", score: 47.3, cost: 12.82 } ],
+          "GPT-6.2-Sol": [ { effort: "low", score: 33.1, cost: 0.40 }, { effort: "medium", score: 38.3, cost: 0.69 }, { effort: "high", score: 39.7, cost: 0.88 }, { effort: "xhigh", score: 39.8, cost: 0.98 }, { effort: "max", score: 43.8, cost: 1.29 } ],
+          "GPT-6.2-Astra": [ { effort: "low", score: 38.1, cost: 1.42 }, { effort: "medium", score: 42.2, cost: 2.47 }, { effort: "high", score: 43.6, cost: 3.95 }, { effort: "xhigh", score: 44.1, cost: 4.29 }, { effort: "max", score: 44.2, cost: 5.97 } ]
+        },
+        "CursorBench 4.1": {
+          "Gemini 4 Neon": [ { effort: "low", score: 45.5, cost: 1.26 }, { effort: "medium", score: 57.7, cost: 3.07 }, { effort: "high", score: 63.7, cost: 6.54 }, { effort: "xhigh", score: 65.4, cost: 10.67 } ],
+          "Gemini 4 Carbon": [ { effort: "low", score: 55.0, cost: 8.64 }, { effort: "medium", score: 60.4, cost: 7.22 }, { effort: "high", score: 61.5, cost: 8.52 } ],
+          "Gemini 4 Hydrogen": [ { effort: "low", score: 23.9, cost: 0.28 }, { effort: "medium", score: 46.4, cost: 1.28 }, { effort: "high", score: 57.3, cost: 4.57 }, { effort: "xhigh", score: 61.4, cost: 8.09 } ],
+          "Fable 5.2": [ { effort: "low", score: 53.4, cost: 4.26 }, { effort: "medium", score: 54.2, cost: 5.01 }, { effort: "high", score: 56.5, cost: 10.51 }, { effort: "xhigh", score: 58.8, cost: 17.84 }, { effort: "max", score: 61.3, cost: 48.11 } ],
+          "Opus 5.5": [ { effort: "low", score: 42.7, cost: 1.43 }, { effort: "medium", score: 50.0, cost: 2.85 }, { effort: "high", score: 54.5, cost: 3.87 }, { effort: "xhigh", score: 56.7, cost: 6.54 }, { effort: "max", score: 58.1, cost: 11.88 } ]
+        },
+        "Terminal-Bench 4.1": {
+          "Gemini 4 Neon": [ { effort: "xhigh", score: 61.2, cost: 1900 } ],
+          "Gemini 4 Carbon": [ { effort: "high", score: 64.5, cost: 1400 } ],
+          "Gemini 4 Hydrogen": [ { effort: "high", score: 56.4, cost: 800 } ],
+          "Fable 5.2": [ { effort: "max", score: 65.8, cost: 16500 } ],
+          "Opus 5.5": [ { effort: "max", score: 65.8, cost: 4700 } ],
+          "GPT-6.2-Sol": [ { effort: "max", score: 61.5, cost: 300 } ],
+          "GPT-6.2-Astra": [ { effort: "max", score: 62.1, cost: 1400 } ]
+        },
+        "FrontierCS 2": {
+          "Gemini 4 Carbon": [ { effort: "high", score: 54.2, cost: 39.81 } ],
+          "Gemini 4 Hydrogen": [ { effort: "high", score: 37.5, cost: 23.60 } ],
+          "Opus 5.5": [ { effort: "max", score: 58.3, cost: 20.04 } ]
+        },
+        "SWE Atlas v1.1": {
+          "Gemini 4 Carbon": [ { effort: "high", score: 71.45, cost: 3.34 } ],
+          "Fable 5.2": [ { effort: "max", score: 80.55, cost: 15.43 } ],
+          "Opus 5.5": [ { effort: "max", score: 77.45, cost: 4.57 } ],
+          "GPT-6.2-Sol": [ { effort: "max", score: 60.48, cost: null } ],
+          "GPT-6.2-Astra": [ { effort: "max", score: 60.46, cost: null } ]
+        },
+        "Vibe Code Bench": {
+          "Gemini 4 Neon": [ { effort: "xhigh", score: 93.70, cost: 6.76 } ],
+          "Gemini 4 Carbon": [ { effort: "high", score: 89.06, cost: 8.25 } ],
+          "Gemini 4 Hydrogen": [ { effort: "xhigh", score: 87.78, cost: 4.55 } ],
+          "Fable 5.2": [ { effort: "low", score: 93.90, cost: 6.86 }, { effort: "high", score: 93.77, cost: 22.13 } ],
+          "Opus 5.5": [ { effort: "low", score: 85.60, cost: 2.36 }, { effort: "high", score: 92.30, cost: 9.14 }, { effort: "max", score: 90.29, cost: 35.77 } ],
+          "GPT-6.2-Sol": [ { effort: "max", score: 87.62, cost: 3.23 } ],
+          "GPT-6.2-Astra": [ { effort: "low", score: 79.60, cost: 1.30 }, { effort: "medium", score: 81.70, cost: 3.22 }, { effort: "high", score: 91.40, cost: 4.90 }, { effort: "xhigh", score: 93.80, cost: 5.83 }, { effort: "max", score: 89.90, cost: 7.92 } ]
+        },
+        "ARC-AGI-2": {
+          "Gemini 4 Carbon": [ { effort: "low", score: 49.6, cost: 0.098 }, { effort: "medium", score: 94.2, cost: 0.375 }, { effort: "high", score: 92.1, cost: 0.684 } ],
+          "Gemini 4 Hydrogen": [ { effort: "low", score: 65.8, cost: 0.142 }, { effort: "medium", score: 89.2, cost: 0.284 }, { effort: "high", score: 90.0, cost: 0.459 }, { effort: "xhigh", score: 92.5, cost: 1.26 } ],
+          "Fable 5.2": [ { effort: "low", score: 86.7, cost: 0.516 }, { effort: "medium", score: 89.6, cost: 0.627 }, { effort: "high", score: 90.4, cost: 0.908 }, { effort: "xhigh", score: 93.8, cost: 0.983 }, { effort: "max", score: 92.5, cost: 2.81 } ],
+          "Opus 5.5": [ { effort: "low", score: 70.1, cost: 0.241 }, { effort: "medium", score: 87.5, cost: 0.337 }, { effort: "high", score: 93.3, cost: 0.408 }, { effort: "xhigh", score: 92.5, cost: 0.671 }, { effort: "max", score: 91.7, cost: 1.85 } ],
+          "GPT-6.2-Sol": [ { effort: "low", score: 57.9, cost: 0.076 }, { effort: "medium", score: 82.9, cost: 0.103 }, { effort: "high", score: 85.8, cost: 0.133 }, { effort: "xhigh", score: 85.8, cost: 0.174 }, { effort: "max", score: 85.8, cost: 0.261 } ],
+          "GPT-6.2-Astra": [ { effort: "low", score: 91.7, cost: 0.275 }, { effort: "medium", score: 93.3, cost: 0.309 }, { effort: "high", score: 94.6, cost: 0.408 }, { effort: "xhigh", score: 95.8, cost: 0.500 }, { effort: "max", score: 95.8, cost: 0.970 } ]
+        },
+        "Vals RSI Index": {
+          "Gemini 4 Neon": [ { effort: "high", score: 34.0, cost: 118.75 } ],
+          "Gemini 4 Carbon": [ { effort: "high", score: 28.0, cost: 230.50 } ],
+          "Fable 5.2": [ { effort: "max", score: 38.0, cost: 384.00 } ],
+          "Opus 5.5": [ { effort: "max", score: 37.0, cost: 411.75 } ],
+          "GPT-6.2-Astra": [ { effort: "max", score: 29.0, cost: 341.75 } ]
+        },
+        "Vals Index": {
+          "Gemini 4 Neon": [ { effort: "xhigh", score: 70.87, cost: 7.40 } ],
+          "Gemini 4 Carbon": [ { effort: "high", score: 70.45, cost: 10.51 } ],
+          "Gemini 4 Hydrogen": [ { effort: "xhigh", score: 68.49, cost: 9.84 } ],
+          "Fable 5.2": [ { effort: "high", score: 71.31, cost: 17.94 } ],
+          "Opus 5.5": [ { effort: "low", score: 55.90, cost: 4.26 }, { effort: "high", score: 68.10, cost: 10.76 }, { effort: "max", score: 70.14, cost: 24.77 } ],
+          "GPT-6.2-Sol": [ { effort: "max", score: 66.06, cost: 3.18 } ],
+          "GPT-6.2-Astra": [ { effort: "low", score: 60.90, cost: 2.81 }, { effort: "medium", score: 63.90, cost: 4.32 }, { effort: "high", score: 65.80, cost: 5.81 }, { effort: "xhigh", score: 67.30, cost: 7.00 }, { effort: "max", score: 67.66, cost: 10.68 } ]
+        },
+        "Vals Science Index": {
+          "Gemini 4 Neon": [ { effort: "xhigh", score: 62.63, cost: 8.26 } ],
+          "Fable 5.2": [ { effort: "high", score: 63.74, cost: 8.79 } ],
+          "Opus 5.5": [ { effort: "max", score: 58.65, cost: 8.71 } ],
+          "GPT-6.2-Sol": [ { effort: "max", score: 57.76, cost: 1.12 } ],
+          "GPT-6.2-Astra": [ { effort: "max", score: 68.44, cost: 4.76 } ]
+        },
+        "HiL-Bench": {
+          "Gemini 4 Carbon": [ { effort: "medium", score: 50.33, cost: null } ],
+          "Gemini 4 Hydrogen": [ { effort: "high", score: 55.33, cost: null } ],
+          "Fable 5.2": [ { effort: "medium", score: 77.33, cost: null } ],
+          "Opus 5.5": [ { effort: "high", score: 59.00, cost: null } ]
+        },
+        "MultiChallenge": {
+          "Gemini 4 Carbon": [ { effort: "high", score: 85.90, cost: null } ],
+          "Gemini 4 Hydrogen": [ { effort: "high", score: 80.60, cost: null } ],
+          "Fable 5.2": [ { effort: "high", score: 80.40, cost: null } ],
+          "GPT-6.2-Sol": [ { effort: "high", score: 72.00, cost: null } ],
+          "GPT-6.2-Astra": [ { effort: "high", score: 73.20, cost: null } ]
+        },
+        "HSS": {
+          "Gemini 4 Neon": [ { effort: "xhigh", score: 75.86, cost: null } ],
+          "Gemini 4 Carbon": [ { effort: "high", score: 71.10, cost: null } ],
+          "Gemini 4 Hydrogen": [ { effort: "xhigh", score: 63.35, cost: null } ],
+          "Fable 5.2": [ { effort: "max", score: 59.50, cost: null } ],
+          "Opus 5.5": [ { effort: "xhigh", score: 44.60, cost: null } ],
+          "GPT-6.2-Sol": [ { effort: "xhigh", score: 56.83, cost: null } ],
+          "GPT-6.2-Astra": [ { effort: "xhigh", score: 63.22, cost: null } ]
+        },
+        "ARC-AGI-1": {
+          "Gemini 4 Carbon": [ { effort: "low", score: 85.5, cost: 0.064 }, { effort: "medium", score: 98.5, cost: 0.162 }, { effort: "high", score: 97.5, cost: 0.407 } ],
+          "Gemini 4 Hydrogen": [ { effort: "low", score: 87.0, cost: 0.078 }, { effort: "medium", score: 95.5, cost: 0.130 }, { effort: "high", score: 98.5, cost: 0.183 }, { effort: "xhigh", score: 98.5, cost: 0.601 } ],
+          "Fable 5.2": [ { effort: "low", score: 94.5, cost: 0.230 }, { effort: "medium", score: 97.5, cost: 0.264 }, { effort: "high", score: 97.5, cost: 0.329 }, { effort: "xhigh", score: 98.5, cost: 0.358 }, { effort: "max", score: 97.5, cost: 0.921 } ],
+          "Opus 5.5": [ { effort: "low", score: 88.5, cost: 0.120 }, { effort: "medium", score: 97.5, cost: 0.152 }, { effort: "high", score: 98.5, cost: 0.158 }, { effort: "xhigh", score: 97.5, cost: 0.223 }, { effort: "max", score: 97.5, cost: 0.641 } ],
+          "GPT-6.2-Sol": [ { effort: "low", score: 84.0, cost: 0.044 }, { effort: "medium", score: 94.5, cost: 0.050 }, { effort: "high", score: 97.5, cost: 0.059 }, { effort: "xhigh", score: 97.0, cost: 0.079 }, { effort: "max", score: 97.5, cost: 0.106 } ],
+          "GPT-6.2-Astra": [ { effort: "low", score: 98.5, cost: 0.169 }, { effort: "medium", score: 98.5, cost: 0.175 }, { effort: "high", score: 98.5, cost: 0.195 }, { effort: "xhigh", score: 98.5, cost: 0.219 }, { effort: "max", score: 98.5, cost: 0.351 } ]
+        }
+      }
+    };
+
+    const EFFORT_ORDER = ["low", "medium", "high", "xhigh", "max"];
+    const FALLBACK_COLORS = ["#3b82f6","#06b6d4","#10b981","#f97316","#a855f7","#eab308","#ef4444","#ec4899","#14b8a6","#8b5cf6"];
+
+    // ===================== STATE =====================
+    const state = {
+      mode: "composite_all",   // composite_all | common_5 | coding_6 | vals_4 | single
+      granularity: "joint",    // joint (Model x Effort) | model (Best per Model)
+      singleBench: "FrontierCode 2.0",
+      xScale: "log",
+      paretoOnly: true,
+      showPareto: true,
+      showLines: true,
+      highlightedModels: new Set(),  // empty = none highlighted; non-empty = multi-select highlight
+      matrixSortBy: "ratio",         // ratio (FE分/$) | score | cost
+      matrixSortDir: "desc",         // desc | asc
+      selectedBenchmarks: new Set(),
+      visibleModels: new Set(),
+      visibleEfforts: new Set(EFFORT_ORDER),
+    };
+
+    function toggleHighlight(modelId) {
+      if (state.highlightedModels.has(modelId)) state.highlightedModels.delete(modelId);
+      else state.highlightedModels.add(modelId);
+      renderAll();
+    }
+
+    function initFromDataset() {
+      state.selectedBenchmarks = new Set(DATASET.benchmarks.filter(b => b.includeInComposite !== false).map(b => b.id));
+      state.visibleModels = new Set(DATASET.models.map(m => m.id));
+      DATASET.models.forEach((m, i) => { if (!m.color) m.color = FALLBACK_COLORS[i % FALLBACK_COLORS.length]; });
+      const sel = document.getElementById("singleBenchSelect");
+      sel.innerHTML = DATASET.benchmarks
+        .filter(b => b.costType !== "none")
+        .map(b => `<option value="${b.id}">${b.label} (${b.costType === "total" ? "总成本" : "$/task"})</option>`)
+        .join("");
+      state.singleBench = sel.value || "FrontierCode 2.0";
+    }
+
+    // ===================== MATH / OLS FIXED EFFECTS =====================
+    function solveLinear(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let col = 0; col < n; col++) {
+        let piv = col;
+        for (let r = col + 1; r < n; r++) {
+          if (Math.abs(M[r][col]) > Math.abs(M[piv][col])) piv = r;
+        }
+        [M[col], M[piv]] = [M[piv], M[col]];
+        if (Math.abs(M[col][col]) < 1e-12) continue;
+        for (let r = col + 1; r < n; r++) {
+          const f = M[r][col] / M[col][col];
+          for (let c = col; c <= n; c++) M[r][c] -= f * M[col][c];
+        }
+      }
+      const x = new Array(n).fill(0);
+      for (let r = n - 1; r >= 0; r--) {
+        if (Math.abs(M[r][r]) < 1e-12) continue;
+        let s = M[r][n];
+        for (let c = r + 1; c < n; c++) s -= M[r][c] * x[c];
+        x[r] = s / M[r][r];
+      }
+      return x;
+    }
+
+    function fitFixedEffects(matrix, entityIds) {
+      const benches = Object.keys(matrix).filter(b => Object.keys(matrix[b]).length > 0);
+      const active = entityIds.filter(e => benches.some(b => matrix[b][e] !== undefined));
+      const E = active.length;
+      const B = benches.length;
+      if (E === 0 || B === 0) return { mu: {}, delta: {} };
+      if (B === 1) {
+        const mu = {};
+        active.forEach(e => { mu[e] = matrix[benches[0]][e]; });
+        return { mu, delta: { [benches[0]]: 0 } };
+      }
+      const p = E + B - 1;
+      const XtX = Array.from({ length: p }, () => new Array(p).fill(0));
+      const Xty = new Array(p).fill(0);
+      for (let bi = 0; bi < B; bi++) {
+        const b = benches[bi];
+        for (let ei = 0; ei < E; ei++) {
+          const e = active[ei];
+          if (matrix[b][e] === undefined) continue;
+          const y = matrix[b][e];
+          const row = new Array(p).fill(0);
+          row[ei] = 1;
+          if (bi < B - 1) row[E + bi] = 1;
+          else for (let k = 0; k < B - 1; k++) row[E + k] = -1;
+          for (let i = 0; i < p; i++) {
+            if (row[i] === 0) continue;
+            Xty[i] += row[i] * y;
+            for (let j = 0; j < p; j++) {
+              if (row[j] === 0) continue;
+              XtX[i][j] += row[i] * row[j];
+            }
+          }
+        }
+      }
+      for (let i = 0; i < p; i++) XtX[i][i] += 1e-8;
+      const coef = solveLinear(XtX, Xty);
+      const mu = {};
+      active.forEach((e, i) => { mu[e] = coef[i]; });
+      const delta = {};
+      let sumD = 0;
+      for (let bi = 0; bi < B - 1; bi++) { delta[benches[bi]] = coef[E + bi]; sumD += coef[E + bi]; }
+      delta[benches[B - 1]] = -sumD;
+      return { mu, delta };
+    }
+
+    function bestEntry(entries) {
+      if (!entries || entries.length === 0) return null;
+      return entries.reduce((best, cur) => {
+        if (cur.score > best.score) return cur;
+        if (cur.score === best.score && (cur.cost ?? Infinity) < (best.cost ?? Infinity)) return cur;
+        return best;
+      });
+    }
+
+    function computeComposite() {
+      const activeBenchIds = DATASET.benchmarks.filter(b => state.selectedBenchmarks.has(b.id)).map(b => b.id);
+      const isJoint = state.granularity === "joint";
+
+      const entityMeta = {};
+      const entityIds = [];
+
+      if (isJoint) {
+        DATASET.models.forEach(m => {
+          EFFORT_ORDER.forEach(ef => {
+            const key = `${m.id}||${ef}`;
+            const exists = activeBenchIds.some(bid => (DATASET.results[bid]?.[m.id] || []).some(x => x.effort === ef));
+            if (exists) {
+              entityIds.push(key);
+              entityMeta[key] = { ...m, key, modelId: m.id, effort: ef, displayLabel: `${m.short} (${ef})` };
+            }
+          });
+        });
+      } else {
+        DATASET.models.forEach(m => {
+          entityIds.push(m.id);
+          entityMeta[m.id] = { ...m, key: m.id, modelId: m.id, effort: "best", displayLabel: m.short };
+        });
+      }
+
+      const scoreMat = {};
+      const logCostMat = {};
+      const directCostBenches = [];
+
+      activeBenchIds.forEach(bid => {
+        const bMeta = DATASET.benchmarks.find(x => x.id === bid);
+        scoreMat[bid] = {};
+        if (bMeta.costType !== "none") logCostMat[bid] = {};
+        DATASET.models.forEach(m => {
+          const entries = DATASET.results[bid]?.[m.id] || [];
+          if (isJoint) {
+            entries.forEach(x => {
+              const key = `${m.id}||${x.effort}`;
+              scoreMat[bid][key] = x.score;
+              if (x.cost !== null && x.cost > 0 && bMeta.costType !== "none") {
+                logCostMat[bid][key] = Math.log(x.cost);
+              }
+            });
+          } else {
+            const e = bestEntry(entries);
+            if (e) {
+              scoreMat[bid][m.id] = e.score;
+              if (e.cost !== null && e.cost > 0 && bMeta.costType !== "none") {
+                logCostMat[bid][m.id] = Math.log(e.cost);
+              }
+            }
+          }
+        });
+        if (bMeta.costType === "per_task" && Object.keys(logCostMat[bid] || {}).length > 0) {
+          directCostBenches.push(bid);
+        }
+      });
+
+      // Global log-FE cost across all non-redundant cost-bearing benchmarks (incl. AA 31/31 cost)
+      const COST_EXCLUDED = new Set(["ARC-AGI-1", "Vals Index", "LiveBench 2.0 Coding", "FrontierCS 2", "Arena Steering", "Arena Tool Use"]);
+      const globalCostMat = {};
+      const globalDirectCost = [];
+      DATASET.benchmarks.filter(b => b.costType !== "none" && !COST_EXCLUDED.has(b.id)).forEach(bMeta => {
+        const bid = bMeta.id;
+        globalCostMat[bid] = {};
+        DATASET.models.forEach(m => {
+          const entries = DATASET.results[bid]?.[m.id] || [];
+          if (isJoint) {
+            entries.forEach(x => { if (x.cost !== null && x.cost > 0) globalCostMat[bid][`${m.id}||${x.effort}`] = Math.log(x.cost); });
+          } else {
+            const e = bestEntry(entries);
+            if (e && e.cost !== null && e.cost > 0) globalCostMat[bid][m.id] = Math.log(e.cost);
+          }
+        });
+        if (bMeta.costType === "per_task" && Object.keys(globalCostMat[bid]).length > 0) globalDirectCost.push(bid);
+      });
+      const costNote = `（成本轴基于全局 ${Object.keys(globalCostMat).length} 个去重成本榜联合校准）`;
+
+      const { mu: feScore } = fitFixedEffects(scoreMat, entityIds);
+      const { mu: alphaCost, delta: betaCost } = fitFixedEffects(globalCostMat, entityIds);
+
+      let anchorShift = 0;
+      if (globalDirectCost.length > 0) {
+        anchorShift = globalDirectCost.reduce((a, b) => a + (betaCost[b] || 0), 0) / globalDirectCost.length;
+      } else if (betaCost["Terminal-Bench 4.1"] !== undefined) {
+        anchorShift = betaCost["Terminal-Bench 4.1"] - Math.log(300);
+      }
+
+      const results = entityIds.map(key => {
+        const meta = entityMeta[key];
+        const covBenches = activeBenchIds.filter(bid => scoreMat[bid][key] !== undefined);
+        const costCov = Object.keys(globalCostMat).filter(bid => globalCostMat[bid][key] !== undefined);
+        const rawAvg = covBenches.length > 0
+          ? covBenches.reduce((a, bid) => a + scoreMat[bid][key], 0) / covBenches.length
+          : null;
+        return {
+          ...meta,
+          score: feScore[key] ?? null,
+          rawAvg,
+          cost: alphaCost[key] !== undefined ? Math.exp(alphaCost[key] + anchorShift) : null,
+          coverage: covBenches.length,
+          totalBench: activeBenchIds.length,
+          costCoverage: costCov.length,
+        };
+      }).filter(r => r.score !== null && r.cost !== null);
+
+      const minCovByMode = {
+        composite_all: 12,
+        common_8: 8,
+        work_11: 8,
+        coding_6: 4,
+        cu_2: 2,
+      };
+      const minCov = minCovByMode[state.mode] || 1;
+      const filteredResults = results.filter(r => r.coverage >= minCov);
+
+      return { results: filteredResults, activeBenchIds, costNote, minCov };
+    }
+
+    function computePareto(points) {
+      const sorted = [...points].sort((a, b) => a.cost - b.cost || b.score - a.score);
+      const out = [];
+      let bestS = -Infinity;
+      for (const p of sorted) {
+        if (p.score > bestS + 1e-6) { out.push(p); bestS = p.score; }
+      }
+      return out;
+    }
+
+    function fmtCost(v, isTotal = false) {
+      if (v === null || v === undefined || Number.isNaN(v)) return "—";
+      if (isTotal) return v >= 1000 ? `$${(v / 1000).toFixed(1)}k` : `$${v.toFixed(0)}`;
+      if (v < 1) return `$${v.toFixed(3)}`;
+      if (v >= 100) return `$${v.toFixed(0)}`;
+      return `$${v.toFixed(2)}`;
+    }
+
+    // ===================== RENDERING =====================
+    function renderControls() {
+      document.querySelectorAll("#viewModeGroup button").forEach(btn => {
+        const active = btn.dataset.mode === state.mode;
+        btn.className = `tab-btn px-3 py-1.5 rounded-lg text-xs font-medium border ${
+          active ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent"
+                 : "bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:border-[var(--primary)]"
+        }`;
+      });
+
+      const isSingle = state.mode === "single";
+      document.getElementById("granularityWrap").classList.toggle("hidden", isSingle);
+      document.getElementById("granularityWrap").classList.toggle("flex", !isSingle);
+      document.getElementById("singleBenchWrap").classList.toggle("hidden", !isSingle);
+      document.getElementById("singleBenchWrap").classList.toggle("flex", isSingle);
+      document.getElementById("benchCheckboxWrap").classList.toggle("hidden", isSingle);
+      document.getElementById("effortFilterWrap").classList.toggle("hidden", !isSingle && state.granularity === "model");
+
+      ["Joint", "Model"].forEach(g => {
+        const el = document.getElementById("gran" + g);
+        const active = (g === "Joint" && state.granularity === "joint") || (g === "Model" && state.granularity === "model");
+        el.className = `px-2.5 py-1 rounded-md text-xs font-medium ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}`;
+      });
+
+      ["Log", "Lin"].forEach(s => {
+        const el = document.getElementById("scale" + s);
+        const active = (s === "Log" && state.xScale === "log") || (s === "Lin" && state.xScale === "linear");
+        el.className = `px-2.5 py-1 rounded-md text-xs font-medium ${active ? "bg-[var(--primary)] text-[var(--primary-foreground)]" : "text-[var(--muted-foreground)]"}`;
+      });
+
+      // Benchmark checkboxes
+      const cbWrap = document.getElementById("benchCheckboxes");
+      cbWrap.innerHTML = "";
+      DATASET.benchmarks.filter(b => b.includeInComposite !== false).forEach(b => {
+        const checked = state.selectedBenchmarks.has(b.id);
+        const label = document.createElement("label");
+        label.className = `pill-btn cursor-pointer inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border ${
+          checked ? "bg-[var(--background)] border-[var(--primary)] text-[var(--foreground)]"
+                  : "bg-transparent border-[var(--border)] text-[var(--muted-foreground)] opacity-55"
+        }`;
+        const tag = b.costType === "per_task" ? "$" : b.costType === "total" ? "$*" : "无成本";
+        label.innerHTML = `<input type="checkbox" ${checked ? "checked" : ""} class="accent-[var(--primary)]" /><span>${b.label}</span><span class="text-[10px] opacity-65 font-mono">${tag}</span>`;
+        label.querySelector("input").addEventListener("change", (e) => {
+          if (e.target.checked) state.selectedBenchmarks.add(b.id);
+          else if (state.selectedBenchmarks.size > 1) state.selectedBenchmarks.delete(b.id);
+          else { e.target.checked = true; return; }
+          renderAll();
+        });
+        cbWrap.appendChild(label);
+      });
+
+      // Model pills (multi-select click to highlight / dim others)
+      const mWrap = document.getElementById("modelLegend");
+      mWrap.innerHTML = "";
+      const hasHl = state.highlightedModels.size > 0;
+      DATASET.models.forEach(m => {
+        const isHl = state.highlightedModels.has(m.id);
+        const isDim = hasHl && !isHl;
+        const btn = document.createElement("button");
+        btn.className = `pill-btn inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs border ${
+          isHl
+            ? "bg-[var(--background)] border-[var(--primary)] text-[var(--foreground)] font-semibold ring-1 ring-[var(--primary)]"
+            : isDim
+              ? "bg-transparent border-[var(--border)] text-[var(--muted-foreground)] opacity-35"
+              : "bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]"
+        }`;
+        btn.innerHTML = `<span class="w-2.5 h-2.5 rounded-full" style="background:${m.color}"></span><span>${m.id}</span>`;
+        btn.title = "点击多选高亮模型（淡化未选中模型），再次点击取消";
+        btn.addEventListener("click", () => toggleHighlight(m.id));
+        mWrap.appendChild(btn);
+      });
+      if (hasHl) {
+        const clr = document.createElement("button");
+        clr.className = "pill-btn px-2 py-1 rounded-full text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] border border-dashed border-[var(--border)]";
+        clr.textContent = `清除高亮 (${state.highlightedModels.size}) ×`;
+        clr.addEventListener("click", () => { state.highlightedModels.clear(); renderAll(); });
+        mWrap.appendChild(clr);
+      }
+
+      // Effort pills
+      const eWrap = document.getElementById("effortLegend");
+      eWrap.innerHTML = "";
+      EFFORT_ORDER.forEach(ef => {
+        const active = state.visibleEfforts.has(ef);
+        const btn = document.createElement("button");
+        btn.className = `pill-btn px-2 py-0.5 rounded-md text-xs font-mono border ${
+          active ? "bg-[var(--background)] border-[var(--primary)] text-[var(--foreground)]"
+                 : "bg-transparent border-[var(--border)] text-[var(--muted-foreground)] opacity-40 line-through"
+        }`;
+        btn.textContent = ef;
+        btn.addEventListener("click", () => {
+          if (state.visibleEfforts.has(ef)) {
+            if (state.visibleEfforts.size > 1) state.visibleEfforts.delete(ef);
+          } else state.visibleEfforts.add(ef);
+          renderAll();
+        });
+        eWrap.appendChild(btn);
+      });
+    }
+
+    function renderChart() {
+      const svg = document.getElementById("scatterSvg");
+      const container = document.getElementById("chartContainer");
+      const tooltip = document.getElementById("tooltip");
+      const W = container.clientWidth || 720;
+      const H = container.clientHeight || 460;
+      svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+      const pad = { top: 24, right: 36, bottom: 48, left: 56 };
+      const plotW = W - pad.left - pad.right;
+      const plotH = H - pad.top - pad.bottom;
+
+      const styles = getComputedStyle(document.documentElement);
+      const fgColor = styles.getPropertyValue("--foreground").trim() || "#e5e7eb";
+      const mutedColor = styles.getPropertyValue("--muted-foreground").trim() || "#9ca3af";
+      const borderColor = styles.getPropertyValue("--border").trim() || "#374151";
+
+      let points = [];
+      let seriesLines = [];
+      let isTotalCost = false;
+
+      if (state.mode === "single") {
+        const bid = state.singleBench;
+        const bMeta = DATASET.benchmarks.find(b => b.id === bid);
+        isTotalCost = bMeta?.costType === "total";
+        document.getElementById("chartTitle").textContent = `${bid} — 原始得分 vs. 成本 (全 Reasoning Effort)`;
+        document.getElementById("chartSubtitle").textContent = isTotalCost
+          ? "横坐标为全试次总成本 (USD)，纵坐标为 Resolution Rate (%)"
+          : "横坐标为 Cost per Task (USD/task)，连线展示同一模型从 Low → Max 的扩展轨迹";
+
+        DATASET.models.filter(m => state.visibleModels.has(m.id)).forEach(m => {
+          const entries = (DATASET.results[bid]?.[m.id] || [])
+            .filter(x => x.cost !== null && x.cost > 0 && state.visibleEfforts.has(x.effort))
+            .sort((a, b) => EFFORT_ORDER.indexOf(a.effort) - EFFORT_ORDER.indexOf(b.effort));
+          if (entries.length === 0) return;
+          const pts = entries.map(x => ({
+            ...m,
+            key: `${m.id}||${x.effort}`,
+            modelId: m.id,
+            effort: x.effort,
+            displayLabel: `${m.short} (${x.effort})`,
+            score: x.score,
+            cost: x.cost,
+            coverage: 1,
+            totalBench: 1,
+            r: 5.5,
+          }));
+          seriesLines.push({ model: m, pts });
+          points.push(...pts);
+        });
+      } else {
+        const { results, activeBenchIds, costNote, minCov } = computeComposite();
+        const filtered = results.filter(r =>
+          state.visibleModels.has(r.modelId) &&
+          (state.granularity === "model" || state.visibleEfforts.has(r.effort))
+        );
+
+        const titleMap = {
+          composite_all: `综合 ${activeBenchIds.length} 榜 — ${state.granularity === "joint" ? "模型 × Reasoning Effort 联合视图" : "按模型最优聚合视图"}`,
+          common_8: "全员满档 8 榜 (FrontierCode + AA Briefcase + HLE Diamond + CritPT v2 + AA Omniscience + AA AutomationBench + AA GDP-PDF + TB Science)",
+          work_11: "研究分析 11 榜 (不含 AA Briefcase · 专注分析/Agent/科研/科学/编排真实工作能力)",
+          coding_6: "纯编程 7 榜 (FrontierCode + CursorBench + 官方 TB4.1 + SWE Atlas + Vibe Code 0-1 & 1-100 + LiveBench Coding)",
+          cu_2: "Computer Use 2 榜 (LiveBench 2.0 Browser Use + AA AutomationBench)",
+        };
+        document.getElementById("chartTitle").textContent = titleMap[state.mode] || `综合 ${activeBenchIds.length} 榜`;
+        document.getElementById("chartSubtitle").textContent = `固定效应 OLS 校正得分 & 对数成本 ${costNote} · 严格覆盖 ≥ ${minCov}/${activeBenchIds.length} 榜`;
+
+        points = filtered.map(r => ({
+          ...r,
+          r: state.granularity === "joint"
+            ? 4.8 + (r.coverage / Math.max(1, r.totalBench)) * 5.2
+            : 6 + (r.coverage / Math.max(1, r.totalBench)) * 6,
+        }));
+
+        if (state.granularity === "joint") {
+          DATASET.models.filter(m => state.visibleModels.has(m.id)).forEach(m => {
+            const pts = points
+              .filter(p => p.modelId === m.id)
+              .sort((a, b) => EFFORT_ORDER.indexOf(a.effort) - EFFORT_ORDER.indexOf(b.effort));
+            if (pts.length >= 2) seriesLines.push({ model: m, pts });
+          });
+        }
+      }
+
+      if (points.length === 0) {
+        svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="${mutedColor}" font-size="13">当前筛选条件下无含成本数据点</text>`;
+        return;
+      }
+
+      const paretoPts = computePareto(points);
+      const paretoKeys = new Set(paretoPts.map(p => p.key));
+
+      if (state.paretoOnly) {
+        points = paretoPts;
+        seriesLines = [];
+      }
+
+      // Best point per model for labeling
+      const bestKeyPerModel = new Set();
+      DATASET.models.forEach(m => {
+        const mPts = points.filter(p => p.modelId === m.id);
+        if (mPts.length > 0) {
+          const best = mPts.reduce((a, b) => b.score > a.score ? b : a);
+          bestKeyPerModel.add(best.key);
+        }
+      });
+
+      const costs = points.map(p => p.cost);
+      const scores = points.map(p => p.score);
+      let minC = Math.min(...costs), maxC = Math.max(...costs);
+      let minS = Math.min(...scores), maxS = Math.max(...scores);
+
+      const sPad = Math.max(4, (maxS - minS) * 0.16);
+      minS = Math.max(0, Math.floor((minS - sPad) / 5) * 5);
+      maxS = Math.min(100, Math.ceil((maxS + sPad) / 5) * 5);
+
+      let xMap, xTicks = [];
+      if (state.xScale === "log") {
+        const logMin = Math.log10(minC * 0.65);
+        const logMax = Math.log10(maxC * 1.55);
+        xMap = v => pad.left + ((Math.log10(v) - logMin) / (logMax - logMin)) * plotW;
+        const candidates = [0.05,0.1,0.2,0.5,1,2,5,10,20,50,100,200,500,1000,2000,5000,10000,20000];
+        xTicks = candidates.filter(v => Math.log10(v) >= logMin && Math.log10(v) <= logMax);
+        if (xTicks.length < 3) xTicks = [minC, Math.sqrt(minC * maxC), maxC];
+      } else {
+        const cMax = maxC * 1.15;
+        xMap = v => pad.left + (v / cMax) * plotW;
+        for (let i = 0; i <= 5; i++) xTicks.push(cMax * (i / 5));
+      }
+      const yMap = v => pad.top + plotH - ((v - minS) / (maxS - minS)) * plotH;
+
+      let html = "";
+      for (let i = 0; i <= 5; i++) {
+        const val = minS + (maxS - minS) * (i / 5);
+        const y = yMap(val);
+        html += `<line x1="${pad.left}" y1="${y}" x2="${W - pad.right}" y2="${y}" stroke="${borderColor}" stroke-opacity="0.45" stroke-dasharray="3 3" />`;
+        html += `<text x="${pad.left - 10}" y="${y + 4}" text-anchor="end" fill="${mutedColor}" font-size="11" font-family="monospace">${val.toFixed(0)}%</text>`;
+      }
+      xTicks.forEach(val => {
+        const x = xMap(val);
+        html += `<line x1="${x}" y1="${pad.top}" x2="${x}" y2="${pad.top + plotH}" stroke="${borderColor}" stroke-opacity="0.35" stroke-dasharray="3 3" />`;
+        html += `<text x="${x}" y="${pad.top + plotH + 18}" text-anchor="middle" fill="${mutedColor}" font-size="11" font-family="monospace">${fmtCost(val, isTotalCost)}</text>`;
+      });
+      html += `<line x1="${pad.left}" y1="${pad.top + plotH}" x2="${W - pad.right}" y2="${pad.top + plotH}" stroke="${borderColor}" />`;
+      html += `<line x1="${pad.left}" y1="${pad.top}" x2="${pad.left}" y2="${pad.top + plotH}" stroke="${borderColor}" />`;
+
+      const xTitle = isTotalCost
+        ? `Total Cost Across Trials (USD, ${state.xScale === "log" ? "对数刻度" : "线性刻度"}) → 越左越便宜`
+        : `Cost per Task (USD/task, ${state.xScale === "log" ? "对数刻度" : "线性刻度"}) → 越左越便宜`;
+      html += `<text x="${pad.left + plotW / 2}" y="${H - 8}" text-anchor="middle" fill="${mutedColor}" font-size="11">${xTitle}</text>`;
+      html += `<text x="16" y="${pad.top + plotH / 2}" text-anchor="middle" fill="${mutedColor}" font-size="11" transform="rotate(-90 16 ${pad.top + plotH / 2})">得分 Score (%) ↑ 越高越强</text>`;
+
+      const hasHl = state.highlightedModels.size > 0;
+      const isModelHl = id => state.highlightedModels.has(id);
+
+      // Pareto curve
+      if (state.showPareto && paretoPts.length >= 2) {
+        const d = paretoPts.map((p, i) => `${i === 0 ? "M" : "L"} ${xMap(p.cost).toFixed(1)} ${yMap(p.score).toFixed(1)}`).join(" ");
+        const pOp = hasHl ? "0.25" : (state.paretoOnly ? "0.7" : "0.55");
+        html += `<path d="${d}" fill="none" stroke="${fgColor}" stroke-opacity="${pOp}" stroke-width="${state.paretoOnly ? "2" : "1.75"}" stroke-dasharray="${state.paretoOnly ? "5 4" : "6 4"}" />`;
+      }
+
+      // Effort trajectory curves (only when not paretoOnly)
+      if (state.showLines && !state.paretoOnly) {
+        seriesLines.forEach(({ model, pts }) => {
+          const isHl = !hasHl || isModelHl(model.id);
+          const d = pts.map((p, i) => `${i === 0 ? "M" : "L"} ${xMap(p.cost).toFixed(1)} ${yMap(p.score).toFixed(1)}`).join(" ");
+          html += `<path d="${d}" fill="none" stroke="${model.color}" stroke-width="${isModelHl(model.id) ? "2.6" : "1.8"}" stroke-opacity="${isHl ? (hasHl ? "0.95" : "0.55") : "0.12"}" />`;
+        });
+      }
+
+      // Collect label nodes for collision-free placement
+      const labelNodes = [];
+      points.forEach((p, idx) => {
+        const cx = xMap(p.cost);
+        const cy = yMap(p.score);
+        const isPareto = paretoKeys.has(p.key);
+        const isBest = bestKeyPerModel.has(p.key);
+        const shouldLabel = state.paretoOnly || isBest || isPareto || points.length <= 12 || isModelHl(p.modelId);
+        if (shouldLabel) {
+          const textW = p.displayLabel.length * 6.4 + 8;
+          const aboveLeft = (labelNodes.length % 2 === 1) && (cx - textW - 14 > pad.left);
+          let lx = aboveLeft ? cx - p.r - 8 : cx + p.r + 8;
+          let ly = aboveLeft ? cy - p.r - 10 : cy + p.r + 14;
+          let anchor = aboveLeft ? "end" : "start";
+          if (!aboveLeft && lx + textW > W - pad.right) {
+            lx = cx - p.r - 8;
+            anchor = "end";
+          }
+          labelNodes.push({ p, cx, cy, lx, ly, anchor, textW, h: 15, isPareto });
+        }
+      });
+
+      // Iterative bounding-box repulsion to eliminate label overlap
+      const getBox = n => ({
+        x1: n.anchor === "end" ? n.lx - n.textW : n.lx,
+        x2: n.anchor === "end" ? n.lx : n.lx + n.textW,
+        y1: n.ly - n.h + 2,
+        y2: n.ly + 2,
+      });
+      for (let iter = 0; iter < 35; iter++) {
+        for (let i = 0; i < labelNodes.length; i++) {
+          for (let j = i + 1; j < labelNodes.length; j++) {
+            const a = labelNodes[i], b = labelNodes[j];
+            const ba = getBox(a), bb = getBox(b);
+            const ox = Math.min(ba.x2, bb.x2) - Math.max(ba.x1, bb.x1);
+            const oy = Math.min(ba.y2, bb.y2) - Math.max(ba.y1, bb.y1);
+            if (ox > 0 && oy > 0) {
+              const push = oy / 2 + 2.5;
+              if (a.ly <= b.ly) { a.ly -= push; b.ly += push; }
+              else { a.ly += push; b.ly -= push; }
+            }
+          }
+        }
+        labelNodes.forEach(n => {
+          n.ly = Math.max(pad.top + 12, Math.min(pad.top + plotH - 4, n.ly));
+        });
+      }
+
+      // Draw leader lines + labels first (under dots)
+      labelNodes.forEach(n => {
+        const isDim = hasHl && !isModelHl(n.p.modelId);
+        const dist = Math.hypot(n.lx - n.cx, (n.ly - 4) - n.cy);
+        if (dist > n.p.r + 10) {
+          html += `<line x1="${n.cx.toFixed(1)}" y1="${n.cy.toFixed(1)}" x2="${n.lx.toFixed(1)}" y2="${(n.ly - 4).toFixed(1)}" stroke="${mutedColor}" stroke-opacity="${isDim ? "0.1" : "0.45"}" stroke-width="1" />`;
+        }
+        html += `<text x="${n.lx.toFixed(1)}" y="${n.ly.toFixed(1)}" text-anchor="${n.anchor}" fill="${fgColor}" fill-opacity="${isDim ? "0.16" : "1"}" font-size="11" font-weight="${(isModelHl(n.p.modelId) || n.isPareto) ? 600 : 500}">${n.p.displayLabel}</text>`;
+      });
+
+      // Draw dots on top (draw dimmed dots first, highlighted dots last so they sit on top)
+      const indexedPts = points.map((p, idx) => ({ p, idx })).sort((a, b) => {
+        const aHl = isModelHl(a.p.modelId) ? 1 : 0;
+        const bHl = isModelHl(b.p.modelId) ? 1 : 0;
+        return aHl - bHl;
+      });
+      indexedPts.forEach(({ p, idx }) => {
+        const cx = xMap(p.cost);
+        const cy = yMap(p.score);
+        const isPareto = paretoKeys.has(p.key);
+        const isBest = bestKeyPerModel.has(p.key);
+        const isHl = isModelHl(p.modelId);
+        const isDim = hasHl && !isHl;
+        const r = isHl ? p.r + 1.5 : p.r;
+        const fillOp = isDim ? 0.14 : (isHl ? 1 : (isPareto || isBest ? 0.94 : 0.72));
+        const strokeOp = isDim ? 0.16 : 1;
+        html += `<circle data-idx="${idx}" class="chart-dot cursor-pointer" cx="${cx}" cy="${cy}" r="${r}" fill="${p.color}" fill-opacity="${fillOp}" stroke="${fgColor}" stroke-opacity="${strokeOp}" stroke-width="${isHl ? 2.6 : (isPareto ? 2.2 : 1)}" />`;
+      });
+
+      svg.innerHTML = html;
+
+      // Click empty SVG background to clear highlight
+      svg.onclick = (e) => {
+        if (e.target === svg && state.highlightedModels.size > 0) {
+          state.highlightedModels.clear();
+          renderAll();
+        }
+      };
+
+      // Tooltips + click to highlight
+      svg.querySelectorAll(".chart-dot").forEach(dot => {
+        dot.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const p = points[Number(dot.dataset.idx)];
+          toggleHighlight(p.modelId);
+        });
+        dot.addEventListener("mouseenter", () => {
+          const p = points[Number(dot.dataset.idx)];
+          const cx = xMap(p.cost), cy = yMap(p.score);
+          const isP = paretoKeys.has(p.key);
+          tooltip.innerHTML = `
+            <div class="flex items-center justify-between gap-2 font-semibold text-[var(--foreground)] mb-1.5">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full" style="background:${p.color}"></span>
+                <span>${p.modelId}</span>
+                <span class="px-1.5 py-0.5 rounded bg-[var(--background)] font-mono text-[10px]">${p.effort}</span>
+              </div>
+              ${isP ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-[var(--background)] text-[var(--primary)] font-mono">Pareto</span>` : ""}
+            </div>
+            <div class="grid grid-cols-2 gap-x-3 gap-y-1 text-[var(--muted-foreground)]">
+              <span>${state.mode === "single" ? "得分:" : "FE 校正得分:"}</span>
+              <span class="font-mono text-right text-[var(--foreground)] font-semibold">${p.score.toFixed(2)}%</span>
+              ${p.rawAvg != null ? `<span>原始覆盖均值:</span><span class="font-mono text-right text-[var(--foreground)]">${p.rawAvg.toFixed(2)}%</span>` : ""}
+              <span>${isTotalCost ? "总成本:" : "Cost / Task:"}</span>
+              <span class="font-mono text-right text-[var(--foreground)] font-semibold">${fmtCost(p.cost, isTotalCost)}</span>
+              ${state.mode !== "single" ? `<span>榜单覆盖率:</span><span class="font-mono text-right text-[var(--foreground)]">${p.coverage}/${p.totalBench} 榜</span>` : ""}
+            </div>
+          `;
+          tooltip.style.opacity = "1";
+          const left = cx + 16 + 250 > W ? Math.max(8, cx - 258) : cx + 16;
+          const top = Math.max(8, Math.min(H - 135, cy - 20));
+          tooltip.style.left = `${left}px`;
+          tooltip.style.top = `${top}px`;
+        });
+        dot.addEventListener("mouseleave", () => { tooltip.style.opacity = "0"; });
+      });
+    }
+
+    function renderRankingAndExplanation() {
+      const wrap = document.getElementById("rankingCards");
+      const expl = document.getElementById("methodExplanation");
+      wrap.innerHTML = "";
+
+      if (state.mode === "single") {
+        const bid = state.singleBench;
+        const bMeta = DATASET.benchmarks.find(b => b.id === bid);
+        const isTotal = bMeta?.costType === "total";
+        const rows = [];
+        DATASET.models.filter(m => state.visibleModels.has(m.id)).forEach(m => {
+          (DATASET.results[bid]?.[m.id] || [])
+            .filter(x => state.visibleEfforts.has(x.effort))
+            .forEach(x => rows.push({ ...m, effort: x.effort, score: x.score, cost: x.cost }));
+        });
+        rows.sort((a, b) => b.score - a.score);
+        document.getElementById("rankTitle").textContent = `${bid} 全档位排行`;
+        rows.forEach((r, i) => {
+          const isHl = state.highlightedModels.has(r.id);
+          const isDim = state.highlightedModels.size > 0 && !isHl;
+          const div = document.createElement("div");
+          div.className = `cursor-pointer flex items-center justify-between p-2 rounded-lg bg-[var(--background)] border text-xs transition-opacity ${
+            isHl ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)] hover:border-[var(--primary)]"
+          } ${isDim ? "opacity-25" : "opacity-100"}`;
+          div.addEventListener("click", () => toggleHighlight(r.id));
+          div.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-bold text-[var(--muted-foreground)] w-5">#${i + 1}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${r.color}"></span>
+              <span class="font-medium text-[var(--foreground)] truncate">${r.short}</span>
+              <span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[10px] text-[var(--muted-foreground)]">${r.effort}</span>
+            </div>
+            <div class="text-right font-mono shrink-0 ml-2">
+              <span class="font-semibold text-[var(--foreground)]">${r.score.toFixed(2)}%</span>
+              <span class="text-[11px] text-[var(--muted-foreground)] ml-1.5">${fmtCost(r.cost, isTotal)}</span>
+            </div>
+          `;
+          wrap.appendChild(div);
+        });
+        expl.textContent = `单榜模式直接展示 ${bid} 的所有已测 Reasoning Effort 原始数据；可通过右上角「导入本地 JSON」随时加载新增模型后的 benchmarks_data.json。`;
+      } else {
+        const { results } = computeComposite();
+        const filtered = results.filter(r =>
+          state.visibleModels.has(r.modelId) &&
+          (state.granularity === "model" || state.visibleEfforts.has(r.effort))
+        ).sort((a, b) => b.score - a.score);
+        const paretoKeys = new Set(computePareto(filtered).map(p => p.key));
+        document.getElementById("rankTitle").textContent = state.granularity === "joint"
+          ? `模型 × Effort 综合排行 (${filtered.length} 项)`
+          : `模型综合排行 (${filtered.length} 个模型)`;
+
+        filtered.forEach((r, i) => {
+          const isP = paretoKeys.has(r.key);
+          const isHl = state.highlightedModels.has(r.modelId);
+          const isDim = state.highlightedModels.size > 0 && !isHl;
+          const div = document.createElement("div");
+          div.className = `cursor-pointer flex items-center justify-between p-2 rounded-lg bg-[var(--background)] border text-xs transition-opacity ${
+            isHl ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)] hover:border-[var(--primary)]"
+          } ${isDim ? "opacity-25" : "opacity-100"}`;
+          div.addEventListener("click", () => toggleHighlight(r.modelId));
+          div.innerHTML = `
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-mono font-bold text-[var(--muted-foreground)] w-5">#${i + 1}</span>
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${r.color}"></span>
+              <div class="truncate">
+                <div class="font-medium text-[var(--foreground)] flex items-center gap-1.5">
+                  <span class="truncate">${r.short}</span>
+                  ${state.granularity === "joint" ? `<span class="px-1.5 py-0.5 rounded bg-[var(--card)] border border-[var(--border)] font-mono text-[10px] text-[var(--muted-foreground)]">${r.effort}</span>` : ""}
+                  ${isP ? `<span class="px-1 py-0.5 text-[10px] rounded bg-[var(--card)] border border-[var(--border)] text-[var(--primary)]">Pareto</span>` : ""}
+                </div>
+                <div class="text-[10px] text-[var(--muted-foreground)]">覆盖 ${r.coverage}/${r.totalBench} 榜 · 原均值 ${r.rawAvg.toFixed(1)}%</div>
+              </div>
+            </div>
+            <div class="text-right font-mono shrink-0 ml-2">
+              <div class="font-semibold text-[var(--foreground)]">${r.score.toFixed(2)}%</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${fmtCost(r.cost)}/task</div>
+            </div>
+          `;
+          wrap.appendChild(div);
+        });
+        expl.innerHTML = `每个 <code class="font-mono">(模型, Effort)</code> 作为独立节点拟合 <code class="font-mono">Score = μ + δ(榜)</code> 与 <code class="font-mono">ln(Cost) = α + β(榜)</code>；新增模型时只需编辑本地 <code class="font-mono">benchmarks_data.json</code> 并点击右上角「导入本地 JSON」即可秒级重绘。`;
+      }
+    }
+
+    function renderMatrix() {
+      const thead = document.getElementById("matrixHead");
+      const tbody = document.getElementById("matrixBody");
+      const compBenches = DATASET.benchmarks.filter(b => b.includeInComposite !== false);
+      const { results } = computeComposite();
+
+      const rows = results
+        .filter(r => state.visibleModels.has(r.modelId) && (state.granularity === "model" || state.visibleEfforts.has(r.effort)))
+        .map(r => ({ ...r, ratio: r.cost > 0 ? r.score / r.cost : 0 }))
+        .sort((a, b) => {
+          const dir = state.matrixSortDir === "desc" ? -1 : 1;
+          const k = state.matrixSortBy;
+          return (a[k] - b[k]) * dir || (b.score - a.score);
+        });
+
+      const sortArrow = col => state.matrixSortBy === col ? (state.matrixSortDir === "desc" ? " ↓" : " ↑") : "";
+      const sortCls = col => state.matrixSortBy === col
+        ? "text-[var(--primary)] font-semibold"
+        : "hover:text-[var(--foreground)]";
+
+      thead.innerHTML = `
+        <tr>
+          <th class="py-2 pr-3 font-medium sticky left-0 bg-[var(--card)]">模型 × Effort</th>
+          <th data-sort="ratio" class="matrix-sort-th cursor-pointer select-none py-2 px-2 font-medium text-right whitespace-nowrap ${sortCls("ratio")}" title="FE 校正分 ÷ 校正 $/task，点击切换排序">分 / $${sortArrow("ratio")}</th>
+          <th data-sort="score" class="matrix-sort-th cursor-pointer select-none py-2 px-2 font-medium text-right whitespace-nowrap ${sortCls("score")}" title="点击按 FE 校正分排序">FE 校正分${sortArrow("score")}</th>
+          <th data-sort="cost" class="matrix-sort-th cursor-pointer select-none py-2 px-2 font-medium text-right whitespace-nowrap ${sortCls("cost")}" title="点击按校正 $/task 排序">校正 $/task${sortArrow("cost")}</th>
+          ${compBenches.map(b => {
+            const star = b.costType === "per_task" ? "" : "*";
+            const dimmed = state.mode !== "single" && !state.selectedBenchmarks.has(b.id) ? "opacity-35" : "";
+            return `<th class="py-2 px-2 font-medium text-right whitespace-nowrap ${dimmed}">${b.label}${star}</th>`;
+          }).join("")}
+        </tr>
+      `;
+
+      thead.querySelectorAll(".matrix-sort-th").forEach(th => {
+        th.addEventListener("click", () => {
+          const col = th.dataset.sort;
+          if (state.matrixSortBy === col) {
+            state.matrixSortDir = state.matrixSortDir === "desc" ? "asc" : "desc";
+          } else {
+            state.matrixSortBy = col;
+            state.matrixSortDir = col === "cost" ? "asc" : "desc";
+          }
+          renderMatrix();
+        });
+      });
+
+      tbody.innerHTML = rows.map(r => {
+        const isHl = state.highlightedModels.has(r.modelId);
+        const isDim = state.highlightedModels.size > 0 && !isHl;
+        return `
+        <tr data-model="${r.modelId}" class="matrix-row cursor-pointer transition-opacity hover:bg-[var(--background)]/60 ${isDim ? "opacity-25" : "opacity-100"} ${isHl ? "bg-[var(--background)]/80" : ""}">
+          <td class="py-2 pr-3 font-medium text-[var(--foreground)] whitespace-nowrap sticky left-0 bg-[var(--card)]">
+            <div class="flex items-center gap-1.5">
+              <span class="w-2 h-2 rounded-full shrink-0" style="background:${r.color}"></span>
+              <span>${r.short}</span>
+              <span class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-[10px] text-[var(--muted-foreground)]">${r.effort}</span>
+            </div>
+          </td>
+          <td class="py-2 px-2 text-right font-mono font-semibold text-[var(--primary)]">${r.ratio.toFixed(2)}</td>
+          <td class="py-2 px-2 text-right font-mono font-semibold text-[var(--foreground)]">${r.score.toFixed(2)}%</td>
+          <td class="py-2 px-2 text-right font-mono text-[var(--muted-foreground)]">${fmtCost(r.cost)}</td>
+          ${compBenches.map(b => {
+            const entries = DATASET.results[b.id]?.[r.modelId] || [];
+            const entry = state.granularity === "joint"
+              ? entries.find(x => x.effort === r.effort)
+              : bestEntry(entries);
+            const dimmed = state.mode !== "single" && !state.selectedBenchmarks.has(b.id) ? "opacity-30" : "";
+            if (!entry) return `<td class="py-2 px-2 text-right font-mono text-[var(--muted-foreground)] opacity-35">—</td>`;
+            const cStr = entry.cost !== null ? fmtCost(entry.cost, b.costType === "total") : "无成本";
+            return `
+              <td class="py-2 px-2 text-right font-mono whitespace-nowrap ${dimmed}">
+                <div class="text-[var(--foreground)]">${entry.score.toFixed(1)}%</div>
+                <div class="text-[10px] text-[var(--muted-foreground)]">${cStr}</div>
+              </td>
+            `;
+          }).join("")}
+        </tr>
+      `;
+      }).join("");
+      tbody.querySelectorAll(".matrix-row").forEach(tr => {
+        tr.addEventListener("click", () => toggleHighlight(tr.dataset.model));
+      });
+    }
+
+    function computeCompositeForBenchIds(activeBenchIds, isJoint = true) {
+      const compositeBenches = DATASET.benchmarks.filter(b => b.includeInComposite !== false);
+      const entityMeta = {};
+      const entityIds = [];
+      if (isJoint) {
+        DATASET.models.forEach(m => {
+          EFFORT_ORDER.forEach(ef => {
+            const key = `${m.id}||${ef}`;
+            const exists = activeBenchIds.some(bid => (DATASET.results[bid]?.[m.id] || []).some(x => x.effort === ef));
+            if (exists) {
+              entityIds.push(key);
+              entityMeta[key] = { ...m, key, modelId: m.id, effort: ef, displayLabel: `${m.short} (${ef})` };
+            }
+          });
+        });
+      } else {
+        DATASET.models.forEach(m => {
+          entityIds.push(m.id);
+          entityMeta[m.id] = { ...m, key: m.id, modelId: m.id, effort: "best", displayLabel: m.short };
+        });
+      }
+      const scoreMat = {};
+      activeBenchIds.forEach(bid => {
+        scoreMat[bid] = {};
+        DATASET.models.forEach(m => {
+          const entries = DATASET.results[bid]?.[m.id] || [];
+          if (isJoint) {
+            entries.forEach(x => { scoreMat[bid][`${m.id}||${x.effort}`] = x.score; });
+          } else {
+            const e = bestEntry(entries);
+            if (e) scoreMat[bid][m.id] = e.score;
+          }
+        });
+      });
+      const COST_EXCLUDED = new Set(["ARC-AGI-1", "Vals Index", "LiveBench 2.0 Coding", "FrontierCS 2", "Arena Steering", "Arena Tool Use"]);
+      const logCostMat = {}, directCostBenches = [];
+      DATASET.benchmarks.filter(b => b.costType !== "none" && !COST_EXCLUDED.has(b.id)).forEach(bMeta => {
+        const bid = bMeta.id;
+        logCostMat[bid] = {};
+        DATASET.models.forEach(m => {
+          const entries = DATASET.results[bid]?.[m.id] || [];
+          if (isJoint) {
+            entries.forEach(x => { if (x.cost !== null && x.cost > 0) logCostMat[bid][`${m.id}||${x.effort}`] = Math.log(x.cost); });
+          } else {
+            const e = bestEntry(entries);
+            if (e && e.cost !== null && e.cost > 0) logCostMat[bid][m.id] = Math.log(e.cost);
+          }
+        });
+        if (bMeta.costType === "per_task" && Object.keys(logCostMat[bid]).length > 0) directCostBenches.push(bid);
+      });
+      const { mu: feScore } = fitFixedEffects(scoreMat, entityIds);
+      const { mu: alphaCost, delta: betaCost } = fitFixedEffects(logCostMat, entityIds);
+      let anchorShift = 0;
+      if (directCostBenches.length > 0) {
+        anchorShift = directCostBenches.reduce((a, b) => a + (betaCost[b] || 0), 0) / directCostBenches.length;
+      } else if (betaCost["Terminal-Bench 4.1"] !== undefined) {
+        anchorShift = betaCost["Terminal-Bench 4.1"] - Math.log(300);
+      }
+      return entityIds.map(key => {
+        const meta = entityMeta[key];
+        const cov = activeBenchIds.filter(bid => scoreMat[bid][key] !== undefined).length;
+        const cost = alphaCost[key] !== undefined ? Math.exp(alphaCost[key] + anchorShift) : null;
+        const score = feScore[key] ?? null;
+        return { ...meta, score, cost, coverage: cov, totalBench: activeBenchIds.length, ratio: (score !== null && cost > 0) ? score / cost : 0 };
+      }).filter(r => r.score !== null && r.cost !== null);
+    }
+
+    function renderScenarioRecs() {
+      const wrap = document.getElementById("scenarioRecs");
+      if (!wrap) return;
+      const workIds = ["AA AutomationBench", "AA GDP-PDF", "HLE Diamond", "CritPT v2 Hard", "Terminal-Bench Science", "FrontierCode 2.0", "LiveBench 2.0", "SemiAnalysis GDPx", "Vals RSI Index", "HiL-Bench", "MultiChallenge"].filter(id => DATASET.results[id]);
+      const codingIds = ["FrontierCode 2.0", "CursorBench 4.1", "Terminal-Bench 4.1", "SWE Atlas v1.1", "Vibe Code Bench", "Vibe Code Bench 1-100", "LiveBench 2.0 Coding"].filter(id => DATASET.results[id]);
+      const cuIds = ["LiveBench 2.0 Browser Use", "AA AutomationBench"].filter(id => DATASET.results[id]);
+      const workRes = computeCompositeForBenchIds(workIds, true);
+      const codingRes = computeCompositeForBenchIds(codingIds, true);
+      const cuRes = computeCompositeForBenchIds(cuIds, true);
+
+      // 1. Daily Agent: exclude Fable/Astra/Carbon, low/medium only, strict 9/9 full coverage
+      const isHeavyModel = (id) => /(fable|astra|carbon)/i.test(String(id || ""));
+      const effortAgentBenches = ["AA GDP-PDF", "FrontierCode 2.0"];
+      const sharedAgentBenches = ["Arena Steering", "Arena Tool Use", "Arena Alignment"];
+      const dailyCandidates = workRes
+        .filter(r => !isHeavyModel(r.modelId) && (r.effort === "low" || r.effort === "medium"))
+        .map(r => {
+          const bcEntry = (DATASET.results["AA Briefcase"]?.[r.modelId] || []).find(x => x.effort === r.effort);
+          const lmEntry = (DATASET.results["LMArena Text"]?.[r.modelId] || [])[0];
+          const buEntry = (DATASET.results["LiveBench 2.0 Browser Use"]?.[r.modelId] || [])[0];
+          const autoEntry = (DATASET.results["AA AutomationBench"]?.[r.modelId] || []).find(x => x.effort === r.effort);
+          const feelVals = [bcEntry?.score, lmEntry?.score].filter(v => v !== undefined && v !== null);
+          const agentVals = [];
+          effortAgentBenches.forEach(bid => {
+            const hit = (DATASET.results[bid]?.[r.modelId] || []).find(x => x.effort === r.effort);
+            if (hit) agentVals.push(hit.score);
+          });
+          sharedAgentBenches.forEach(bid => {
+            const arr = DATASET.results[bid]?.[r.modelId] || [];
+            if (arr.length > 0) agentVals.push(arr[0].score);
+          });
+          const cuVals = [buEntry?.score, autoEntry?.score].filter(v => v !== undefined && v !== null);
+          const feelScore = feelVals.length > 0 ? feelVals.reduce((a, b) => a + b, 0) / feelVals.length : r.score;
+          const agentScore = agentVals.length > 0 ? agentVals.reduce((a, b) => a + b, 0) / agentVals.length : r.score;
+          const cuScore = cuVals.length > 0 ? cuVals.reduce((a, b) => a + b, 0) / cuVals.length : r.score;
+          const dailyScore = 0.4 * feelScore + 0.4 * agentScore + 0.2 * cuScore;
+          return { ...r, score: dailyScore, ratio: r.cost > 0 ? dailyScore / r.cost : 0, coverage: feelVals.length + agentVals.length + cuVals.length, totalBench: 9 };
+        });
+      const dailyPool = dailyCandidates.filter(r => r.coverage >= 9);
+      const dailyTop10 = [...dailyPool].sort((a, b) => b.score - a.score || a.cost - b.cost).slice(0, 10);
+
+      // 2. Research & Analysis: WORK_11 suite (no AA Briefcase), strict >= 8/11 benches
+      const minWorkCov = 8;
+      const workPool = workRes.filter(r => r.coverage >= minWorkCov);
+      const workTop10 = [...workPool].sort((a, b) => b.score - a.score || a.cost - b.cost).slice(0, 10);
+
+      // 3. Coding Subagent: strict >= 4/6 benches
+      const codePool = codingRes.filter(r => r.coverage >= 4);
+      const codeTop10 = [...codePool].sort((a, b) => b.score - a.score || a.cost - b.cost).slice(0, 10);
+
+      // 4. Computer Use: pure Computer Use / Browser Use (strict 2/2 full coverage)
+      const cuPool = cuRes.filter(r => r.coverage >= 2);
+      const cuTop10 = [...cuPool].sort((a, b) => b.score - a.score || a.cost - b.cost).slice(0, 10);
+
+      const cards = [
+        {
+          title: "1. 日常使用模型（排除大模型 · 仅限 low/medium 档）",
+          rule: "排除 Fable/Astra/Carbon，仅限 low/medium 档 · 40% 交互体验 + 40% 日常 Agent + 20% Computer Use（9/9 满覆盖，Top-10）",
+          metricLabel: "日常分",
+          items: dailyTop10,
+        },
+        {
+          title: "2. 研究分析（不含 AA Briefcase · 不限 Effort）",
+          rule: `研究分析 11 榜（覆盖 ≥ ${minWorkCov} 榜），不限档位、不限成本按研究 FE 分降序（Top-10）`,
+          metricLabel: "研究 FE",
+          items: workTop10,
+        },
+        {
+          title: "3. 代码编写（专职编程 · 纯能力）",
+          rule: "纯编程 6 榜（含 CursorBench 桥接校准 + 官方 TB4.1），不限成本按编程 FE 分降序（Top-10）",
+          metricLabel: "编程 FE",
+          items: codeTop10,
+        },
+        {
+          title: "4. Computer Use（纯浏览器/桌面自动化）",
+          rule: "LiveBench 2.0 Browser Use + AA AutomationBench（2/2 满覆盖），不限成本按 CU 分降序",
+          metricLabel: "CU FE",
+          items: cuTop10,
+        },
+      ];
+
+      wrap.innerHTML = cards.map(c => `
+        <div class="rounded-lg bg-[var(--background)] border border-[var(--border)] p-3 flex flex-col justify-between space-y-2.5">
+          <div>
+            <div class="text-xs font-semibold text-[var(--foreground)]">${c.title}</div>
+            <div class="text-[11px] text-[var(--muted-foreground)] mt-0.5">${c.rule}</div>
+          </div>
+          <div class="space-y-1.5">
+            ${c.items.map((r, i) => {
+              const isHl = state.highlightedModels.has(r.modelId);
+              const isDim = state.highlightedModels.size > 0 && !isHl;
+              return `
+                <div data-model="${r.modelId}" class="rec-card cursor-pointer flex items-center justify-between p-2 rounded-md bg-[var(--card)] border text-xs transition-opacity ${
+                  isHl ? "border-[var(--primary)] ring-1 ring-[var(--primary)]" : "border-[var(--border)] hover:border-[var(--primary)]"
+                } ${isDim ? "opacity-30" : "opacity-100"}">
+                  <div class="flex items-center gap-1.5 min-w-0">
+                    <span class="font-mono font-bold text-[var(--muted-foreground)] w-6 shrink-0">#${i + 1}</span>
+                    <span class="w-2 h-2 rounded-full shrink-0" style="background:${r.color}"></span>
+                    <span class="font-medium text-[var(--foreground)] truncate">${r.short}</span>
+                    <span class="px-1 py-0.5 rounded bg-[var(--background)] border border-[var(--border)] font-mono text-[10px] text-[var(--muted-foreground)]">${r.effort}</span>
+                  </div>
+                  <div class="text-right font-mono shrink-0 ml-2">
+                    <div class="font-semibold text-[var(--foreground)]">${r.score.toFixed(1)}% <span class="text-[10px] font-normal text-[var(--muted-foreground)]">· ${fmtCost(r.cost)}</span></div>
+                    <div class="text-[10px] text-[var(--muted-foreground)]">${r.ratio.toFixed(1)} 分/$ · ${r.coverage}/${r.totalBench}榜</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll(".rec-card").forEach(el => {
+        el.addEventListener("click", () => toggleHighlight(el.dataset.model));
+      });
+    }
+
+    function renderAll() {
+      renderControls();
+      renderChart();
+      renderRankingAndExplanation();
+      renderScenarioRecs();
+      renderMatrix();
+    }
+
+    // ===================== EVENTS =====================
+    document.querySelectorAll("#viewModeGroup button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.mode;
+        const compIds = DATASET.benchmarks.filter(b => b.includeInComposite !== false).map(b => b.id);
+        if (state.mode === "composite_all") state.selectedBenchmarks = new Set(compIds);
+        else if (state.mode === "common_8") state.selectedBenchmarks = new Set(["FrontierCode 2.0", "AA Briefcase", "HLE Diamond", "CritPT v2 Hard", "AA Omniscience", "AA AutomationBench", "AA GDP-PDF", "Terminal-Bench Science"]);
+        else if (state.mode === "work_11") state.selectedBenchmarks = new Set(["AA AutomationBench", "AA GDP-PDF", "HLE Diamond", "CritPT v2 Hard", "Terminal-Bench Science", "FrontierCode 2.0", "LiveBench 2.0", "SemiAnalysis GDPx", "Vals RSI Index", "HiL-Bench", "MultiChallenge"]);
+        else if (state.mode === "coding_6") state.selectedBenchmarks = new Set(["FrontierCode 2.0", "CursorBench 4.1", "Terminal-Bench 4.1", "SWE Atlas v1.1", "Vibe Code Bench", "Vibe Code Bench 1-100", "LiveBench 2.0 Coding"]);
+        else if (state.mode === "cu_2") state.selectedBenchmarks = new Set(["LiveBench 2.0 Browser Use", "AA AutomationBench"]);
+        renderAll();
+      });
+    });
+
+    document.getElementById("granJoint").addEventListener("click", () => { state.granularity = "joint"; renderAll(); });
+    document.getElementById("granModel").addEventListener("click", () => { state.granularity = "model"; renderAll(); });
+    document.getElementById("singleBenchSelect").addEventListener("change", (e) => { state.singleBench = e.target.value; renderAll(); });
+    document.getElementById("scaleLog").addEventListener("click", () => { state.xScale = "log"; renderAll(); });
+    document.getElementById("scaleLin").addEventListener("click", () => { state.xScale = "linear"; renderAll(); });
+    document.getElementById("toggleParetoOnly").addEventListener("change", (e) => { state.paretoOnly = e.target.checked; renderAll(); });
+    document.getElementById("togglePareto").addEventListener("change", (e) => { state.showPareto = e.target.checked; renderAll(); });
+    document.getElementById("toggleLines").addEventListener("change", (e) => { state.showLines = e.target.checked; renderAll(); });
+
+    // Import / Export JSON
+    document.getElementById("importJsonInput").addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const parsed = JSON.parse(ev.target.result);
+          if (!parsed.models || !parsed.benchmarks || !parsed.results) throw new Error("JSON 缺少 models / benchmarks / results 字段");
+          DATASET = parsed;
+          initFromDataset();
+          document.getElementById("dataStatusBadge").textContent = `已导入: ${file.name} (${parsed.updatedAt || "custom"})`;
+          renderAll();
+        } catch (err) {
+          alert("JSON 解析失败: " + err.message);
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("exportJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(DATASET, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "benchmarks_data.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    window.addEventListener("resize", () => renderChart());
+    window.addEventListener("themechange", () => renderChart());
+
+    // Try auto-loading local ./benchmarks_data.json when served over HTTP; otherwise use embedded dataset
+    (async function boot() {
+      try {
+        if (location.protocol.startsWith("http")) {
+          const resp = await fetch("./benchmarks_data.json", { cache: "no-store" });
+          if (resp.ok) {
+            const parsed = await resp.json();
+            if (parsed.models && parsed.benchmarks && parsed.results) {
+              DATASET = parsed;
+              document.getElementById("dataStatusBadge").textContent = `实时读取 benchmarks_data.json (${parsed.updatedAt || ""})`;
+            }
+          }
+        }
+      } catch (_) {}
+      initFromDataset();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
