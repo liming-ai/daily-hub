@@ -1,0 +1,431 @@
+{
+  "last_updated": "2026-12-19T10:04:15-05:00",
+  "timezone": "America/New_York",
+  "categories": [
+    "电子数码 & 电脑配件",
+    "家居日用 & 厨卫",
+    "食品饮料 & 保健品",
+    "美妆个护 & 服饰鞋包",
+    "其他综合折扣"
+  ],
+  "default_date": "2026-12-19",
+  "by_date": {
+    "2026-12-17": {
+      "label": "2026-12-17（最新增量刷新）",
+      "updated_at": "2026-12-17 21:04",
+      "filtered_dead": 33,
+      "items": [
+        {
+          "url": "https://www.uscardforum.com/t/topic/554203",
+          "source": "美卡论坛",
+          "title": "免费领取 2 个月 Replit Pro",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "Replit 新用户圣诞限时免费领 2 个月 Pro（免绑卡，12/31 截止，需企业/工作域名邮箱）",
+          "time_info": "2026-12-17 05:34",
+          "first_seen": "2026-12-17T10:04:55-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554164",
+          "source": "美卡论坛",
+          "title": "Amex Offer： 星巴克礼卡 25-5",
+          "category": "食品饮料 & 保健品",
+          "highlight": "Amex Offer 星巴克满 $25 返 $5（支持购买礼品卡）",
+          "time_info": "2026-12-17 00:11",
+          "first_seen": "2026-12-17T10:04:55-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/449-roborock-qrevo-2-pro-robot-vacuum-and-mop-20-000pa/6404300.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Roborock 石头 Qrevo 2 Pro 智能扫拖机器人",
+          "category": "家居日用 & 厨卫",
+          "highlight": "年末大促好价返场 $449",
+          "time_info": "每日精选 (12-17)",
+          "first_seen": "2026-12-17T10:04:55-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/extra-25-off-nordstrom-rack-clearance-sale/6411159.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Nordstrom Rack 清仓区额外 7.5 折",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "额外 7.5 折，北脸夹克 $36、兰蔻护肤套装 $16，买送 $55 礼卡",
+          "time_info": "每日精选 (12-17)",
+          "first_seen": "2026-12-17T10:04:55-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554284",
+          "source": "美卡论坛",
+          "title": "Fitbit Air史低 $89.99",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "Walmart / Best Buy / Google Store 同步史低 $89.99（Walmart 黑色款加赠表带，Pokemon 版 $99.99）",
+          "time_info": "2026-12-17 16:31",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554240",
+          "source": "美卡论坛",
+          "title": "uber one免费赠送bestbuy plus",
+          "category": "其他综合折扣",
+          "highlight": "Uber One 会员免费送 1 年 My Best Buy Plus（查收邮件或 Uber Eats 活动栏兑换，需关闭次年自动续费）",
+          "time_info": "2026-12-17 17:32",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554286",
+          "source": "美卡论坛",
+          "title": "[Targeted; Coinbase mobile app iOS only] Free $25 Starter Pokémon Pack",
+          "category": "其他综合折扣",
+          "highlight": "Coinbase iOS 客户端定向免费领 $25 宝可梦卡包（12/21 截止或领完即止，NY 州除外）",
+          "time_info": "2026-12-17 16:08",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554235",
+          "source": "美卡论坛",
+          "title": "EyeMed 眼镜额度 12-31 清零：$79 挂壁 Meta 镜框 / $80 配一副 1.67 近视墨镜",
+          "category": "其他综合折扣",
+          "highlight": "EyeMed 年度镜框额度 12/31 清零攻略：Target Optical 配 Meta 镜框约 $79，EyeBuyDirect 配 Oakley 1.67 近视墨镜 $79.92",
+          "time_info": "2026-12-17 13:31",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/6-99-beef-ribeye-roast-bone-in-2-bone-usda-choice/6412940.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "USDA Choice 整块双骨牛肋眼 5磅",
+          "category": "食品饮料 & 保健品",
+          "highlight": "$35（合 $6.99/磅，限部分地区）[热门]",
+          "time_info": "每日精选 (Amazon · 12-17)",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/18-golden-island-korean-bbq-pork-snack-variety-pack-15-pack-gluten-free/6403375.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Golden Island 韩式烤肉猪肉脯零食礼包 15包",
+          "category": "食品饮料 & 保健品",
+          "highlight": "$18.05（原价 $30.10）",
+          "time_info": "每日精选 (Amazon · 12-17)",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/great-finds-lululemon-lastest-scores/6412001.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "lululemon 周四折扣区上新",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "有机棉 T 恤 $29、Base Pace 瑜伽裤 $49",
+          "time_info": "每日精选 (12-17)",
+          "first_seen": "2026-12-17T18:04:51-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554330",
+          "source": "美卡论坛",
+          "title": "costco虾饺便宜且健康",
+          "category": "食品饮料 & 保健品",
+          "highlight": "Costco 水晶大虾肉虾饺（含少许竹笋）打折 2.45 磅特价 $10",
+          "time_info": "2026-12-17 18:54",
+          "first_seen": "2026-12-17T21:04:42-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/6-taiofan-rechargeable-electric-hand-warmers-with-led-display-2-pack/6405817.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Taiofan LED数显充电暖手宝 2件装",
+          "category": "家居日用 & 厨卫",
+          "highlight": "$6.99（原价 $19.99）",
+          "time_info": "每日精选 (Amazon · 12-17)",
+          "first_seen": "2026-12-17T21:04:42-05:00"
+        }
+      ]
+    },
+    "2026-12-18": {
+      "label": "2026-12-18（最新增量刷新）",
+      "updated_at": "2026-12-18 21:04",
+      "filtered_dead": 57,
+      "items": [
+        {
+          "url": "https://www.uscardforum.com/t/topic/554454",
+          "source": "美卡论坛",
+          "title": "Cash App小羊毛 $10 off anywhere",
+          "category": "其他综合折扣",
+          "highlight": "Cash App 定向任意消费立减 $10 Boost（坛友实测需使用 Cash App 实体卡消费）",
+          "time_info": "2026-12-18 08:48",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/1599-apple-ipad-pro-13-inch-m4-1tb-5g-cellular-nano-texture-glass/6415180.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Apple iPad Pro 13\" M4 1TB 蜂窝版 (纳米纹理玻璃)",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "$1,599.00（原价 $2,199.00）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/9-kleenex-snap-go-ultra-soft-facial-tissues-9-packs-25-tissues-per-pack/6402824.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Kleenex Snap & Go 超柔面巾纸 25抽 x 9包",
+          "category": "家居日用 & 厨卫",
+          "highlight": "$7.61（原价 $14.49）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/9-neutrogena-triple-age-repair-night-face-moisturizer-1-7-oz/6415489.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Neutrogena 露得清三重抗老修护晚霜 1.7oz",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "$9.33（原价 $30.77）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/up-to-50-off-victorias-secret-sale/6415292.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Victoria's Secret 维密大促（无痕内衣 $20 起）",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "低至 5 折 + 满额再减 $50，无痕内衣 $20",
+          "time_info": "每日精选 (12-18)",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/25-off-every-100-bloomingdales-holiday-promotion/6412473.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Bloomingdale's 美妆服饰假日满减（雅诗兰黛 12 件套等）",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "每满 $100 立减 $25 + 免邮 + 节前送达，雅诗兰黛 12 件套变相 1 折",
+          "time_info": "每日精选 (12-18)",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/30-off-reformation-select-styles-sale/6392850.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Reformation 精选法式美衣专场",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "一律 5 折 + 免邮，针织裙套装 $64",
+          "time_info": "每日精选 (12-18)",
+          "first_seen": "2026-12-18T10:05:12-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/501302",
+          "source": "美卡论坛",
+          "title": "Starlink mini 现在 $159 可冲！",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "最新跟帖 DP：Starlink Mini 再度降价至 $99 + 可拿 $150 返现",
+          "time_info": "2026-12-18 16:27",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/9-soogooey-kids-instant-print-camera-1080p-hd-32gb-pink/6412201.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "SOOGOOEY 儿童即时打印相机 1080P 32GB（粉色）",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "$9.99（原价 $24.99）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/199-philips-baristina-bar308-espresso-machine-with-grinder-milk-frother-16-bar-compact/6405910.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "PHILIPS Baristina 可磨豆意式浓缩咖啡机（黑白两色）",
+          "category": "家居日用 & 厨卫",
+          "highlight": "$199 [热门]",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/extra-40-off-waterwipes-sbaby-wipes-sale/6403468.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "WaterWipes 婴儿湿巾 180抽",
+          "category": "家居日用 & 厨卫",
+          "highlight": "先立减 + 额外 6 折，折后仅 $4+（原价 $12+）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/7-ruffles-original-potato-chips-1-ounce-pack-of-40/6415118.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Ruffles 原味薯片 1oz x 40包",
+          "category": "食品饮料 & 保健品",
+          "highlight": "$7.45（原价 $15.64）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/2-kotex-wrapped-liners-light-absorbency-regular-length-50-count/6414193.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Kotex 独立包装护垫 轻吸收常规款 50片",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "$2.84（原价 $6.67）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/extra-50-off-anthropologie-cyber-sale/6361016.html",
+          "source": "北美省钱快报",
+          "title": "Anthropologie 折扣区清仓上新（UGG 拖鞋、羊毛衫等）",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "折扣区 2 折起 + 额外 5 折 + 2 日达，UGG 系带拖鞋 $70、羊毛衫 $30",
+          "time_info": "每日精选 (12-18)",
+          "first_seen": "2026-12-18T18:04:46-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/548894",
+          "source": "美卡论坛",
+          "title": "ExpressVPN 返现：TCB 130%，ShopBack 120%",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "ExpressVPN 返现活动：TopCashback 130% 返现、ShopBack 120% 返现",
+          "time_info": "2026-12-18 20:58",
+          "first_seen": "2026-12-18T21:04:13-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/25-etikez-kids-instant-print-camera-1080p-with-32gb-card-lavender/6404801.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "ETIKEZ 儿童拍立得相机 1080P 32GB卡 (紫色)",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "$25.49（原价 $45.99）",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T21:04:13-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/up-to-60-off-amazon-select-toys/6417199.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Amazon 精选玩具大促（乐高 4 折起）",
+          "category": "其他综合折扣",
+          "highlight": "4 折起，多数商品节前送达",
+          "time_info": "每日精选 (Amazon · 12-18)",
+          "first_seen": "2026-12-18T21:04:13-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/highly-recommended-lululemon-jacket-collection/6401029.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "lululemon 冬季外套专场（抓绒拉链夹克 $94）",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "防风防雨外套、抓绒拉链夹克 $94，节前送达",
+          "time_info": "每日精选 (12-18)",
+          "first_seen": "2026-12-18T21:04:13-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/delivered-today-walmart-christmas-gift/6369163.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Walmart 圣诞好礼专场（Laifen 吹风机 $76、空气炸锅 $39）",
+          "category": "家居日用 & 厨卫",
+          "highlight": "1-3 日极速达，Laifen 吹风机 $76、空气炸锅 $39",
+          "time_info": "每日精选 (12-18)",
+          "first_seen": "2026-12-18T21:04:13-05:00"
+        }
+      ]
+    },
+    "2026-12-19": {
+      "label": "2026-12-19（最新增量刷新）",
+      "updated_at": "2026-12-19 10:04",
+      "filtered_dead": 14,
+      "items": [
+        {
+          "url": "https://www.uscardforum.com/t/topic/554600",
+          "source": "美卡论坛",
+          "title": "【Bug Again】Dyson V10 Konical + 免费风扇",
+          "category": "家居日用 & 厨卫",
+          "highlight": "Dyson 官网 Bug 价：买 V10 Konical 吸尘器送免费风扇，叠加码 SAVEMORE 额外 9 折，可冲 Rakuten 15% 返现",
+          "time_info": "2026-12-19 00:03",
+          "first_seen": "2026-12-19T00:04:50-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/6-lisen-travel-phone-mount-with-led-light-1-4-threaded-hole/6417753.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Lisen 旅行手机支架（带补光灯、1/4 英寸螺孔）",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "$6.99（原价 $18.99）",
+          "time_info": "每日精选 (Amazon · 12-19)",
+          "first_seen": "2026-12-19T00:04:50-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/up-to-50-off-muji-winter-sale/6417251.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "MUJI 无印良品冬季大促（摇粒绒夹克 $35）",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "全场低至 5 折 + 正价满享 7.5 折，摇粒绒夹克 $35",
+          "time_info": "每日精选 (12-19)",
+          "first_seen": "2026-12-19T00:04:50-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/484401",
+          "source": "美卡论坛",
+          "title": "[复活]Incogni 100%@Rakuten",
+          "category": "其他综合折扣",
+          "highlight": "Incogni 个人隐私清理服务 Rakuten 100% 返现活动复活（新用户首次购买可撸）",
+          "time_info": "2026-12-19 09:44",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.uscardforum.com/t/topic/554656",
+          "source": "美卡论坛",
+          "title": "南加Honda dealer做维护给$100代金券",
+          "category": "其他综合折扣",
+          "highlight": "南加 Honda 4S 店做保养/免费 Recall 召回服务送 $100 代金券，坛友实测免费兑换 3 个 25oz 水瓶",
+          "time_info": "2026-12-19 02:49",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/save-big-apple-ipads-and-macbooks-sale/6418126.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Apple iPad & MacBook 促销",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "额外 9 折",
+          "time_info": "每日精选 (12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/up-to-16-off-amazon-esr-ipad-screen-protector-sale/6418535.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Amazon ESR iPad 屏幕保护膜大促",
+          "category": "电子数码 & 电脑配件",
+          "highlight": "低至 8.4 折",
+          "time_info": "每日精选 (Amazon · 12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/1-ryobi-a96503sb-5-piece-driving-bit-set-with-quick-clip/6418480.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "RYOBI 批头 5 件套（带快拆扣）",
+          "category": "家居日用 & 厨卫",
+          "highlight": "$1.97（原价 $4.97）",
+          "time_info": "每日精选 (Amazon · 12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/up-to-60-off-theory-end-of-season-sale/6418499.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Theory 季末大促",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "低至 4 折，罗纹亨利衫 $75",
+          "time_info": "每日精选 (12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/up-to-70-off-gap-factory-sale/6417171.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Gap Factory 特卖",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "低至 2 折 + 清仓额外 3.6 折，睡裤 $4、牛仔裤 $7",
+          "time_info": "每日精选 (12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/40-off-everlane-selected-apparel-sale/6418414.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Everlane 精选美衣（限今日）",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "一律 6 折，高领针织打底衫 $41",
+          "time_info": "每日精选 (12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        },
+        {
+          "url": "https://www.dealmoon.com/cn/extra-60-off-clearance-gap-factory-kids-up-to-70-off-extra-24-off/6412939.html?target_sites=us",
+          "source": "北美省钱快报",
+          "title": "Gap Factory 童装年末大促",
+          "category": "美妆个护 & 服饰鞋包",
+          "highlight": "低至 3 折 + 额外 7.6 折，清仓区额外 4 折低至 $2.2",
+          "time_info": "每日精选 (12-19)",
+          "first_seen": "2026-12-19T10:04:15-05:00"
+        }
+      ]
+    }
+  }
+}
